@@ -1,0 +1,63 @@
+name: Import Netlify build
+# Copies Albert's build from brenthel-industries-redo.netlify.app into this repo.
+# Runs once when this file is first added (skips if index.html already exists),
+# or on demand from the Actions tab (overwrites with a fresh copy).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/import-netlify.yml"]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip if already imported
+        id: chk
+        run: |
+          if [ -f index.html ] && [ "${{ github.event_name }}" = "push" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Mirror the Netlify site
+        if: steps.chk.outputs.skip != '1'
+        run: |
+          SRC=https://brenthel-industries-redo.netlify.app
+          mkdir -p /tmp/m && cd /tmp/m
+          wget --mirror --page-requisites --no-parent -e robots=off \
+               --no-host-directories --restrict-file-names=unix \
+               --user-agent="Mozilla/5.0 brenthel-import" "$SRC/" || true
+          # Pull in assets that only scripts or styles reference (images, video, fonts)
+          python3 - "$SRC" <<'PY'
+          import re, sys, pathlib, urllib.request, urllib.parse
+          src = sys.argv[1]; root = pathlib.Path('.')
+          pat = re.compile(r'''["'(]\s*(/?[A-Za-z0-9_\-./%]+\.(?:jpe?g|png|webp|avif|gif|svg|mp4|webm|woff2?|ttf|ico|css|js|json|html))(?:\?[^"')\s]*)?\s*["')]''', re.I)
+          seen, queue = set(), [p for p in root.rglob('*') if p.suffix in ('.html', '.css', '.js')]
+          while queue:
+              f = queue.pop()
+              try: text = f.read_text(errors='ignore')
+              except Exception: continue
+              for ref in pat.findall(text):
+                  if ref.startswith('//') or '..' in ref: continue
+                  rel = ref.lstrip('/') if ref.startswith('/') else str((f.parent / ref).relative_to('.'))
+                  rel = urllib.parse.unquote(rel)
+                  dest = root / rel
+                  if rel in seen or dest.exists(): continue
+                  seen.add(rel)
+                  try:
+                      req = urllib.request.Request(f"{src}/{urllib.parse.quote(rel)}", headers={'User-Agent': 'Mozilla/5.0 brenthel-import'})
+                      with urllib.request.urlopen(req, timeout=120) as r:
+                          if 'text/html' in r.headers.get('Content-Type', '') and not rel.endswith('.html'): continue
+                          dest.parent.mkdir(parents=True, exist_ok=True); dest.write_bytes(r.read())
+                      print('fetched', rel)
+                      if dest.suffix in ('.html', '.css', '.js'): queue.append(dest)
+                  except Exception as e: print('miss', rel, e)
+          PY
+          echo "--- imported files ---"; find . -type f | sort | tee /tmp/filelist.txt | head -300
+          du -sh .
+          cd "$GITHUB_WORKSPACE"
+          cp -a /tmp/m/. .
+      - name: Commit
+        if: steps.chk.outputs.skip != '1'
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: Initial import from Netlify build (brenthel-industries-redo)
