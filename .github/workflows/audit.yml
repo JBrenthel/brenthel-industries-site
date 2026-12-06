@@ -1,0 +1,15 @@
+name: Audit (old URLs + external links)
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tools/audit_remote.py", ".github/workflows/audit.yml"]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: JBrenthel/brentheltts-site, path: tts }
+      - run: python3 tools/audit_remote.py . tts
+      - uses: actions/upload-artifact@v4
+        with: { name: audit, path: audit }
