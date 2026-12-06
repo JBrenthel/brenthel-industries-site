@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- This is the parent sitemap linking to additional sitemaps for products, collections and pages as shown below. The sitemap can not be edited manually, but is kept up to date in real time. -->
+  <sitemap>
+    <loc>https://brenthelindustries.com/sitemap_agentic_discovery.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://brenthelindustries.com/sitemap_products_1.xml?from=7472032612448&amp;to=7806569480288</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://brenthelindustries.com/sitemap_pages_1.xml?from=101837242464&amp;to=106342187104</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://brenthelindustries.com/sitemap_collections_1.xml?from=285738696800&amp;to=286205771872</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://brenthelindustries.com/sitemap_blogs_1.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://brenthelindustries.com/sitemap_articles_1.xml</loc>
+  </sitemap>
+</sitemapindex>
