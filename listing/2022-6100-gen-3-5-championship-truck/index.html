@@ -54,8 +54,9 @@ img{max-width:100%;display:block}
 .brand .mark{width:40px;height:40px;border:2px solid var(--white);display:grid;place-items:center;font-family:'Oswald';font-weight:700;font-size:22px;transform:skewX(-8deg)}
 .brand .mark span{transform:skewX(8deg)}
 .brand{flex:0 0 auto}
-.brand-logo{height:30px;width:auto;display:block;flex:0 0 auto;object-fit:contain}
-.topbar.scrolled .brand-logo{height:26px}
+.brand-logo{height:34px;width:auto;display:block;flex:0 0 auto;object-fit:contain}
+.topbar.scrolled .brand-logo{height:28px}
+@media(max-width:560px){.brand-logo{height:28px}.topbar.scrolled .brand-logo{height:24px}}
 .brand-logo.foot{height:36px}
 .brand-fallback{display:none;align-items:center;gap:13px}
 .brand b{font-family:'Oswald';font-weight:600;font-size:18px;letter-spacing:.14em;text-transform:uppercase}
