@@ -1,0 +1,55 @@
+name: Snapshot old Shopify site
+# Saves the live Shopify site (brenthelindustries.com) into .old-site/ before cutover:
+# every sitemap URL as HTML, product data as JSON (prices, descriptions, photo URLs), blog feed.
+# nginx never serves dot-folders, so this stays out of the website. Run again any time from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/snapshot-old-site.yml"]
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          python3 - <<'PY'
+          import re, json, pathlib, urllib.request, time
+          SITE = 'https://brenthelindustries.com'
+          out = pathlib.Path('.old-site'); out.mkdir(exist_ok=True)
+          def get(url):
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 brenthel-snapshot'})
+              with urllib.request.urlopen(req, timeout=60) as r: return r.read()
+          idx = get(SITE + '/sitemap.xml').decode()
+          (out / 'sitemap.xml').write_text(idx)
+          urls = []
+          for sm in re.findall(r'<loc>([^<]+)</loc>', idx):
+              sm = sm.replace('&amp;', '&')
+              try: body = get(sm).decode()
+              except Exception as e: print('miss', sm, e); continue
+              urls += [u.replace('&amp;', '&') for u in re.findall(r'<loc>([^<]+)</loc>', body) if '/cdn/' not in u]
+          urls = sorted(set(u for u in urls if u.startswith(SITE)))
+          (out / 'urls.txt').write_text('\n'.join(urls) + '\n')
+          for u in urls:
+              path = u[len(SITE):].strip('/') or 'index'
+              f = out / 'html' / (path + '.html'); f.parent.mkdir(parents=True, exist_ok=True)
+              try: f.write_bytes(get(u)); print('ok', path)
+              except Exception as e: print('miss', u, e)
+              time.sleep(0.3)
+          prods, page = [], 1
+          while True:
+              d = json.loads(get(f'{SITE}/products.json?limit=250&page={page}'))
+              if not d.get('products'): break
+              prods += d['products']; page += 1
+          (out / 'products.json').write_text(json.dumps(prods, indent=1))
+          for extra in ['/blogs/bi-blog.atom', '/collections/pre-owned-vehicles/products.json?limit=250']:
+              try: (out / extra.strip('/').replace('/', '_').replace('?', '_')).write_bytes(get(SITE + extra))
+              except Exception as e: print('miss', extra, e)
+          print(len(urls), 'pages,', len(prods), 'products')
+          PY
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: Snapshot of the old Shopify site (pages, products, blog) before cutover
