@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<base href="/">
+<link rel="canonical" href="https://brenthelindustries.com/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Brenthel Industries — Built to Conquer</title>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -1201,6 +1203,18 @@ a.spn:hover .spn-logo img{transform:scale(1.05)}
 footer{position:relative;overflow:hidden}
 .foot-coords{position:absolute;right:-1%;bottom:-.18em;font-family:'Oswald';font-weight:700;font-size:clamp(60px,9vw,150px);line-height:1;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);white-space:nowrap;pointer-events:none;user-select:none;z-index:0}
 footer>.wrap{position:relative;z-index:1}
+.po-hist{margin:26px 0 8px;border:1px solid var(--line);border-radius:14px;background:var(--graphite);padding:20px 22px}
+.po-hist .ph-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.po-hist .ph-note{font-size:12px;color:var(--smoke)}
+.po-hist dl{margin:0;display:grid;gap:0}
+.po-hist dl>div{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.po-hist dt{color:var(--smoke);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.po-hist dd{margin:0}
+.po-hist .ph-race{display:block}.po-hist .ph-race b{color:var(--accent);margin-right:6px}
+.po-hist .ph-link{display:inline-block;margin-top:12px;color:var(--accent);cursor:pointer;font-weight:600}
+.po-badge{position:absolute;left:12px;bottom:12px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;letter-spacing:.02em}
+@media(max-width:560px){.po-hist dl>div{grid-template-columns:1fr;gap:4px}}
+.sold-stamp[hidden]{display:none!important}
 </style>
 <!-- ============================================================
      BRENTHEL INDUSTRIES — paste inside <head> of index.html
@@ -1250,11 +1264,11 @@ fbq('init', '1429487529267438');
       <div class="brand-fallback"><div class="mark"><span>B</span></div><div><b>Brenthel</b><small>Industries</small></div></div>
     </div>
     <nav class="menu" id="menu">
-      <a data-nav="home" class="active" onclick="go('home')">Home</a>
+      <a data-nav="home" class="active" href="/" onclick="go('home');return false">Home</a>
       <div class="has-drop" data-navgroup="vehicles">
         <button class="drop-t" onclick="go('vehicles')">Vehicles <span class="car">▼</span></button>
         <div class="drop">
-          <a onclick="go('vehicles')">All Vehicles</a>
+          <a href="/vehicles" onclick="go('vehicles');return false">All Vehicles</a>
           <div class="sep"></div>
           <div class="cap">Trophy Trucks</div>
           <a onclick="openVehicle('awd-trophy-truck')">AWD Trophy Truck</a>
@@ -1270,10 +1284,10 @@ fbq('init', '1429487529267438');
           <a onclick="openCompare()" style="color:var(--accent)">⇄ Compare Side-by-Side</a>
         </div>
       </div>
-      <a data-nav="preowned" onclick="go('preowned')">Pre-Owned</a>
-      <a data-nav="wins" onclick="go('wins')">Wins</a>
-      <a data-nav="schedule" onclick="go('schedule')">Race Schedule</a>
-      <a data-nav="sponsors" onclick="go('sponsors')">Sponsors</a>
+      <a data-nav="preowned" href="/preowned" onclick="go('preowned');return false">Pre-Owned</a>
+      <a data-nav="wins" href="/wins" onclick="go('wins');return false">Wins</a>
+      <a data-nav="schedule" href="/schedule" onclick="go('schedule');return false">Race Schedule</a>
+      <a data-nav="sponsors" href="/sponsors" onclick="go('sponsors');return false">Sponsors</a>
       <div class="has-drop" data-navgroup="services">
         <button class="drop-t" onclick="go('services')">Services <span class="car">▼</span></button>
         <div class="drop">
@@ -1288,9 +1302,9 @@ fbq('init', '1429487529267438');
       <div class="has-drop" data-navgroup="media">
         <button class="drop-t" onclick="go('media')">Media <span class="car">▼</span></button>
         <div class="drop">
-          <a onclick="go('gallery')">Event Gallery</a>
-          <a onclick="go('media')">Video &amp; Socials</a>
-          <a onclick="go('news')">News &amp; Blog</a>
+          <a href="/gallery" onclick="go('gallery');return false">Event Gallery</a>
+          <a href="/media" onclick="go('media');return false">Video &amp; Socials</a>
+          <a href="/news" onclick="go('news');return false">News &amp; Blog</a>
         </div>
       </div>
       <div class="has-drop" data-navgroup="shop">
@@ -1308,8 +1322,8 @@ fbq('init', '1429487529267438');
           <a onclick="openParts('all')" style="color:var(--accent)">Brenthel Parts Catalog</a>
         </div>
       </div>
-      <a data-nav="about" onclick="go('about')">About</a>
-      <a data-nav="contact" onclick="go('contact')">Contact</a>
+      <a data-nav="about" href="/about" onclick="go('about');return false">About</a>
+      <a data-nav="contact" href="/contact" onclick="go('contact');return false">Contact</a>
       <a href="https://brentheltts.com/" target="_blank" rel="noopener" class="school" onclick="closeMenu()" title="Brenthel Trophy Truck School">TT School ↗</a>
       <a class="cta-btn cta-ghost" data-nav="livery" onclick="go('livery')">Livery Builder</a>
       <div class="has-drop" data-navgroup="build">
@@ -1342,7 +1356,7 @@ fbq('init', '1429487529267438');
       <h1 class="rv" style="margin-top:16px">Built to<br><span class="stroke">Conquer</span></h1>
       <p class="rv">The most advanced off-road race vehicles in the world — engineered, fabricated, and proven in the harshest terrain on earth. From 1,100 HP championship Trophy Trucks to Luxury Prerunners and Sandcars, every build starts with a clean sheet and ends at the finish line.</p>
       <div class="hero-actions rv">
-        <a class="btn primary" onclick="go('vehicles')">Explore the Lineup <span>→</span></a>
+        <a class="btn primary" href="/vehicles" onclick="go('vehicles');return false">Explore the Lineup <span>→</span></a>
         <a class="btn ghost" href="https://brentheltts.com/" target="_blank" rel="noopener">Trophy Truck School ↗</a>
       </div>
     </div>
@@ -1378,7 +1392,7 @@ fbq('init', '1429487529267438');
       <p class="rv">Seven platforms, one obsession. Every chassis is 100% CAD-engineered from laser-cut 4130 tubing and CNC-cut fixtures — race-proven components shared across the entire lineup.</p>
     </div>
     <div class="veh-grid" id="homeGrid"></div>
-    <div class="center" style="margin-top:44px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn ghost rv" onclick="go('vehicles')">View Full Vehicle Breakdown <span>→</span></a><a class="btn ghost rv" onclick="openCompare()">⇄ Compare Side-by-Side</a></div>
+    <div class="center" style="margin-top:44px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn ghost rv" href="/vehicles" onclick="go('vehicles');return false">View Full Vehicle Breakdown <span>→</span></a><a class="btn ghost rv" onclick="openCompare()">⇄ Compare Side-by-Side</a></div>
   </div></section>
 
   <!-- FEATURED BUILD — Luxury Prerunner studio shoot -->
@@ -1447,7 +1461,7 @@ fbq('init', '1429487529267438');
         <div><div class="n">48</div><div class="l">Class Wins</div></div>
         <div><div class="n">20+ yrs</div><div class="l">Fabrication Heritage</div></div>
       </div>
-      <div style="margin-top:30px"><a class="btn ghost sm" onclick="go('about')">Read Our Story <span>→</span></a></div>
+      <div style="margin-top:30px"><a class="btn ghost sm" href="/about" onclick="go('about');return false">Read Our Story <span>→</span></a></div>
     </div>
   </div></section>
 
@@ -1476,7 +1490,7 @@ fbq('init', '1429487529267438');
     <div class="sec-head"><div class="rv"><div class="eyebrow">Proven on the Course</div><h2 style="margin-top:14px">Winning<br>pedigree</h2></div>
     <p class="rv">Baja. BITD. NORRA. Legacy. King of the Hammers. Brenthel trucks don't just finish — they win overall.</p></div>
     <div class="wins-hl" id="homeWins"></div>
-    <div class="center"><a class="btn ghost rv" onclick="go('wins')">See All Wins <span>→</span></a></div>
+    <div class="center"><a class="btn ghost rv" href="/wins" onclick="go('wins');return false">See All Wins <span>→</span></a></div>
   </div></section>
 </div>
 
@@ -1486,7 +1500,7 @@ fbq('init', '1429487529267438');
     <div class="subhero-bg" style="background-image:url('images/vehicles-header.jpg')"></div>
     <div class="subhero-scrim"></div>
     <div class="wrap" style="position:relative;z-index:2">
-    <div class="crumb"><a onclick="go('home')">Home</a> / Vehicles</div>
+    <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / Vehicles</div>
     <h1>The<br>Vehicles</h1>
     <p>Every Brenthel platform, spec for spec. 100% CAD-designed chassis · laser-cut 4130 tubing · CNC-cut fixtures · race-proven components shared across the lineup.</p>
     <div class="filters" id="filters">
@@ -1523,7 +1537,7 @@ fbq('init', '1429487529267438');
 <div class="page" id="page-vdetail">
   <section class="build-top">
     <div class="wrap">
-      <div class="crumb"><a onclick="go('home')">Home</a> / <a onclick="go('vehicles')">Vehicles</a> / <span id="vdCrumb"></span></div>
+      <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / <a href="/vehicles" onclick="go('vehicles');return false">Vehicles</a> / <span id="vdCrumb"></span></div>
       <div class="eyebrow" id="vdEyebrow"></div>
       <h1 style="margin-top:10px" id="vdName"></h1>
       <div class="vd-stats" id="vdStats"></div>
@@ -1542,7 +1556,7 @@ fbq('init', '1429487529267438');
 <!-- ============================================================ PRE-OWNED ============================================================ -->
 <div class="page" id="page-preowned">
   <section class="subhero subhero-img"><div class="subhero-bg" style="background-image:url('images/veh/fleet-4.jpg')"></div><div class="subhero-scrim"></div><div class="wrap" style="position:relative;z-index:2">
-    <div class="crumb"><a onclick="go('home')">Home</a> / Pre-Owned Vehicles</div>
+    <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / Pre-Owned Vehicles</div>
     <h1>Pre-Owned<br>Vehicles</h1>
     <p>Race-proven trucks and cars, ready to run. Every listing is backed by the shop that built or prepped it. Open to offers and trades. Inquire for the full build sheet and history.</p>
   </div></section>
@@ -1556,7 +1570,7 @@ fbq('init', '1429487529267438');
 <!-- ============================================================ RACE SCHEDULE ============================================================ -->
 <div class="page" id="page-schedule">
   <section class="subhero subhero-img"><div class="subhero-bg" style="background-image:url('images/bg/bg-jump-crowd.jpg');background-position:center 40%"></div><div class="subhero-scrim"></div><div class="wrap" style="position:relative;z-index:2">
-    <div class="crumb"><a onclick="go('home')">Home</a> / Race Schedule</div>
+    <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / Race Schedule</div>
     <h1>Race<br>Schedule</h1>
     <p>SCORE, AORC and Legacy: every desert race on the 2027 calendar. Pick a race and line up with Brenthel through our Arrive &amp; Race program.</p>
     <div class="filters" id="schedTabs"></div>
@@ -1573,7 +1587,7 @@ fbq('init', '1429487529267438');
 <!-- ============================================================ SPONSORS ============================================================ -->
 <div class="page" id="page-sponsors">
   <section class="subhero subhero-img"><div class="subhero-bg" style="background-image:url('images/veh/awd-xray-side-on.jpg');background-position:center 45%"></div><div class="subhero-scrim"></div><div class="wrap" style="position:relative;z-index:2">
-    <div class="crumb"><a onclick="go('home')">Home</a> / Sponsors</div>
+    <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / Sponsors</div>
     <h1>Our<br>Sponsors</h1>
     <p>The brands on the side of every Brenthel truck. Proven at Baja, Best in the Desert, King of the Hammers and the Mint 400, and trusted on the trucks we build and race.</p>
   </div></section>
@@ -1588,7 +1602,7 @@ fbq('init', '1429487529267438');
 <!-- ============================================================ PRE-OWNED LISTING ============================================================ -->
 <div class="page" id="page-listing">
   <section class="pd"><div class="wrap">
-    <div class="crumb"><a onclick="go('home')">Home</a> / <a onclick="go('preowned')">Pre-Owned</a> / <span id="poCrumb"></span></div>
+    <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / <a href="/preowned" onclick="go('preowned');return false">Pre-Owned</a> / <span id="poCrumb"></span></div>
     <div class="pd-grid">
       <div class="pd-gal">
         <div class="pd-main po-main" onclick="openSet('po',poIdx)"><img id="poImg" alt=""><div class="sold-stamp" id="poSoldStamp" hidden><span>SOLD</span></div></div>
@@ -1599,6 +1613,7 @@ fbq('init', '1429487529267438');
         <h1 id="poName"></h1>
         <div class="pd-price" id="poPrice"></div>
         <div class="hero-actions" id="poCta" style="margin-top:20px"></div>
+        <div id="poHist"></div>
         <div class="po-desc" id="poDesc"></div>
       </div>
     </div>
@@ -1608,7 +1623,7 @@ fbq('init', '1429487529267438');
 <!-- ============================================================ WINS ============================================================ -->
 <div class="page" id="page-wins">
   <section class="subhero subhero-img"><div class="subhero-bg" style="background-image:url('images/bg/bg-koh-podium.jpg');background-position:center 42%"></div><div class="subhero-scrim"></div><div class="wrap" style="position:relative;z-index:2">
-    <div class="crumb"><a onclick="go('home')">Home</a> / Wins</div>
+    <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / Wins</div>
     <h1>The<br>Wins</h1>
     <p>The 6100 platform became the benchmark for reliability and performance through a formula of bulletproof design, precise execution, and real-world racing insight. The results speak for themselves.</p>
   </div></section>
@@ -1637,14 +1652,14 @@ fbq('init', '1429487529267438');
   <section class="cta-strip"><div class="wrap">
     <h2>Race what wins</h2>
     <p>Every championship starts with the right truck. Let's build yours.</p>
-    <div class="hero-actions"><a class="btn primary" onclick="go('vehicles')">Explore Vehicles <span>→</span></a><a class="btn ghost" onclick="openContact('Truck Build')">Start a Build</a></div>
+    <div class="hero-actions"><a class="btn primary" href="/vehicles" onclick="go('vehicles');return false">Explore Vehicles <span>→</span></a><a class="btn ghost" onclick="openContact('Truck Build')">Start a Build</a></div>
   </div></section>
 </div>
 
 <!-- ============================================================ SERVICES ============================================================ -->
 <div class="page" id="page-services">
   <section class="subhero subhero-img"><div class="subhero-bg" style="background-image:url('images/shop/fab-8.jpg')"></div><div class="subhero-scrim"></div><div class="wrap" style="position:relative;z-index:2">
-    <div class="crumb"><a onclick="go('home')">Home</a> / Services</div>
+    <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / Services</div>
     <h1>Services &amp;<br>Capabilities</h1>
     <p>Everything a race program needs, under one roof — in-house machining, fabrication, and race prep, plus helicopter aerial support and the Brenthel Trophy Truck School, where you can ride, drive or rental program. Tap any service below.</p>
   </div></section>
@@ -1652,14 +1667,14 @@ fbq('init', '1429487529267438');
   <section class="cta-strip"><div class="wrap">
     <h2>Need a part or a program?</h2>
     <p>From a single machined component to a full ground-up race build — our team handles it in-house.</p>
-    <div class="hero-actions"><a class="btn primary" onclick="go('contact')">Request a Quote <span>→</span></a><a class="btn ghost" onclick="openParts('all')">Parts Catalog <span>→</span></a></div>
+    <div class="hero-actions"><a class="btn primary" href="/contact" onclick="go('contact');return false">Request a Quote <span>→</span></a><a class="btn ghost" onclick="openParts('all')">Parts Catalog <span>→</span></a></div>
   </div></section>
 </div>
 
 <!-- ============================================================ SERVICE DETAIL (per service) ============================================================ -->
 <div class="page" id="page-service">
   <section class="subhero subhero-img"><div class="subhero-bg" id="svcBanner" style="background-image:url('images/shop/eng-1.jpg')"></div><div class="subhero-scrim"></div><div class="wrap" style="position:relative;z-index:2">
-    <div class="crumb"><a onclick="go('home')">Home</a> / <a onclick="go('services')">Services</a> / <span id="svcCrumb"></span></div>
+    <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / <a href="/services" onclick="go('services');return false">Services</a> / <span id="svcCrumb"></span></div>
     <div class="eyebrow">Brenthel Services</div>
     <h1 style="margin-top:12px" id="svcName"></h1>
     <p id="svcSub" class="svc-sub-hero" style="display:none"></p>
@@ -1678,7 +1693,7 @@ fbq('init', '1429487529267438');
 <!-- ============================================================ GALLERY (by event) ============================================================ -->
 <div class="page" id="page-gallery">
   <section class="subhero subhero-img"><div class="subhero-bg" style="background-image:url('images/veh/fleet-2.jpg')"></div><div class="subhero-scrim"></div><div class="wrap" style="position:relative;z-index:2">
-    <div class="crumb"><a onclick="go('home')">Home</a> / Gallery</div>
+    <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / Gallery</div>
     <h1>Event<br>Gallery</h1>
     <p>Race weekends, builds, and behind-the-scenes — organized by event. Tap any photo to view full size.</p>
     <div class="filters" id="galTabs"></div>
@@ -1689,7 +1704,7 @@ fbq('init', '1429487529267438');
 <!-- ============================================================ MEDIA ============================================================ -->
 <div class="page" id="page-media">
   <section class="subhero subhero-img"><div class="subhero-bg" style="background-image:url('images/hero.jpg')"></div><div class="subhero-scrim"></div><div class="wrap" style="position:relative;z-index:2">
-    <div class="crumb"><a onclick="go('home')">Home</a> / Media</div>
+    <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / Media</div>
     <h1>Media</h1>
     <p>Photo and video from the shop, the dyno, and the desert. Films and galleries drop in here — follow along on YouTube and Instagram for the latest.</p>
     <div class="hero-actions" style="margin-top:28px">
@@ -1740,7 +1755,7 @@ fbq('init', '1429487529267438');
 <!-- ============================================================ NEWS ============================================================ -->
 <div class="page" id="page-news">
   <section class="subhero subhero-img"><div class="subhero-bg" style="background-image:url('images/veh/fleet-11.jpg')"></div><div class="subhero-scrim"></div><div class="wrap" style="position:relative;z-index:2">
-    <div class="crumb"><a onclick="go('home')">Home</a> / News</div>
+    <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / News</div>
     <h1>News &amp;<br>Blog</h1>
     <p>Race reports, new truck debuts, and shop updates from Brenthel Industries.</p>
   </div></section>
@@ -1750,14 +1765,14 @@ fbq('init', '1429487529267438');
 <!-- ============================================================ ARTICLE (single blog post) ============================================================ -->
 <div class="page" id="page-article">
   <section class="article"><div class="article-wrap">
-    <div class="crumb" style="padding-top:130px"><a onclick="go('home')">Home</a> / <a onclick="go('news')">Blog</a> / <span id="artCrumb"></span></div>
+    <div class="crumb" style="padding-top:130px"><a href="/" onclick="go('home');return false">Home</a> / <a href="/news" onclick="go('news');return false">Blog</a> / <span id="artCrumb"></span></div>
     <div class="art-cat" id="artCat"></div>
     <h1 id="artTitle"></h1>
     <div class="art-meta" id="artMeta"></div>
     <div class="media" id="artMedia" data-img="" data-label=""></div>
     <div class="art-body" id="artBody"></div>
     <div class="art-foot">
-      <a class="btn ghost sm" onclick="go('news')">← All Posts</a>
+      <a class="btn ghost sm" href="/news" onclick="go('news');return false">← All Posts</a>
     </div>
   </div></section>
 </div>
@@ -1765,7 +1780,7 @@ fbq('init', '1429487529267438');
 <!-- ============================================================ ABOUT ============================================================ -->
 <div class="page" id="page-about">
   <section class="subhero subhero-img"><div class="subhero-bg" style="background-image:url('images/facility.jpg')"></div><div class="subhero-scrim"></div><div class="wrap" style="position:relative;z-index:2">
-    <div class="crumb"><a onclick="go('home')">Home</a> / About Us</div>
+    <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / About Us</div>
     <h1>About<br>Brenthel</h1>
     <p>Our mission is simple: build the most advanced off-road race vehicles in the world.</p>
   </div></section>
@@ -1845,7 +1860,7 @@ fbq('init', '1429487529267438');
 <!-- ============================================================ CONTACT ============================================================ -->
 <div class="page" id="page-contact">
   <section class="subhero subhero-img"><div class="subhero-bg" style="background-image:url('images/shop.jpg')"></div><div class="subhero-scrim"></div><div class="wrap" style="position:relative;z-index:2">
-    <div class="crumb"><a onclick="go('home')">Home</a> / Contact</div>
+    <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / Contact</div>
     <h1>Get in<br>Touch</h1>
     <p>Arrive and drive, go racing, build a truck, or just come have some fun in the desert. Tell us what you're after and our team will reach out.</p>
   </div></section>
@@ -1875,7 +1890,7 @@ fbq('init', '1429487529267438');
     <div class="rv">
       <div class="info-line"><div class="ic">◎</div><div><div class="t">Facility</div><div class="d">Perris, California · 55,000 sq ft</div></div></div>
       <div class="info-line"><div class="ic">✉</div><div><div class="t">Email</div><div class="d"><a href="mailto:info@brenthel.com" style="color:var(--accent-2)">info@brenthel.com</a></div></div></div>
-      <div class="info-line"><div class="ic">◆</div><div><div class="t">Shop &amp; Parts</div><div class="d"><a onclick="go('shop')" style="color:var(--accent-2);cursor:pointer">Apparel, accessories &amp; parts catalog →</a></div></div></div>
+      <div class="info-line"><div class="ic">◆</div><div><div class="t">Shop &amp; Parts</div><div class="d"><a href="/shop" onclick="go('shop');return false" style="color:var(--accent-2);cursor:pointer">Apparel, accessories &amp; parts catalog →</a></div></div></div>
       <div class="info-line"><div class="ic">◈</div><div><div class="t">Trophy Truck School</div><div class="d"><a href="https://brentheltts.com/" target="_blank" rel="noopener" style="color:var(--accent-2)">brentheltts.com ↗</a></div></div></div>
       <div class="info-line"><div class="ic">▶</div><div><div class="t">Follow</div><div class="d"><a href="https://www.instagram.com/brenthelindustries" target="_blank" rel="noopener" style="color:var(--accent-2)">@brenthelindustries ↗</a></div></div></div>
       <div class="media" data-img="images/facility.jpg" data-label="Brenthel facility, Perris CA" style="aspect-ratio:16/10;border-radius:12px;border:1px solid var(--line);margin-top:24px"></div>
@@ -1886,7 +1901,7 @@ fbq('init', '1429487529267438');
 <!-- ============================================================ SHOP ============================================================ -->
 <div class="page" id="page-shop">
   <section class="subhero subhero-img"><div class="subhero-bg" style="background-image:url('images/shop-life/pit-hoodies.jpg');background-position:38% 38%"></div><div class="subhero-scrim"></div><div class="wrap" style="position:relative;z-index:2">
-    <div class="crumb"><a onclick="go('home')">Home</a> / Shop</div>
+    <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / Shop</div>
     <h1>The<br>Shop</h1>
     <p>Official Brenthel tees, hoodies and stickers, plus the parts that keep a race program running.</p>
     <div class="filters" id="shopTabs"></div>
@@ -1921,7 +1936,7 @@ fbq('init', '1429487529267438');
 <!-- ============================================================ PARTS CATALOG ============================================================ -->
 <div class="page" id="page-parts">
   <section class="subhero subhero-img"><div class="subhero-bg" style="background-image:url('images/veh/awd-engine.jpg');background-position:center 45%"></div><div class="subhero-scrim"></div><div class="wrap" style="position:relative;z-index:2">
-    <div class="crumb"><a onclick="go('home')">Home</a> / <a onclick="openShop('all')">Shop</a> / Parts Catalog</div>
+    <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / <a onclick="openShop('all')">Shop</a> / Parts Catalog</div>
     <h1>Parts<br>Catalog</h1>
     <p>Race-proven parts from the brands we run on our own trucks, plus Brenthel-built suspension, bodies and dashes. Request a quote on anything here and our parts team will get back to you.</p>
   </div></section>
@@ -1941,7 +1956,7 @@ fbq('init', '1429487529267438');
 <!-- ============================================================ PRODUCT ============================================================ -->
 <div class="page" id="page-product">
   <section class="pd"><div class="wrap">
-    <div class="crumb"><a onclick="go('home')">Home</a> / <a onclick="openShop('all')">Shop</a> / <a id="pdCatLink"></a> / <span id="pdCrumb"></span></div>
+    <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / <a onclick="openShop('all')">Shop</a> / <a id="pdCatLink"></a> / <span id="pdCrumb"></span></div>
     <div class="pd-grid">
       <div class="pd-gal">
         <div class="pd-main" id="pdMain" onclick="openSet('pd',pdIdx)"><img id="pdImg" alt=""></div>
@@ -1996,7 +2011,7 @@ fbq('init', '1429487529267438');
 <div class="page" id="page-build">
   <section class="build-top">
     <div class="wrap">
-      <div class="crumb"><a onclick="go('home')">Home</a> / Build &amp; Price</div>
+      <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / Build &amp; Price</div>
       <div class="eyebrow">Build &amp; Price Your Own</div>
       <h1 style="margin-top:10px">Build Your <span id="buildName"></span></h1>
       <div class="build-tabs" id="buildTabs"></div>
@@ -2042,7 +2057,7 @@ fbq('init', '1429487529267438');
   <section class="build-top bt-img" style="padding-bottom:28px">
     <div class="subhero-bg" style="background-image:url('images/header-lineup.jpg')"></div><div class="subhero-scrim"></div>
     <div class="wrap" style="position:relative;z-index:2">
-      <div class="crumb"><a onclick="go('home')">Home</a> / <a onclick="go('vehicles')">Vehicles</a> / Compare</div>
+      <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / <a href="/vehicles" onclick="go('vehicles');return false">Vehicles</a> / Compare</div>
       <div class="eyebrow">Compare Vehicles</div>
       <h1 style="margin-top:10px">Side by Side</h1>
       <p class="muted" style="max-width:620px;margin-top:12px">Pick up to three Brenthel platforms and compare power, speed, drivetrain and hardware head-to-head.</p>
@@ -2060,7 +2075,7 @@ fbq('init', '1429487529267438');
   <section class="build-top bt-img" style="padding-bottom:26px">
     <div class="subhero-bg" style="background-image:url('images/veh/fleet-9.jpg')"></div><div class="subhero-scrim"></div>
     <div class="wrap" style="position:relative;z-index:2">
-      <div class="crumb"><a onclick="go('home')">Home</a> / Livery Builder</div>
+      <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / Livery Builder</div>
       <div class="eyebrow">Brenthel Livery Builder</div>
       <h1 style="margin-top:10px">Design Your Livery</h1>
       <p class="muted" style="max-width:640px;margin-top:12px">Pick a design, set your colors, names and race number, then download a proof or send it to the shop.</p>
@@ -2101,18 +2116,18 @@ fbq('init', '1429487529267438');
         <a onclick="openCompare()">Compare Vehicles</a>
         <a onclick="openBuild('2wd-trophy-truck')">Build &amp; Price</a>
         <a onclick="go('livery')">Livery Builder</a>
-        <a onclick="go('preowned')">Pre-Owned</a>
-        <a onclick="go('shop')">Shop</a>
+        <a href="/preowned" onclick="go('preowned');return false">Pre-Owned</a>
+        <a href="/shop" onclick="go('shop');return false">Shop</a>
       </div>
       <div><h4>Company</h4>
-        <a onclick="go('about')">About Us</a>
-        <a onclick="go('wins')">Wins</a>
-        <a onclick="go('schedule')">Race Schedule</a>
-        <a onclick="go('sponsors')">Sponsors</a>
-        <a onclick="go('services')">Services</a>
-        <a onclick="go('media')">Media</a>
-        <a onclick="go('news')">News</a>
-        <a onclick="go('contact')">Contact</a>
+        <a href="/about" onclick="go('about');return false">About Us</a>
+        <a href="/wins" onclick="go('wins');return false">Wins</a>
+        <a href="/schedule" onclick="go('schedule');return false">Race Schedule</a>
+        <a href="/sponsors" onclick="go('sponsors');return false">Sponsors</a>
+        <a href="/services" onclick="go('services');return false">Services</a>
+        <a href="/media" onclick="go('media');return false">Media</a>
+        <a href="/news" onclick="go('news');return false">News</a>
+        <a href="/contact" onclick="go('contact');return false">Contact</a>
       </div>
       <div><h4>Experience</h4>
         <a href="https://brentheltts.com/" target="_blank" rel="noopener">Trophy Truck School ↗</a>
@@ -2687,9 +2702,10 @@ function openVehicle(id){
   document.getElementById('vdCta').innerHTML=
     (v.soon?`<span class="price-pill big soon">Coming Soon…</span>`:v.nobuild?`<a class="btn primary" onclick="openContact('Truck Build')">${v.price?v.price+' — ':''}Inquire <span>→</span></a>`:`<a class="btn primary" onclick="openBuild('${v.id}')">${v.price?v.price+' — ':''}Build &amp; Price <span>→</span></a>`)+
     `<a class="btn ghost" onclick="openCompare('${v.id}')">⇄ Compare</a>`+
-    `<a class="btn ghost" onclick="go('vehicles')">All Vehicles</a>`+
+    `<a class="btn ghost" href="/vehicles" onclick="go('vehicles');return false">All Vehicles</a>`+
     `<a class="btn ghost" href="https://brentheltts.com/" target="_blank" rel="noopener">Drive at School ↗</a>`;
   go('vdetail');
+  if(history&&history.replaceState)setRoute('vehicle/'+id);
 }
 /* ============================================================ COMPARE ============================================================ */
 let cmpSel=['awd-trophy-truck','2wd-trophy-truck','gen35-6100'];
@@ -2769,12 +2785,30 @@ function joinList(e){e.preventDefault();/* BACKEND HOOK: POST email to Klaviyo /
 let poFilter='sale';
 const poMoney=x=>x.price?'$'+x.price.toLocaleString('en-US')+(x.obo?' OBO':''):'Inquire';
 function poLead(x){const ok=t=>t.length>35&&/^[A-Z0-9]/.test(t)&&!/offer|crypto|trade|\$|″|"/i.test(t)&&!/^[^.]{0,25}[:–-]/.test(t);const p=x.body.find(b=>b.p&&ok(b.p));if(p)return p.p;const g=x.body.find(b=>b.h&&/drivetrain|engine|motor/i.test(b.h))||x.body.find(b=>b.h&&b.li&&b.li.length);if(g)return g.li.slice(0,3).join(' · ');const f=x.body.find(b=>b.p&&!/offer|crypto|trade|\$/i.test(b.p))||x.body.find(b=>b.li);return f?(f.p||f.li.slice(0,3).join(' · ')):'';}
+/* Race history per pre-owned listing (from shop records / the Hub). races: [year, race, class, finish]. Unknown fields stay blank. */
+const POHIST={
+  'brenthel-gen-3-5-spec-trophy-truck-4':{platform:'Gen 3.5 · 2WD Trophy Truck',races:[[2026,'SCORE Baja 400','Trophy Truck Legends','2nd'],[2026,'SCORE Baja 400','Trophy Truck 2WD','2nd']],engine:'Danzio P600 · 600 miles',prep:'Sold prepped and ready to race'},
+  '2024-brenthel-spec-trophy-truck-baja-1000-2nd-place-415k':{platform:'2024 Spec Trophy Truck',races:[[2024,'SCORE Baja 1000','Trophy Truck Spec','2nd']],engine:'New engine at sale',prep:'Full prep before sale'},
+  '2024-brenthel-sand-car-1':{platform:'2024 Sand Car · Whipple LS3',races:[],miles:'Under 200 miles (about 10 hours)',prep:'Like new, turnkey'}
+};
+function poHistHtml(x){
+  const h=POHIST[x.id]||{};const rows=[];
+  if(h.platform)rows.push(['Platform',h.platform]);
+  rows.push(['Race history',h.races&&h.races.length?h.races.map(r=>`<span class="ph-race"><b>${r[3]}</b> ${r[1]} · ${r[2]} · ${r[0]}</span>`).join(''):'Ask for the full log']);
+  if(h.miles)rows.push(['Miles',h.miles]);
+  if(h.engine)rows.push(['Engine',h.engine]);
+  rows.push(['Last prep',h.prep||'Ask for the full log']);
+  return `<div class="po-hist"><div class="ph-head"><span class="eyebrow">Race history &amp; records</span><span class="ph-note">From Brenthel shop records</span></div>
+  <dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>
+  ${x.sold?'':`<a class="ph-link" onclick="openContact('Used Truck','Please send the full race and prep log for: ${x.t.replace(/['"\\]/g,'')}\\n')">Request the full race &amp; prep log →</a>`}</div>`;
+}
+function poBadge(x){const h=POHIST[x.id];if(!h||!h.races||!h.races.length)return '';const r=h.races[0];return `<span class="po-badge">${r[3]} · ${r[1].replace('SCORE ','')} ${r[0]}</span>`;}
 function renderPreowned(){
   const n={sale:PREOWNED.filter(x=>!x.sold).length,sold:PREOWNED.filter(x=>x.sold).length,all:PREOWNED.length};
   document.getElementById('poTabs').innerHTML=[['sale','For Sale'],['sold','Sold'],['all','All']].map(([k,l])=>`<button class="${k===poFilter?'on':''}" onclick="poFilter='${k}';renderPreowned()">${l} <span class="muted">(${n[k]})</span></button>`).join('');
   const list=PREOWNED.filter(x=>poFilter==='all'||(poFilter==='sold')===x.sold);
   document.getElementById('poGrid').innerHTML=list.map(x=>`<article class="po-card rv" onclick="openListing('${x.id}')" tabindex="0" onkeydown="if(event.key==='Enter')openListing('${x.id}')">
-    <div class="po-img"><img src="${x.img[0]}" alt="${x.t}" loading="lazy">${x.sold?'<div class="sold-stamp"><span>SOLD</span></div>':''}<span class="po-status ${x.sold?'sold':''}">${x.sold?'Sold':'For Sale'}</span>${x.img.length>1?`<span class="po-count">${x.img.length} photos</span>`:''}</div>
+    <div class="po-img"><img src="${x.img[0]}" alt="${x.t}" loading="lazy">${x.sold?'<div class="sold-stamp"><span>SOLD</span></div>':''}<span class="po-status ${x.sold?'sold':''}">${x.sold?'Sold':'For Sale'}</span>${x.img.length>1?`<span class="po-count">${x.img.length} photos</span>`:''}${poBadge(x)}</div>
     <div class="po-body"><h3>${x.t}</h3><div class="po-price${x.sold?' was':''}">${poMoney(x)}</div><p>${poLead(x)}</p><div class="prod-cta">${x.sold?'Sold':'Inquire for details'}<span>View →</span></div></div></article>`).join('');
   observeReveal();
 }
@@ -2791,11 +2825,12 @@ function openListing(id){
   const esc2=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   let gk=0;
   document.getElementById('poDesc').innerHTML=x.body.map(b=>b.h?`<div class="vd-group po-group"><div class="sg-bg" style="background-image:url('${x.img[(gk++)%x.img.length]}')"></div><h4>${esc2(b.h)}</h4><svg class="sg-line" viewBox="0 0 240 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3H214L230 16"/></svg><ul>${b.li.map(l=>`<li>${esc2(l)}</li>`).join('')}</ul></div>`:b.li?`<ul class="po-ul">${b.li.map(l=>`<li>${esc2(l)}</li>`).join('')}</ul>`:`<p>${esc2(b.p)}</p>`).join('');
+  document.getElementById('poHist').innerHTML=poHistHtml(x);
   document.getElementById('poSoldStamp').hidden=!x.sold;
   poShow(0);
   document.getElementById('poThumbs').innerHTML=x.img.length>1?x.img.map((src,i)=>`<button class="${i?'':'on'}${x.sold?' sold-th':''}" onclick="poShow(${i})" aria-label="Photo ${i+1}"><img src="${src}" alt="" loading="lazy"></button>`).join(''):'';
   go('listing');
-  if(history&&history.replaceState)history.replaceState(null,'','#listing/'+id);
+  if(history&&history.replaceState)setRoute('listing/'+id);
 }
 let poIdx=0;
 function poShow(i){poIdx=i;const im=document.getElementById('poImg');im.src=PHOTO_SETS.po[i];document.querySelectorAll('#poThumbs button').forEach((b,k)=>b.classList.toggle('on',k===i));}
@@ -3035,7 +3070,7 @@ function heliHTML(){
   <div class="svc-sec"><div class="eyebrow">N273BB</div>${photoGrid('s-heli',['images/heli/heli-1.jpg','images/heli/heli-3.jpg','images/heli/heli-2.jpg','images/heli/heli-4.jpg'])}</div>
   <div class="heli-book rv">
     <div><div class="eyebrow">Book the R44</div><h3>Booking now for races, events and productions.</h3><p>Tell us the date, location and what you need from the air, and our team will confirm availability.</p></div>
-    <div class="hero-actions" style="margin:0"><a class="btn primary" onclick="openContact('','Helicopter booking inquiry (R44)\\nDate(s): \\nLocation: \\nWhat you need (media, safety, recon, event...): ')">Check Availability <span>→</span></a><a class="btn ghost" onclick="go('services')">All Services</a></div>
+    <div class="hero-actions" style="margin:0"><a class="btn primary" onclick="openContact('','Helicopter booking inquiry (R44)\\nDate(s): \\nLocation: \\nWhat you need (media, safety, recon, event...): ')">Check Availability <span>→</span></a><a class="btn ghost" href="/services" onclick="go('services');return false">All Services</a></div>
   </div>`;
 }
 function openService(id){
@@ -3057,8 +3092,9 @@ function openService(id){
   document.getElementById('svcNote').innerHTML=s.note?`<div class="svc-note">${s.note}</div>`:'';
   const c=document.getElementById('svcCtaWrap');
   const primary=s.cta.href?`<a class="btn primary" href="${s.cta.href}" target="_blank" rel="noopener">${s.cta.label}</a>`:`<a class="btn primary" onclick="openContact('${{'arrive-race':'Arrive n Race',machining:'Parts',fabrication:'Truck Build',engineering:'Truck Build',prep:'I Want to Race'}[s.id]||''}')">${s.cta.label} <span>→</span></a>`;
-  c.innerHTML=s.heli?'':s.tts?ttsBookHTML():primary+`<a class="btn ghost" onclick="go('services')">All Services</a>`;
+  c.innerHTML=s.heli?'':s.tts?ttsBookHTML():primary+`<a class="btn ghost" href="/services" onclick="go('services');return false">All Services</a>`;
   go('service');
+  if(history&&history.replaceState)setRoute('service/'+id);
 }
 function renderNews(){
   document.getElementById('newsGrid').innerHTML=NEWS.map(n=>`
@@ -3188,6 +3224,7 @@ function openArticle(id){
     return h;
   }).join('')+(ul?'</ul>':'');
   go('article');
+  if(history&&history.replaceState)setRoute('article/'+id);
 }
 
 /* ============================================================ ROUTING ============================================================ */
@@ -3248,6 +3285,7 @@ function submitBuild(e){
   note.style.display='block';
 }
 
+function setRoute(h){const cur=location.pathname.replace(/^\/+|\/+$/g,'');const k=h.replace(/^vdetail/,'vehicle');history.replaceState(null,'',cur&&(cur===k||cur.startsWith(k+'/'))?location.pathname:'/#'+h);}
 function go(page,anchor){
   if(!PAGES.includes(page))page='home';
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -3258,7 +3296,7 @@ function go(page,anchor){
   closeMenu();loadImages();observeReveal();if(page==='livery')initLivery();
   if(anchor){setTimeout(()=>{const el=document.getElementById(anchor);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},90);}
   else window.scrollTo({top:0,behavior:'auto'});
-  if(history&&history.replaceState)history.replaceState(null,'','#'+page);
+  if(history&&history.replaceState)setRoute(''+page);
 }
 /* Livery builder: load the framed app on first visit, match the dark theme, size the frame to its content */
 function initLivery(){
@@ -3519,7 +3557,7 @@ function renderShop(){
 }
 function openShop(cat,anchor){
   shopCat=SHOP_CATS[cat]?cat:'all';renderShop();go('shop',anchor);
-  if(history&&history.replaceState)history.replaceState(null,'','#shop'+(shopCat==='all'?'':'/'+shopCat));
+  if(history&&history.replaceState)setRoute('shop'+(shopCat==='all'?'':'/'+shopCat));
 }
 function openProduct(id){
   const p=PRODUCTS.find(x=>x.id===id);if(!p){openShop('all');return;}
@@ -3543,7 +3581,7 @@ function openProduct(id){
   const more=PRODUCTS.filter(x=>x.id!==id).sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)).slice(0,3);
   document.getElementById('pdMore').innerHTML=more.map(prodCard).join('');
   go('product');
-  if(history&&history.replaceState)history.replaceState(null,'','#product/'+id);
+  if(history&&history.replaceState)setRoute('product/'+id);
 }
 function pdShow(i){
   const p=PRODUCTS.find(x=>x.id===pdId);pdIdx=i;
@@ -3634,11 +3672,11 @@ function openParts(cat){
   partsCat=(cat==='all'||PART_CATS.some(c=>c.id===cat))?cat:'all';
   const q=document.getElementById('partsQ');if(q&&partsCat!=='all'){q.value='';partsQuery='';}
   renderParts();go('parts',partsCat==='all'?undefined:'partsSec');
-  if(history&&history.replaceState)history.replaceState(null,'','#parts'+(partsCat==='all'?'':'/'+partsCat));
+  if(history&&history.replaceState)setRoute('parts'+(partsCat==='all'?'':'/'+partsCat));
 }
 function requestPart(i){const x=PARTS[i];openContact('Parts',`Part request: ${x.brand} - ${x.name}${x.sku?' ('+x.sku+')':''}\nVehicle / quantity / details: `);}
 renderShop();renderCart();renderParts();observeReveal();
-(function(){const h=(location.hash||'').replace('#','').split('?')[0];const [pg,arg]=h.split('/');if(pg==='parts')openParts(arg||'all');else if(pg==='listing'&&arg)openListing(arg);else if(pg==='product'&&arg)openProduct(arg);else if(pg==='shop'&&arg)openShop(arg);else if(h&&PAGES.includes(h))go(h);})();
+(function(){let h=(location.hash||'').replace('#','').split('?')[0];if(!h)h=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\/index\.html$/,'');const [pg,arg]=h.split('/');if(pg==='parts')openParts(arg||'all');else if(pg==='listing'&&arg)openListing(arg);else if(pg==='product'&&arg)openProduct(arg);else if(pg==='shop'&&arg)openShop(arg);else if(pg==='vehicle'&&arg)openVehicle(arg);else if(pg==='article'&&arg)openArticle(arg);else if(pg==='service'&&arg)openService(arg);else if(h&&PAGES.includes(h))go(h);})();
 /* Vehicles page: studio cutouts float above the white panel; the card tilts in 3D with the pointer (scroll on touch) */
 (function(){
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
