@@ -1,0 +1,25 @@
+name: Fetch old site policy pages
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/fetch-policies.yml"]
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p .old-site/html/policies
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          for p in policies/privacy-policy pages/data-sharing-opt-out; do
+            for i in 1 2 3 4 5; do
+              code=$(curl -sS -A "$UA" -o ".old-site/html/${p//\//__}.html" -w '%{http_code}' "https://brenthelindustries.com/$p")
+              echo "$p $code"; [ "$code" = 200 ] && break; sleep $((i*15))
+            done
+          done
+          ls -la .old-site/html/
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Snapshot: old site privacy policy + data sharing opt-out pages"
+          file_pattern: ".old-site/html/*.html"
