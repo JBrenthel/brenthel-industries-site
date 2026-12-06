@@ -13,6 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install --quiet pillow
+      - run: python3 tools/fetch_missing.py
       - run: python3 tools/preowned_sync.py
       - run: pip install --quiet playwright && python3 -m playwright install --with-deps chromium
       - run: python3 tools/prerender.py
