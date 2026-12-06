@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://brenthelindustries.com"
-OUT_DIRS = ["vehicles", "vehicle", "compare", "preowned", "listing", "wins", "services", "service",
+OUT_DIRS = ["privacy", "policies", "search", "cart", "account", "vehicles", "vehicle", "compare", "preowned", "listing", "wins", "services", "service",
             "media", "gallery", "news", "article", "about", "contact", "build", "shop", "product",
             "parts", "sponsors", "schedule", "pages", "products", "collections", "blogs"]
 
@@ -43,6 +43,7 @@ PAGES = {  # route -> (title, description)
     "parts": ("Parts — Trophy Truck & Race Parts", "Brenthel race parts and components."),
     "sponsors": ("Partners & Sponsors", "The partners and sponsors behind the Brenthel race program."),
     "schedule": ("Race Schedule", "Where Brenthel trucks are racing next."),
+    "privacy": ("Privacy Policy", "How Brenthel Industries collects, uses and protects your information, and your privacy choices."),
 }
 SUFFIX = " | Brenthel Industries"
 
@@ -55,7 +56,7 @@ OLD_PAGES = {
     "2wd-tt-build-sheet": "/build", "2-seater-sand-car-build-sheet": "/build", "4-seat-sand-car-build-sheet": "/build",
     "tt-awd": "/vehicle/awd-trophy-truck", "2wd-tt": "/vehicle/2wd-trophy-truck", "gen-3-5-tt": "/vehicle/2wd-trophy-truck",
     "gen-3-5-6100-tt": "/vehicle/gen35-6100", "gen-4-tt": "/vehicle/gen4-6100", "luxury-prerunner": "/vehicle/luxury-prerunner",
-    "gen-1-sandcar": "/vehicle/sandcar-2", "data-sharing-opt-out": "/contact",
+    "gen-1-sandcar": "/vehicle/sandcar-2", "data-sharing-opt-out": "/privacy#choices",
 }
 OLD_BLOG = {  # old blog handle -> NEWS id
     "14-year-old-colton-brenthel-at-the-2026-mint-400": "colton-mint400-2026",
@@ -193,7 +194,9 @@ def main():
 
     # Redirect pages for old Shopify URLs (static fallback; real 301s go in Cloudflare at go-live)
     listing_ids = {x["id"] for x in data["listings"]}
-    redirects = {"/collections/frontpage": "/", "/collections/pre-owned-vehicles": "/preowned", "/blogs/bi-blog": "/news"}
+    redirects = {"/collections/frontpage": "/", "/collections/pre-owned-vehicles": "/preowned", "/blogs/bi-blog": "/news",
+                 "/collections/all": "/preowned", "/collections": "/preowned", "/search": "/", "/policies/privacy-policy": "/privacy",
+                 "/cart": "/shop", "/account": "/shop", "/pages/arrive-drive": "/services", "/pages/arrive-race": "/service/arrive-race"}
     for k, v in OLD_PAGES.items():
         redirects[f"/pages/{k}"] = v
     for k, v in OLD_BLOG.items():
@@ -217,7 +220,8 @@ def main():
     with open(ROOT / "tools" / "redirects.csv", "w") as f:
         f.write("source_url,target_url,status_code,preserve_query_string\n")
         for old, new in sorted(redirects.items()):
-            f.write(f"brenthelindustries.com{old},{SITE}{new},301,TRUE\n")
+            tgt = f"https://shop.brenthelindustries.com{old}" if old in ("/cart", "/account") else f"{SITE}{new}"
+            f.write(f"brenthelindustries.com{old},{tgt},301,TRUE\n")
 
     urls = ["/"] + made + ["/livery-builder.html"]
     (ROOT / "sitemap.xml").write_text(

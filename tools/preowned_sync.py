@@ -33,7 +33,9 @@ def body_blocks(h):
     if not out:
         t = clean(h)
         if t: out.append({'p': t})
-    return out
+    # seller contact lines from the old listings; the listing page has its own contact button
+    drop = re.compile(r'^(contact \w+|(text|call|email)\s*[–-].*|\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}|\S+\x40\S+)$', re.I)
+    return [b for b in out if not ('p' in b and drop.match(b['p']))]
 
 def clean(x):
     x = re.sub(r'(?i)<br\s*/?>', ' ', x or '')
