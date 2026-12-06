@@ -961,6 +961,12 @@ footer{border-top:2px solid transparent;border-image:linear-gradient(90deg,var(-
 .po-card{cursor:pointer}
 .po-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .po-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0c0c0e}
+.sold-stamp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
+.sold-stamp span{font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:.18em;font-size:clamp(28px,7vw,64px);color:#fff;border:4px solid #fff;padding:.08em .5em;transform:rotate(-14deg);background:rgba(200,24,24,.82);box-shadow:0 6px 24px rgba(0,0,0,.45);text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.po-card .sold-stamp span{font-size:clamp(22px,3.2vw,40px);border-width:3px}
+.pd-main.po-main{position:relative}
+.po-thumbs button.sold-th{position:relative}.po-thumbs button.sold-th::after{content:'SOLD';position:absolute;inset:auto 0 0 0;font:700 9px/1.6 'Oswald',sans-serif;letter-spacing:.14em;color:#fff;background:rgba(200,24,24,.85);text-align:center}
+
 .po-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
 .po-card:hover .po-img img{transform:scale(1.04)}
 .po-count{position:absolute;bottom:12px;left:12px;font-family:'Oswald';text-transform:uppercase;letter-spacing:.12em;font-size:10.5px;background:rgba(0,0,0,.65);color:var(--fog);padding:5px 9px;border-radius:5px}
@@ -1382,7 +1388,7 @@ fbq('init', '1429487529267438');
       <div class="eyebrow">Featured Build</div>
       <h2 style="margin-top:14px">Luxury<br>Prerunner</h2>
       <p class="muted" style="margin-top:14px;max-width:460px">Race-level performance with high-end comfort, built to conquer the desert in style. Trophy-truck suspension underneath, a fully trimmed cockpit inside.</p>
-      <div class="spot-price"><b>From $825k</b><span>Roller from $399k</span></div>
+      <div class="spot-price"><b>From $850k</b><span>Roller from $399k</span></div>
       <div class="spot-thumbs">
         <button onclick="openSet('spot',0)"><img src="images/veh/lux-int-1.jpg" alt="Luxury Prerunner dash"></button>
         <button onclick="openSet('spot',1)"><img src="images/veh/lux-int-3.jpg" alt="Luxury Prerunner seats"></button>
@@ -1585,7 +1591,7 @@ fbq('init', '1429487529267438');
     <div class="crumb"><a onclick="go('home')">Home</a> / <a onclick="go('preowned')">Pre-Owned</a> / <span id="poCrumb"></span></div>
     <div class="pd-grid">
       <div class="pd-gal">
-        <div class="pd-main po-main" onclick="openSet('po',poIdx)"><img id="poImg" alt=""></div>
+        <div class="pd-main po-main" onclick="openSet('po',poIdx)"><img id="poImg" alt=""><div class="sold-stamp" id="poSoldStamp" hidden><span>SOLD</span></div></div>
         <div class="pd-thumbs po-thumbs" id="poThumbs"></div>
       </div>
       <div class="pd-info">
@@ -2151,7 +2157,7 @@ const VEHICLES = [
    hp:'525 HP',mph:'121 MPH',use:'RACE',price:'Starting at $545k',roller:'Roller from $250k'},
   {id:'luxury-prerunner',name:'Luxury Prerunner',cat:'street',tag:'Prerun · Luxury',tagClass:'',img:'images/luxury-prerunner.jpg',
    desc:'The Brenthel Luxury Prerunner blends race-level performance with high-end comfort, built to conquer the desert in style.',
-   hp:'—',mph:'135 MPH',use:'PRERUN / RECREATIONAL',price:'Starting at $825k',roller:'Roller from $399k'},
+   hp:'—',mph:'135 MPH',use:'PRERUN / RECREATIONAL',price:'Starting at $850k',roller:'Roller from $399k'},
   {id:'sandcar-2',name:'Gen 1 Sandcar / 2 Seat',cat:'sand',tag:'Sand · Recreational',tagClass:'',img:'images/sandcar-2-seat.jpg',
    desc:'The Gen 1 Sandcar is our newest addition to the duning world. Engineered with Brenthel race DNA for high-performance fun in the sand. Available in 2 or 4 seat configurations.',
    hp:'700 HP',mph:'125 MPH',use:'RECREATIONAL',price:'Starting at $299k'},
@@ -2191,7 +2197,7 @@ const VDETAIL={
     {g:'Wheels & Tires',i:['Six 17" Method beadlock wheels','Six 40" tires']},
     {g:'Cooling',i:['Custom dual-pass radiator w/ dual 14" fans','Oil cooler','Two transmission coolers','Power steering cooler']},
     {g:'Interior & Electronics',i:['Two Sparco seats w/ sliders + PRP CamLock harnesses','Driver 7" & passenger 12" HDS GPS','Carbon-fiber dash · fire suppression','Dual Total Power batteries · LIFE display','Data logging · speed pit limiter · hydraulic jacks']},
-    {g:'Fuel & Body',i:['95-gallon FIA/SCORE-legal fuel cell','Redundant Weldon fuel pumps','Full fiberglass body w/ aluminum paneling']}]},
+    {g:'Fuel & Body',i:['100+ gallon FIA/SCORE-legal fuel cell','Redundant Weldon fuel pumps','Full fiberglass body w/ aluminum paneling']}]},
  'gen35-6100':{intro:'The Gen 3.5 established Brenthel as a leader in off-road innovation, combining strength, speed, and reliability. Our premier spec-class trophy truck — a proven, race-ready package with Brenthel’s signature engineering throughout. Contact us for availability and delivery timelines.',
    specs:[
     {g:'Engine & Drivetrain',i:['Danzio P600 complete','Turbo 400 Culhane transmission','Fortin underdrive','Custom B.I. stainless headers','4" custom 4130 housing (fully TIG-welded, billet mounts)','300M gun-drilled 36-spline TT axles','10" Tubeworks cross-tie or Gearworks 3rd member','1480 driveline w/ Abro high-speed balance']},
@@ -2242,7 +2248,7 @@ const FLEET=['images/veh/fleet-1.jpg','images/veh/fleet-2.jpg','images/veh/fleet
 const CMP={
  '2wd-trophy-truck':{drive:'2WD',seats:2,engine:'Danzio P600 big block',trans:'Fortin FRST 4.0 5-spd sequential',shocks:'3.0" FOX coilovers · 4.5" FOX bypass',wheels:'17" Method beadlocks · 40" tires',fuel:'95 gal'},
  'awd-trophy-truck':{drive:'AWD',seats:2,engine:'Danzio P600 big block',trans:'Fortin FRST 4.0 5-spd sequential',shocks:'3.0" FOX coilovers · 4.5" FOX bypass',wheels:'17" Method beadlocks · 40" tires',fuel:'95 gal'},
- 'gen4-6100':{drive:'2WD',seats:2,engine:'Danzio P600',trans:'Turbo 400 Culhane + Fortin underdrive',shocks:'3.0" FOX coilovers · 4.4" FOX bypass',wheels:'17" Method beadlocks · 40" tires',fuel:'95 gal'},
+ 'gen4-6100':{drive:'2WD',seats:2,engine:'Danzio P600',trans:'Turbo 400 Culhane + Fortin underdrive',shocks:'3.0" FOX coilovers · 4.4" FOX bypass',wheels:'17" Method beadlocks · 40" tires',fuel:'100+ gal'},
  'gen35-6100':{drive:'2WD',seats:2,engine:'Danzio P600',trans:'Turbo 400 Culhane + Fortin underdrive',shocks:'3.0" FOX coilovers · 4.4" FOX bypass',wheels:'17" Method beadlocks · 40" tires',fuel:'95 gal'},
  'luxury-prerunner':{drive:'2WD',seats:2,engine:'LS3 · 600 HP',trans:'Turbo 400 Culhane + Fortin underdrive',shocks:'3.0" FOX coilovers · 4.5" FOX bypass',wheels:'17" Method beadlocks · 40" tires',fuel:'95 gal'},
  'sandcar-2':{drive:'2WD',seats:2,engine:'LS3 + Whipple supercharger',trans:'S5D manual · paddle shift',shocks:'2.0" coilovers · 3.0" FOX bypass',wheels:'—',fuel:'—'},
@@ -2749,7 +2755,7 @@ function renderPreowned(){
   document.getElementById('poTabs').innerHTML=[['sale','For Sale'],['sold','Sold'],['all','All']].map(([k,l])=>`<button class="${k===poFilter?'on':''}" onclick="poFilter='${k}';renderPreowned()">${l} <span class="muted">(${n[k]})</span></button>`).join('');
   const list=PREOWNED.filter(x=>poFilter==='all'||(poFilter==='sold')===x.sold);
   document.getElementById('poGrid').innerHTML=list.map(x=>`<article class="po-card rv" onclick="openListing('${x.id}')" tabindex="0" onkeydown="if(event.key==='Enter')openListing('${x.id}')">
-    <div class="po-img"><img src="${x.img[0]}" alt="${x.t}" loading="lazy"><span class="po-status ${x.sold?'sold':''}">${x.sold?'Sold':'For Sale'}</span>${x.img.length>1?`<span class="po-count">${x.img.length} photos</span>`:''}</div>
+    <div class="po-img"><img src="${x.img[0]}" alt="${x.t}" loading="lazy">${x.sold?'<div class="sold-stamp"><span>SOLD</span></div>':''}<span class="po-status ${x.sold?'sold':''}">${x.sold?'Sold':'For Sale'}</span>${x.img.length>1?`<span class="po-count">${x.img.length} photos</span>`:''}</div>
     <div class="po-body"><h3>${x.t}</h3><div class="po-price${x.sold?' was':''}">${poMoney(x)}</div><p>${poLead(x)}</p><div class="prod-cta">${x.sold?'Sold':'Inquire for details'}<span>View →</span></div></div></article>`).join('');
   observeReveal();
 }
@@ -2766,8 +2772,9 @@ function openListing(id){
   const esc2=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   let gk=0;
   document.getElementById('poDesc').innerHTML=x.body.map(b=>b.h?`<div class="vd-group po-group"><div class="sg-bg" style="background-image:url('${x.img[(gk++)%x.img.length]}')"></div><h4>${esc2(b.h)}</h4><svg class="sg-line" viewBox="0 0 240 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3H214L230 16"/></svg><ul>${b.li.map(l=>`<li>${esc2(l)}</li>`).join('')}</ul></div>`:b.li?`<ul class="po-ul">${b.li.map(l=>`<li>${esc2(l)}</li>`).join('')}</ul>`:`<p>${esc2(b.p)}</p>`).join('');
+  document.getElementById('poSoldStamp').hidden=!x.sold;
   poShow(0);
-  document.getElementById('poThumbs').innerHTML=x.img.length>1?x.img.map((src,i)=>`<button class="${i?'':'on'}" onclick="poShow(${i})" aria-label="Photo ${i+1}"><img src="${src}" alt="" loading="lazy"></button>`).join(''):'';
+  document.getElementById('poThumbs').innerHTML=x.img.length>1?x.img.map((src,i)=>`<button class="${i?'':'on'}${x.sold?' sold-th':''}" onclick="poShow(${i})" aria-label="Photo ${i+1}"><img src="${src}" alt="" loading="lazy"></button>`).join(''):'';
   go('listing');
   if(history&&history.replaceState)history.replaceState(null,'','#listing/'+id);
 }
@@ -3113,7 +3120,7 @@ const BUILD={
  '2wd-trophy-truck':{name:'2WD Trophy Truck',short:'2WD TT',img:'images/2wd-trophy-truck.jpg',base:625000,
   includes:['Danzio P600 complete engine','Turbo 400 Culhane transmission + Fortin Underdrive','Custom stainless headers','Front: 3.0" FOX coilovers + 4.4" FOX Bypass (BI valving)','Rear: 3.0" FOX coilovers + 4.4" FOX Bypass','Billet trailing & control arms','Six 17" Method beadlock wheels + six 40" tires','Two Sparco seats + two PRP CamLock harnesses','Driver/passenger GPS displays, data logging & brake pressure sensors','Fire suppression system','Full fiberglass body with aluminum paneling'],
   addons:[['AC (per unit)',9000],['Paddle shifting',8500],['Billet steering box',7000],['Spare parts kit',6500],['Wrap with custom design',3500],['Light package',3500],['Starlink mount',2100],['Toolbag / first aid',1500],['Fluid drink system',1200],['Mag Loc',500]]},
- 'luxury-prerunner':{name:'Luxury Prerunner',short:'Prerunner',img:'images/luxury-prerunner.jpg',base:825000,
+ 'luxury-prerunner':{name:'Luxury Prerunner',short:'Prerunner',img:'images/luxury-prerunner.jpg',base:850000,
   includes:['100% CAD-designed 4130 chassis, arms, geometry & fixtures','LS3 600hp engine + Culhane 4L80 transmission','3.0" FOX coilovers + 4.0" FOX bypass, billet hubs & uprights','Dual-pass radiator, dual electric fans, oil/trans coolers','Alcon 6-piston calipers + six 17" Method beadlock wheels','Six 40" tires','Two Sparco seats + CamLock harnesses','Motec display (driver), 12" HDS GPS (passenger), iPad center display','95-gallon FIA/SCORE-legal fuel cell'],
   addons:[['Supercharged 1000hp engine',55000],['FOX Live Valve',15000],['HOWE jacks',9500],['Paddle shifting',8500],['Carbon hood / bedsides',7500],['Starlink live streaming',6250],['Leather seat re-wrap',5500],['Spare parts package',5000],['Steering wheel actuator',2500],['Winch',2500],['Tool / first aid kit',1500]]},
  'sandcar-2':{name:'Gen 1 Sandcar · 2 Seat',short:'Sandcar 2',img:'images/sandcar-2-seat.jpg',base:299000,

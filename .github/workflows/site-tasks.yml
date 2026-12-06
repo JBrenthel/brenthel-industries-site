@@ -1,0 +1,19 @@
+name: Site tasks
+# Runs the scripts in tools/ and commits what they change. Runs when a script changes, or from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/*.py", ".github/workflows/site-tasks.yml"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - run: python3 tools/preowned_sync.py
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Site tasks: all old pre-owned listings and photos"
