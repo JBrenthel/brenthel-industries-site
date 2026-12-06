@@ -33,6 +33,9 @@
           if (payload.value) { d.value = payload.value; d.currency = 'USD'; }
           window.brenthelMeta.track('Lead', d, { eventId: res.eventId, browserOnly: true });
         }
+        if (res && res.eventId && payload.type !== 'Newsletter signup' && window.brenthelGoogleLead) {
+          window.brenthelGoogleLead({ email: payload.email, phone: payload.phone, value: payload.value, eventId: res.eventId });
+        }
         return res;
       });
   }
