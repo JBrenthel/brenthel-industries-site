@@ -1,0 +1,28 @@
+name: Compress hero video
+# One-time: shrink images/hero.mp4 (72 MB) to 720p, 24 fps, no audio (~10 MB). Same file name, so no page changes.
+# Runs when this file is added or changed, or on demand from the Actions tab. Skips if the video is already small.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/compress-hero.yml"]
+permissions:
+  contents: write
+jobs:
+  compress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Compress
+        run: |
+          size=$(stat -c %s images/hero.mp4)
+          echo "before: $size bytes"
+          if [ "$size" -lt 20000000 ]; then echo "already small, skipping"; exit 0; fi
+          ffmpeg -y -loglevel error -i images/hero.mp4 -vf "scale=-2:720,fps=24" -c:v libx264 -preset slow -crf 32 -an -movflags +faststart /tmp/hero.mp4
+          mv /tmp/hero.mp4 images/hero.mp4
+          echo "after: $(stat -c %s images/hero.mp4) bytes"
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Hero video: 72 MB to about 10 MB (720p, 24 fps, no audio)"
+          file_pattern: "images/hero.mp4"
