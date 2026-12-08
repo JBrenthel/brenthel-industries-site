@@ -79,6 +79,37 @@ The Actions do anything that needs the internet.
   - shorter menu ("Build & Price ▾");
   - timeline with the 2026 season, Dakar 2014, Johnson Valley campus.
 
+## Phase: parts expansion (decided 12/7, after a Camburg comparison)
+Goal: more small, repeat-buy race and builder parts next to the big-ticket arms, bodies and headers.
+**No kits.** That means no vehicle bolt-on kits and no uniball, clevis, seal or rebuild, hardware or hand-brake kits. Sell individual parts only.
+Add each to PARTS in index.html with `st:'call'` until Jonathan prices it. Then run prerender and check the parts pages on desktop and phone.
+Camburg reference prices are in brackets (Dec 2026) and are for positioning only.
+1. **Uniball parts (fab):**
+   - uniballs (1", 1.25", 1.5") sold on their own;
+   - hi-misalignment spacers by size (1"×5/8", 1"×3/4", 1.25"×5/8", 1.5"×3/4") [$25–50 pair];
+   - uniball spacers;
+   - more uniball cup sizes (1.25").
+2. **4130 billet tube clamps (fab):** 3/4", 1", 1.625", 2" in .065/.083/.095/.120 wall [$25–40].
+3. **Fender washers (fab):** colored, black/silver/red/blue/gold, in 10-packs; aluminum with 1/8" tab [$30–55].
+4. **Weld-on brackets (fab):** billet shock mounts (1.5" 4130, pair) [$60], weld-on and bolt-on multi-purpose brackets [$10–12], link mounts.
+5. **Limit straps (suspension)** [$36].
+6. **Bump stops (suspension):** bump stops, bump cans (2.0" air, 2.5"), bolt-on clamp mounts [$40–165].
+7. **Axle housing parts (driveline):**
+   - caliper tabs for 3.50/4.00 housings with 12/13/14" rotors [$60–65];
+   - billet Jamar caliper bracket set for 4.00 / 14" rotor [$450] (pairs with our Jamar rotor adapters);
+   - housing vents (-8/-10 AN);
+   - drain plug.
+8. **Hub service parts (hubs):**
+   - hub wrenches by series [$150–200];
+   - hub seals;
+   - front hub cover plates;
+   - rear drive plates in more series.
+9. **Shock service parts (shocks):** replacement rod ends (+1/+2/+3"), spring perches, slider and crossover nuts for the King shocks we sell [$70–225].
+10. **Hydraulic hand brake (acc/brakes),** single unit, not a kit [$290 ref].
+11. **Steering clevis bolts** sold individually by thread (M14–M22).
+
+Later idea, not in this phase: a **rear-end builder** under Build & Price. It would be a step-by-step configurator (width, housing, hubs, axles, brakes, 3rd member, labor) that sends the build and total to the Hub as a lead, like Camburg's. Jonathan decides.
+
 ## Open / go-live checklist
 1. Hub: merge and deploy `website-leads`, then change `HUB_LEAD_URL` to the live Hub.
 2. Parts stock recount (statuses are best guesses from the xlsx).
