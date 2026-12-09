@@ -1,0 +1,35 @@
+name: Lighthouse old vs new (temp)
+on:
+  push:
+    branches: [claude/lighthouse-compare]
+jobs:
+  lh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i -g lighthouse@12 >/dev/null 2>&1
+      - name: Run
+        run: |
+          OLD=https://brenthelindustries.com; NEW=https://test.brenthelindustries.com
+          pairs="home|/|/
+          vehicle|/pages/2wd-tt|/vehicle/2wd-trophy-truck
+          preowned|/collections/pre-owned-vehicles|/preowned
+          about|/pages/about-us|/about
+          article|/blogs/bi-blog/brenthel-wins-the-baja-400|/article/baja400-2026"
+          echo "$pairs" | while IFS='|' read n o w; do
+            for form in mobile desktop; do
+              for side in old new; do
+                if [ $side = old ]; then u=$OLD$o; else u=$NEW$w; fi
+                extra=""; [ $form = desktop ] && extra="--preset=desktop"
+                best=""
+                for i in 1 2; do
+                  lighthouse "$u" $extra --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,seo,accessibility,best-practices --output=json --output-path=/tmp/r.json >/dev/null 2>&1 || continue
+                  line=$(node -e 'const r=require("/tmp/r.json"),c=r.categories,a=r.audits;const s=k=>c[k]?Math.round(c[k].score*100):"-";console.log([s("performance"),s("seo"),s("accessibility"),s("best-practices"),(a["largest-contentful-paint"].numericValue/1000).toFixed(1),(a["total-blocking-time"].numericValue|0),a["cumulative-layout-shift"].numericValue.toFixed(2),Math.round(a["total-byte-weight"].numericValue/1024),a["network-requests"].details.items.length].join(" "))')
+                  p=${line%% *}; bp=${best%% *}; if [ -z "$best" ] || [ "$p" -gt "${bp:-0}" ]; then best=$line; fi
+                done
+                echo "LH $n $form $side $best"
+              done
+            done
+          done
+          echo "cols: perf seo a11y bestpractices LCP_s TBT_ms CLS KB requests"
