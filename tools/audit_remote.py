@@ -30,6 +30,7 @@ for dom in ["brenthelindustries.com", "brentheltts.com"]:
     u = sitemap(f"https://{dom}/sitemap.xml")
     (OUT / f"old-urls-{dom}.txt").write_text("\n".join(sorted(set(u))) + "\n")
     print(dom, "old sitemap URLs:", len(set(u)))
+    for x in sorted(set(u)): print("OLDURL", x)
 # external links in both repos
 links = set()
 for repo in sys.argv[1:]:
