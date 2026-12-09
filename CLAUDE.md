@@ -23,7 +23,7 @@ Moved from the claude.ai "Brenthel Sites" project on 12/7/2026.
   VEHICLES, PREOWNED (one JSON line), RESULTS, WINS `{yr,t,who,d}`, SERVICES, NEWS, POHIST (pre-owned race history), LOCATIONS, LINEAGE, TESTIMONIALS, PAGES, PRODUCTS, PART_CATS (16), PARTS `{cat,name,brand,d,st,sku,price}` (st = in/order/quote/call), YT_VIDEOS.
 - `setRoute()` keeps path URLs; nav links are `href="/x" onclick="go('x');return false"`.
 - `livery-builder.html` is a separate page.
-- **Pre-rendering:** `tools/prerender.py` (headless Chromium) writes `<route>/index.html` for every route (~127 pages), redirect stubs for old Shopify URLs (~76, meta refresh + JS), `sitemap.xml`, `robots.txt`, and `tools/redirects.csv` (for Cloudflare Bulk Redirects at go-live; /cart and /account → shop.brenthelindustries.com).
+- **Pre-rendering:** `tools/prerender.py` (headless Chromium) writes `<route>/index.html` for every route (~127 pages), redirect stubs for old Shopify URLs (~76, meta refresh + JS), `sitemap.xml`, `robots.txt`, and `tools/redirects.csv` (for Cloudflare Bulk Redirects at go-live; /cart and /account → /shop).
 - Generated folders (`vehicle/`, `article/`, `parts/`, `pages/`, `products/`, `collections/` …) come from prerender. Edit `index.html`, not the generated files.
 
 ## Tools and GitHub Actions
@@ -146,7 +146,7 @@ Notes:
 Later idea, not in this phase: a **rear-end builder** under Build & Price. It would be a step-by-step configurator (width, housing, hubs, axles, brakes, 3rd member, labor) that sends the build and total to the Hub as a lead, like Camburg's. Jonathan decides.
 
 ## Launch readiness (reviewed 12/8): NOT ready yet
-Jonathan 12/8: launch does not need Shopify checkout or parts sales. Blockers 2, 3 and the parts content below can wait. Launch needs blockers 1 and 4, the content OKs (privacy, pre-owned), and the should-fix list.
+Jonathan 12/8: launch does not need Shopify checkout or parts sales. The old Shopify store sold only ~3 items in a few years, so it can go offline when the domain moves; the plan is to build something better here. Blockers 2, 3 and the parts content below are post-launch. /cart and /account now redirect to /shop on the site (prerender.py + redirects.csv), not to a shop subdomain. Launch needs blockers 1 and 4, the content OKs (privacy, pre-owned), and the should-fix list.
 The site works on the test host. These block launching on brenthelindustries.com:
 
 ### Blockers (in this order)
@@ -185,7 +185,7 @@ The site works on the test host. These block launching on brenthelindustries.com
 3. Workers: add routes `brenthelindustries.com/api/meta-event` and `brenthelindustries.com/api/yt-feed`. Delete META_TEST_EVENT_CODE.
 4. Server: real-domain nginx block + certificate + no noindex.
 5. Google Search Console: verify the domain (TXT already there), submit `sitemap.xml`, request indexing for the home page.
-6. Shopify: install or confirm the Google & YouTube and Facebook & Instagram apps for Purchase events. Turn on enhanced conversions.
+6. Shopify: nothing at launch. The old store goes offline. Purchase tracking comes with the future checkout.
 
 ### Checks after DNS moves (same day)
 - Crawl every URL in sitemap.xml on the real domain: all 200, canonical = brenthelindustries.com, no noindex header.
@@ -195,9 +195,9 @@ The site works on the test host. These block launching on brenthelindustries.com
   - an email arrives at info@brenthel.com;
   - Meta Test Events shows Lead (browser + server, same event id);
   - the Google Ads conversion fires.
-- Test checkout order on Shopify with a 100% discount code; Purchase shows in Meta and Google. Then cancel it.
+- (Post-launch, once Shopify checkout exists) test order with a 100% discount code; Purchase shows in Meta and Google.
 - Logos, header and menus on desktop and phone (iPhone + Android widths).
-- SSL padlock on apex, www and shop. www redirects to the apex.
+- SSL padlock on apex and www. www redirects to the apex.
 - Images and YouTube feed load (`/api/yt-feed`). The hero video plays on phone.
 - server-status.txt shows the latest commit.
 

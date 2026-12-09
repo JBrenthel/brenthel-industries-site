@@ -220,7 +220,8 @@ def main():
     with open(ROOT / "tools" / "redirects.csv", "w") as f:
         f.write("source_url,target_url,status_code,preserve_query_string\n")
         for old, new in sorted(redirects.items()):
-            tgt = f"https://shop.brenthelindustries.com{old}" if old in ("/cart", "/account") else f"{SITE}{new}"
+            # Shopify store goes offline at launch (Jonathan 12/8), so /cart and /account land on the site's shop page.
+            tgt = f"{SITE}{new}"
             f.write(f"brenthelindustries.com{old},{tgt},301,TRUE\n")
 
     urls = ["/"] + made + ["/livery-builder.html"]

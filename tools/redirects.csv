@@ -1,5 +1,5 @@
 source_url,target_url,status_code,preserve_query_string
-brenthelindustries.com/account,https://shop.brenthelindustries.com/account,301,TRUE
+brenthelindustries.com/account,https://brenthelindustries.com/shop,301,TRUE
 brenthelindustries.com/blogs/bi-blog,https://brenthelindustries.com/news,301,TRUE
 brenthelindustries.com/blogs/bi-blog/14-year-old-colton-brenthel-at-the-2026-mint-400,https://brenthelindustries.com/article/colton-mint400-2026,301,TRUE
 brenthelindustries.com/blogs/bi-blog/brenthel-industries-delivers-elite-performance-at-2026-score-san-felipe-250,https://brenthelindustries.com/article/sanfelipe-2026,301,TRUE
@@ -7,7 +7,7 @@ brenthelindustries.com/blogs/bi-blog/brenthel-wins-the-baja-400,https://brenthel
 brenthelindustries.com/blogs/bi-blog/colton-brenthel-makes-his-race-debut-%F0%9F%8F%81,https://brenthelindustries.com/article/colton-debut-2026,301,TRUE
 brenthelindustries.com/blogs/bi-blog/from-first-race-to-full-season-patrick-wieland-commits-to-brenthel-industries-for-2026-score-season,https://brenthelindustries.com/article/wieland-2026,301,TRUE
 brenthelindustries.com/blogs/bi-blog/gerard-lopez-enters-trophy-truck-racing-with-brenthel-industries,https://brenthelindustries.com/article/gerard-lopez-2026,301,TRUE
-brenthelindustries.com/cart,https://shop.brenthelindustries.com/cart,301,TRUE
+brenthelindustries.com/cart,https://brenthelindustries.com/shop,301,TRUE
 brenthelindustries.com/collections,https://brenthelindustries.com/preowned,301,TRUE
 brenthelindustries.com/collections/all,https://brenthelindustries.com/preowned,301,TRUE
 brenthelindustries.com/collections/frontpage,https://brenthelindustries.com/,301,TRUE
