@@ -84,6 +84,11 @@ The Actions do anything that needs the internet.
 - Fixed: Google Ads tag never configured (no `gtag()`/`config`, so lead conversions never fired); Instagram tiles on /media showed "images/ig-1.jpg" labels (now race photos); two school links that 404 before the cutover; Livery Builder requests now go to the Hub (they were only saved inside claude.ai); short meta descriptions; duplicate Desert tee titles.
 - Old Shopify sitemap now lists 70 URLs; the only new one without a stub is `/agents.md` (a Shopify system file, no redirect needed).
 
+## Speed (12/9)
+- Lighthouse old vs new (before this fix): every new page downloaded ~25 MB (the old Shopify pages ~2-16 MB) because the photo loader fetched every photo on the whole site, pre-rendered pages had other pages' photos baked in, and the 7.7 MB hero video loaded on every page.
+- Fix: photos load only when on screen (IntersectionObserver in `loadImages()`); prerender strips photos of hidden pages and marks their `<img>` lazy; runtime-built `<img>` are `loading="lazy"`; hero video starts after load, only on the home page, `images/hero-mobile.mp4` (432p, 2.4 MB) on phones; 32 oversized JPGs re-saved (max 1920 px, q78, same names). Result locally: 1.4-5.7 MB per page.
+- When adding photos: keep them under ~400 KB and 1920 px wide.
+
 ## Phase: parts expansion (decided 12/7, after a Camburg comparison)
 Goal: more small, repeat-buy race and builder parts next to the big-ticket arms, bodies and headers.
 **No kits.** That means no vehicle bolt-on kits and no uniball, clevis, seal or rebuild, hardware or hand-brake kits. Sell individual parts only.

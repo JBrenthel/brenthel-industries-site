@@ -105,6 +105,16 @@ CLEAN_JS = r"""
   document.querySelectorAll('script[data-prerender-ld]').forEach(e => e.remove());
   if (ld) { const s = document.createElement('script'); s.type = 'application/ld+json'; s.dataset.prerenderLd = '1'; s.textContent = ld; document.head.appendChild(s); }
   document.querySelectorAll('.rv:not([data-count])').forEach(e => e.classList.add('in'));
+  // keep only the shown page's photos in the HTML; photos of hidden pages load when that page is opened
+  const active = document.querySelector('.page.active');
+  document.querySelectorAll('.media[data-img]').forEach(m => {
+    m.removeAttribute('data-obs');
+    if (active && active.contains(m)) return;
+    m.querySelectorAll(':scope > img').forEach(i => i.remove());
+    m.removeAttribute('data-done'); m.classList.remove('loaded');
+  });
+  document.querySelectorAll('img').forEach(i => { if (!(active && active.contains(i)) && !i.closest('header, nav, #preloader')) i.setAttribute('loading', 'lazy'); });
+  const hv = document.getElementById('heroVideo'); if (hv) { hv.removeAttribute('src'); hv.pause && hv.pause(); }
   return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 }
 """

@@ -1366,8 +1366,7 @@ fbq('init', '1429487529267438');
 <!-- ============================================================ HOME ============================================================ -->
 <div class="page active" id="page-home">
   <section class="hero">
-    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="images/hero.jpg">
-      <source src="images/hero.mp4" type="video/mp4">
+    <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="images/hero.jpg" data-src="images/hero.mp4" data-src-mobile="images/hero-mobile.mp4">
     </video>
     <div class="hero-scrim"></div>
     <div class="wrap hero-inner">
@@ -2729,7 +2728,7 @@ const SPONSORS=[
 function renderSponsors(){
   const t=document.getElementById('sponsorTrack');if(!t)return;
   const sep='<span class="sp-dot">◆</span>';
-  const unit=SPONSORS.map(s=>`<span class="sp-item" onclick="go('sponsors')" title="${s.name}">${s.img?`<img src="${s.img}" alt="${s.name}" class="${s.mono?'mono':''}${s.big?' big':''}">`:`<b class="sp-word">${s.name}</b>`}</span>`).join(sep)+sep;
+  const unit=SPONSORS.map(s=>`<span class="sp-item" onclick="go('sponsors')" title="${s.name}">${s.img?`<img loading="lazy" src="${s.img}" alt="${s.name}" class="${s.mono?'mono':''}${s.big?' big':''}">`:`<b class="sp-word">${s.name}</b>`}</span>`).join(sep)+sep;
   const half=unit.repeat(2);
   t.innerHTML=half+half;
 }
@@ -2883,7 +2882,7 @@ function renderCompare(){
   const diffOnly=document.getElementById('cmpDiff').checked;
   const cols=`grid-template-columns:var(--cmpk) repeat(${vs.length},minmax(var(--cmpc),1fr))`;
   let h=`<div class="cmp-row cmp-head" style="${cols}"><div></div>`+vs.map(v=>`
-    <div class="cmp-card"><div class="cmp-img" onclick="openVehicle('${v.id}')"><img src="${v.img}" alt="${v.name}"></div>
+    <div class="cmp-card"><div class="cmp-img" onclick="openVehicle('${v.id}')"><img loading="lazy" src="${v.img}" alt="${v.name}"></div>
       <span class="veh-tag ${v.tagClass}" style="position:static;display:inline-block;margin-top:12px">${v.tag}</span>
       <h3>${v.name}</h3>
       <div class="cmp-ctas"><a class="btn ghost sm" onclick="openVehicle('${v.id}')">Details</a>${v.soon?'':v.nobuild?`<a class="btn primary sm" onclick="openContact('Truck Build')">Inquire</a>`:`<a class="btn primary sm" onclick="openBuild('${v.id}')">Build &amp; Price</a>`}</div>
@@ -2918,7 +2917,7 @@ function renderPrograms(){
     </a>`).join('');
   document.getElementById('family').innerHTML=FAMILY.map(f=>`
     <a class="fam rv" ${f.go?`onclick="go('${f.go}')"`:`href="${f.url}" target="_blank" rel="noopener"`}>
-      ${f.img?`<div class="media" data-img="${f.img}" data-label="${f.t}"></div>`:f.logo?`<div class="fam-logo${f.logoSub?' has-sub':''}"><img src="${f.logo}" alt="${f.t}">${f.logoSub?`<span class="fl-sub">${f.logoSub}</span>`:''}</div>`:`<div class="fam-soon" aria-label="${f.t} coming soon"><span class="fs-k">${f.t}</span><span class="fs-big">Coming<br>Soon</span><span class="fs-stripe"></span></div>`}
+      ${f.img?`<div class="media" data-img="${f.img}" data-label="${f.t}"></div>`:f.logo?`<div class="fam-logo${f.logoSub?' has-sub':''}"><img loading="lazy" src="${f.logo}" alt="${f.t}">${f.logoSub?`<span class="fl-sub">${f.logoSub}</span>`:''}</div>`:`<div class="fam-soon" aria-label="${f.t} coming soon"><span class="fs-k">${f.t}</span><span class="fs-big">Coming<br>Soon</span><span class="fs-stripe"></span></div>`}
       <div class="fam-body"><h3>${f.t}</h3><p>${f.d}</p><span class="prog-cta">${f.cta}${f.go?' →':' ↗'}</span></div>
     </a>`).join('');
 }
@@ -3230,7 +3229,7 @@ function openService(id){
     (s.gallery?`<div class="svc-sec"><div class="eyebrow">${s.galleryTitle||'From the shop floor'}</div>${photoGrid('s-'+s.id,s.gallery)}</div>`:'')+
     (s.process?`<div class="svc-sec"><div class="eyebrow">How a project runs</div><ol class="svc-steps">${s.process.map((p,i)=>`<li class="rv"><span class="st-n">${String(i+1).padStart(2,'0')}</span><b>${p[0]}</b>${p[1]?`<span>${p[1]}</span>`:''}</li>`).join('')}</ol></div>`:'')+
     (s.projects?`<div class="svc-sec"><div class="eyebrow">Featured Projects</div><div class="proj-grid">${s.projects.map((p,pi)=>`<article class="proj rv${p.imgs?' has-img':''}">${p.imgs?`<div class="proj-gal">${p.imgs.map((im,ii)=>`<button class="pg${ii===0?' main':''}" onclick="openProjPhotos('${s.id}',${pi},${ii})" aria-label="${im[1]}"><img src="${im[0]}" alt="${im[1]}" loading="lazy"></button>`).join('')}</div>`:''}<div class="proj-txt"><div class="proj-tags">${(p.yr?`<span>${p.yr}</span>`:'')+p.tags.map(t=>`<span>${t}</span>`).join('')}</div><h3>${p.t}</h3>${p.sub?`<div class="proj-sub">${p.sub}</div>`:''}<p>${p.d}</p></div></article>`).join('')}</div></div>`:'');
-  document.getElementById('svcFeatures').innerHTML=s.features.map(f=>`<div class="svc-card rv">${f.img?`<div class="svc-photo${f.cover||/images\/shop\//.test(f.img)?' cover':''}"><img src="${f.img}" alt="${f.t}"></div>`:''}<h3>${f.t}</h3><svg class="sg-line card-line" viewBox="0 0 240 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3H214L230 16"/></svg><p>${f.d}</p></div>`).join('');
+  document.getElementById('svcFeatures').innerHTML=s.features.map(f=>`<div class="svc-card rv">${f.img?`<div class="svc-photo${f.cover||/images\/shop\//.test(f.img)?' cover':''}"><img loading="lazy" src="${f.img}" alt="${f.t}"></div>`:''}<h3>${f.t}</h3><svg class="sg-line card-line" viewBox="0 0 240 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3H214L230 16"/></svg><p>${f.d}</p></div>`).join('');
   document.getElementById('svcNote').innerHTML=s.note?`<div class="svc-note">${s.note}</div>`:'';
   const c=document.getElementById('svcCtaWrap');
   const primary=s.cta.href?`<a class="btn primary" href="${s.cta.href}" target="_blank" rel="noopener">${s.cta.label}</a>`:`<a class="btn primary" onclick="openContact('${{'arrive-race':'Arrive n Race',machining:'Parts',fabrication:'Truck Build',engineering:'Truck Build',prep:'I Want to Race'}[s.id]||''}')">${s.cta.label} <span>→</span></a>`;
@@ -3325,7 +3324,7 @@ function renderGallery(){
   document.getElementById('galTabs').innerHTML='<button class="on" onclick="filterGal(\'all\',this)">All Events</button>'+
     GALLERY.map(ev=>`<button onclick="filterGal('${ev.id}',this)">${ev.title}</button>`).join('');
   wrap.innerHTML=GALLERY.map(ev=>{
-    const tiles=ev.photos.map(p=>`<div class="gal-tile rv" onclick="galFlat=galAll;openLightbox(${galAll.indexOf(p)})"><img src="${p}" alt="${ev.title}"></div>`).join('');
+    const tiles=ev.photos.map(p=>`<div class="gal-tile rv" onclick="galFlat=galAll;openLightbox(${galAll.indexOf(p)})"><img loading="lazy" src="${p}" alt="${ev.title}"></div>`).join('');
     return `<div class="gal-event" data-event="${ev.id}"><div class="gal-event-head"><h2>${ev.title}</h2><span>${ev.date} · ${ev.location} · ${ev.photos.length} photos</span></div><div class="gal-photos">${tiles}</div></div>`;
   }).join('');
   observeReveal();
@@ -3440,6 +3439,7 @@ function go(page,anchor){
   if(anchor){setTimeout(()=>{const el=document.getElementById(anchor);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},90);}
   else window.scrollTo({top:0,behavior:'auto'});
   if(history&&history.replaceState)setRoute(''+page);
+  if(page==='home'&&document.readyState==='complete')startHero();
 }
 /* Livery builder: load the framed app on first visit, match the dark theme, size the frame to its content */
 function initLivery(){
@@ -3457,8 +3457,21 @@ function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
 function closeMenu(){document.getElementById('menu').classList.remove('open')}
 
 /* ============================================================ IMAGE LOADER ============================================================ */
+/* Hero video starts after the page has loaded (the poster shows first); phones get the smaller file */
+function startHero(){const v=document.getElementById('heroVideo');const pg=document.getElementById('page-home');
+  if(!v||v.src||!pg||!pg.classList.contains('active')||(navigator.connection&&navigator.connection.saveData))return;
+  v.src=matchMedia('(max-width: 768px)').matches?v.dataset.srcMobile:v.dataset.src;v.play().catch(()=>{});}
+window.addEventListener('load',()=>setTimeout(startHero,300));
+/* Photos load only when their block is on screen (or close), so a page never downloads other pages' photos */
+let imgIO=null;
 function loadImages(){
-  document.querySelectorAll('.media[data-img]:not([data-done])').forEach(m=>{
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.media[data-img]:not([data-done])').forEach(loadMedia);return;}
+  if(!imgIO)imgIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){imgIO.unobserve(e.target);loadMedia(e.target);}}),{rootMargin:'800px 0px'});
+  document.querySelectorAll('.media[data-img]:not([data-done]):not([data-obs])').forEach(m=>{m.setAttribute('data-obs','1');imgIO.observe(m);});
+}
+function loadMedia(m){
+  if(m.hasAttribute('data-done'))return;
+  {
     m.setAttribute('data-done','1');
     const src=m.getAttribute('data-img');
     const test=new Image();
@@ -3466,7 +3479,7 @@ function loadImages(){
     test.onload=()=>{const img=document.createElement('img');img.alt=m.getAttribute('data-label')||'';img.onload=reveal;m.appendChild(img);img.src=src;if(img.complete)reveal();requestAnimationFrame(reveal);};
     test.onerror=()=>{};
     test.src=src;
-  });
+  }
 }
 let io;
 /* animated count-up for stat blocks with data-count (skipped for years / reduced motion) */
@@ -3737,7 +3750,7 @@ function openProduct(id){
   if(p.sizes)document.getElementById('pdSizes').innerHTML=p.sizes.map(z=>`<button type="button" onclick="pdPickSize('${z}')">${z}</button>`).join('');
   document.getElementById('pdDetails').innerHTML=`<div class="pd-lbl"><span>Details</span></div><dl>${p.det.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   pdShow(0);
-  document.getElementById('pdThumbs').innerHTML=p.img.length>1?p.img.map((src,i)=>`<button class="${i?'':'on'}" onclick="pdShow(${i})" aria-label="View image ${i+1}"><img src="${src}" alt=""></button>`).join(''):'';
+  document.getElementById('pdThumbs').innerHTML=p.img.length>1?p.img.map((src,i)=>`<button class="${i?'':'on'}" onclick="pdShow(${i})" aria-label="View image ${i+1}"><img loading="lazy" src="${src}" alt=""></button>`).join(''):'';
   const more=PRODUCTS.filter(x=>x.id!==id).sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)).slice(0,3);
   document.getElementById('pdMore').innerHTML=more.map(prodCard).join('');
   go('product');
@@ -3766,7 +3779,7 @@ function renderCart(){
   document.getElementById('cartBtn').classList.toggle('has',count>0);
   document.getElementById('cartSub').textContent=money(sub);
   document.getElementById('cartFoot').style.display=count?'':'none';
-  document.getElementById('cartItems').innerHTML=count?cart.map((c,i)=>{const p=PRODUCTS.find(x=>x.id===c.id);return `<div class="ci"><img src="${p.img[0]}" alt="${p.name}"><div><div class="n">${p.name}</div><div class="m">${p.sub}${c.size?' · Size '+c.size:''}</div><div class="qty"><button onclick="setQty(${i},-1)" aria-label="Decrease">−</button><span>${c.qty}</span><button onclick="setQty(${i},1)" aria-label="Increase">+</button></div></div><div class="r">${money(p.price*c.qty)}<button onclick="setQty(${i},-${c.qty})">Remove</button></div></div>`;}).join(''):`<div class="cart-empty">Your cart is empty.<br><a class="btn ghost sm" style="margin-top:18px" onclick="closeCart();go('shop')">Browse the Shop</a></div>`;
+  document.getElementById('cartItems').innerHTML=count?cart.map((c,i)=>{const p=PRODUCTS.find(x=>x.id===c.id);return `<div class="ci"><img loading="lazy" src="${p.img[0]}" alt="${p.name}"><div><div class="n">${p.name}</div><div class="m">${p.sub}${c.size?' · Size '+c.size:''}</div><div class="qty"><button onclick="setQty(${i},-1)" aria-label="Decrease">−</button><span>${c.qty}</span><button onclick="setQty(${i},1)" aria-label="Increase">+</button></div></div><div class="r">${money(p.price*c.qty)}<button onclick="setQty(${i},-${c.qty})">Remove</button></div></div>`;}).join(''):`<div class="cart-empty">Your cart is empty.<br><a class="btn ghost sm" style="margin-top:18px" onclick="closeCart();go('shop')">Browse the Shop</a></div>`;
 }
 function openCart(){document.getElementById('orderNote').style.display='none';document.getElementById('orderForm').style.display='';document.getElementById('cart').classList.add('open');document.getElementById('cartOv').classList.add('open');}
 function closeCart(){document.getElementById('cart').classList.remove('open');document.getElementById('cartOv').classList.remove('open');}
