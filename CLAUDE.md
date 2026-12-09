@@ -82,7 +82,7 @@ The Actions do anything that needs the internet.
 ## Phase: parts expansion (decided 12/7, after a Camburg comparison)
 Goal: more small, repeat-buy race and builder parts next to the big-ticket arms, bodies and headers.
 **No kits.** That means no vehicle bolt-on kits and no uniball, clevis, seal or rebuild, hardware or hand-brake kits. Sell individual parts only.
-**Pricing (Jonathan 12/8): use Camburg's prices for now.** Add each line below to PARTS in index.html with `st:'order'` and the price shown. Lines marked *call* get `price:null, st:'call'`. Then run prerender and check the parts pages on desktop and phone. Prices were taken from camburg.com on 12/7/2026.
+**Pricing on hold (Jonathan 12/8):** prices may be left off for now. Ask Jonathan before adding prices. The Camburg prices below are reference only. If he says go, add each line below to PARTS in index.html with `st:'order'` and the price shown. Lines marked *call* get `price:null, st:'call'`. Then run prerender and check the parts pages on desktop and phone. Prices were taken from camburg.com on 12/7/2026.
 
 | cat | name | price |
 |---|---|---|
@@ -146,6 +146,7 @@ Notes:
 Later idea, not in this phase: a **rear-end builder** under Build & Price. It would be a step-by-step configurator (width, housing, hubs, axles, brakes, 3rd member, labor) that sends the build and total to the Hub as a lead, like Camburg's. Jonathan decides.
 
 ## Launch readiness (reviewed 12/8): NOT ready yet
+Jonathan 12/8: launch does not need Shopify checkout or parts sales. Blockers 2, 3 and the parts content below can wait. Launch needs blockers 1 and 4, the content OKs (privacy, pre-owned), and the should-fix list.
 The site works on the test host. These block launching on brenthelindustries.com:
 
 ### Blockers (in this order)
