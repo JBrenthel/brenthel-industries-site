@@ -82,44 +82,124 @@ The Actions do anything that needs the internet.
 ## Phase: parts expansion (decided 12/7, after a Camburg comparison)
 Goal: more small, repeat-buy race and builder parts next to the big-ticket arms, bodies and headers.
 **No kits.** That means no vehicle bolt-on kits and no uniball, clevis, seal or rebuild, hardware or hand-brake kits. Sell individual parts only.
-Add each to PARTS in index.html with `st:'call'` until Jonathan prices it. Then run prerender and check the parts pages on desktop and phone.
-Camburg reference prices are in brackets (Dec 2026) and are for positioning only.
-1. **Uniball parts (fab):**
-   - uniballs (1", 1.25", 1.5") sold on their own;
-   - hi-misalignment spacers by size (1"×5/8", 1"×3/4", 1.25"×5/8", 1.5"×3/4") [$25–50 pair];
-   - uniball spacers;
-   - more uniball cup sizes (1.25").
-2. **4130 billet tube clamps (fab):** 3/4", 1", 1.625", 2" in .065/.083/.095/.120 wall [$25–40].
-3. **Fender washers (fab):** colored, black/silver/red/blue/gold, in 10-packs; aluminum with 1/8" tab [$30–55].
-4. **Weld-on brackets (fab):** billet shock mounts (1.5" 4130, pair) [$60], weld-on and bolt-on multi-purpose brackets [$10–12], link mounts.
-5. **Limit straps (suspension)** [$36].
-6. **Bump stops (suspension):** bump stops, bump cans (2.0" air, 2.5"), bolt-on clamp mounts [$40–165].
-7. **Axle housing parts (driveline):**
-   - caliper tabs for 3.50/4.00 housings with 12/13/14" rotors [$60–65];
-   - billet Jamar caliper bracket set for 4.00 / 14" rotor [$450] (pairs with our Jamar rotor adapters);
-   - housing vents (-8/-10 AN);
-   - drain plug.
-8. **Hub service parts (hubs):**
-   - hub wrenches by series [$150–200];
-   - hub seals;
-   - front hub cover plates;
-   - rear drive plates in more series.
-9. **Shock service parts (shocks):** replacement rod ends (+1/+2/+3"), spring perches, slider and crossover nuts for the King shocks we sell [$70–225].
-10. **Hydraulic hand brake (acc/brakes),** single unit, not a kit [$290 ref].
-11. **Steering clevis bolts** sold individually by thread (M14–M22).
+**Pricing (Jonathan 12/8): use Camburg's prices for now.** Add each line below to PARTS in index.html with `st:'order'` and the price shown. Lines marked *call* get `price:null, st:'call'`. Then run prerender and check the parts pages on desktop and phone. Prices were taken from camburg.com on 12/7/2026.
+
+| cat | name | price |
+|---|---|---|
+| fab | Hi-Misalignment Spacers 1" x 5/8" (pair) | 25 |
+| fab | Hi-Misalignment Spacers 1" x 5/8" Tall (pair) | 25 |
+| fab | Hi-Misalignment Spacers 1" x 3/4" (pair) | 25 |
+| fab | Hi-Misalignment Spacers 1.25" x 5/8" (pair) | 40 |
+| fab | Hi-Misalignment Spacers 1.5" x 3/4" (pair) | 50 |
+| fab | Uniball Spacers 9/16" ID (pair) | 28 |
+| fab | Uniball 1" / 1.25" / 1.5" (each) | *call* |
+| fab | Uniball Cups - 1.25" | *call* |
+| fab | 4130 Billet Tube Clamp 3/4" x .065 | 25 |
+| fab | 4130 Billet Tube Clamp 3/4" x .095 | 25 |
+| fab | 4130 Billet Tube Clamp 1" x .083 | 26.50 |
+| fab | 4130 Billet Tube Clamp 1.625" x .065 | 36.50 |
+| fab | 4130 Billet Tube Clamp 1.625" x .095 | 36.50 |
+| fab | 4130 Billet Tube Clamp 1.625" x .120 | 36.50 |
+| fab | 4130 Billet Tube Clamp 2" x .095 | 40 |
+| fab | 4130 Billet Tube Clamp 2" x .120 | 40 |
+| fab | Fender Washers - 10 Pack (Black / Silver / Red / Blue / Gold) | 30 |
+| fab | Aluminum Fender Washers w/ 1/8" Tab - 10 Pack (Black / Silver / Red / Blue / Gold) | 55 |
+| fab | 1.5" 4130 Billet Shock Mounts (pair) | 60 |
+| fab | Weld-on Large Double Multi-Purpose Bracket | 9.50 |
+| fab | Bolt-on Large Double Multi-Purpose Bracket | 11.50 |
+| suspension | Quad Wrapped Limit Strap | 36 |
+| suspension | 2.0" Air Bump Can | 40 |
+| suspension | 2.5 Bump Stop Can 5.7" | 80 |
+| suspension | 2.5 Bump Stop Can 6.4" | 90 |
+| suspension | 2.5 Bump Stop Can 9.1" | 90 |
+| suspension | 2.5 Bolt-on Clamp Bump Stop Mount | 165 |
+| driveline | Axle Housing Caliper Tabs 3.50 - 12" or 13" Rotor | 60 |
+| driveline | Axle Housing Caliper Tabs 3.50 - 14" Rotor | 65 |
+| driveline | Axle Housing Caliper Tabs 4.00 - 12" or 13" Rotor | 60 |
+| driveline | Axle Housing Caliper Tabs 4.00 - 14" Rotor | 65 |
+| driveline | Billet Jamar Caliper Bracket Set - 4.00 Housing, 14" Rotor | 450 |
+| driveline | Axle Housing Vent -8 AN | 5.66 |
+| driveline | Axle Housing Vent -10 AN | 7.61 |
+| driveline | Axle Housing Drain Plug | 15 |
+| hubs | Hub Wrench 2.25 | 150 |
+| hubs | Hub Wrench 2.50 | 180 |
+| hubs | Hub Wrench 3.25 (6x6.5) | 200 |
+| hubs | Front Hub Cover Plate 2.25 | 120 |
+| hubs | Rear Drive Plate 2.25 (4340HT) | 250 |
+| hubs | Rear Drive Plate 2.50 (4340HT) | 250 |
+| hubs | Rear Drive Plate 3.25 (4340HT) | 335 |
+| hubs | Hub Seals (by series) | *call* |
+| shocks | Shock Lower Rod End - Standard 2.5"L | 85 |
+| shocks | Shock Lower Rod End +1" (3.5"L) | 100 |
+| shocks | Shock Lower Rod End +2" (4.5"L) | 135 |
+| shocks | Shock Lower Rod End +3" (5.5"L) | 165 |
+| shocks | Coilover Upper Spring Perch | 160 |
+| shocks | Coilover Lower Spring Perch | 95 |
+| shocks | Coilover Spring Slider Crossover Nuts (2) | 70 |
+| acc | Race Hydraulic Hand Brake (Black / Red / Gold) | 290 |
+| steering | Steering Clevis Bolt M14 / M16 / M18 / M20 / M22 (each) | 66 |
+
+Notes:
+- Shock service parts: confirm they fit the King shocks we sell before marking them `in`. Until then use `st:'order'`.
+- Camburg sells the hand brake and clevis bolts as "kits". Jonathan wants single parts, so list each as one unit.
 
 Later idea, not in this phase: a **rear-end builder** under Build & Price. It would be a step-by-step configurator (width, housing, hubs, axles, brakes, 3rd member, labor) that sends the build and total to the Hub as a lead, like Camburg's. Jonathan decides.
 
-## Open / go-live checklist
-1. Hub: merge and deploy `website-leads`, then change `HUB_LEAD_URL` to the live Hub.
-2. Parts stock recount (statuses are best guesses from the xlsx).
-3. Shopify: set up shop.brenthelindustries.com when Jonathan says, then shop CNAME `shops.myshopify.com` (DNS only).
-4. Cloudflare at go-live:
-   - point apex and www to 5.78.213.157 (proxied);
-   - load `tools/redirects.csv` into Bulk Redirects;
-   - add Worker routes `brenthelindustries.com/api/meta-event` and `/api/yt-feed`;
-   - delete META_TEST_EVENT_CODE.
-5. Server: add brenthelindustries.com + www to nginx `server_name`, issue the certificate, drop noindex and the test robots.txt. This needs server access.
-6. Google Search Console: submit the sitemap. Shopify Google & YouTube app for Purchase, plus enhanced conversions.
-7. Enom: confirm auto-renew (domain expires June 2027).
-8. Hetzner: the Hetzner login in Chrome showed no servers in the project (both servers run fine). Check which login owns them.
+## Launch readiness (reviewed 12/8): NOT ready yet
+The site works on the test host. These block launching on brenthelindustries.com:
+
+### Blockers (in this order)
+1. **Lead capture.**
+   - The Hub endpoint isn't deployed, so every form falls back to opening the visitor's email app: no saved lead, no Meta Lead, no Google conversion.
+   - Fix: Jonathan merges and deploys `website-leads` in brenthel-hub, then switch `HUB_LEAD_URL` in `js/hub-leads.js` to the live Hub.
+   - Check CORS for brenthelindustries.com.
+2. **No online payment.**
+   - The shop cart (16 PRODUCTS) and the parts pages only send an order or quote request. Nobody can pay on the site, and the old Shopify site took payment.
+   - Decide with Jonathan:
+     - (a) send cart checkout to Shopify cart permalinks on shop.brenthelindustries.com. Needs the Shopify variant id per product and size, the same pattern as the TTS site's `/cart/<variant>:<qty>` links. **Or**
+     - (b) launch with order requests and add checkout after.
+   - Parts priced `st:'in'/'order'` would also benefit from (a) once they exist in Shopify.
+3. **Shopify subdomain first.**
+   - Before DNS moves: add shop.brenthelindustries.com in Shopify, make it primary, add the Cloudflare CNAME `shop` → `shops.myshopify.com` (DNS only).
+   - Otherwise checkout, order emails, /cart and /account break the moment the apex leaves Shopify.
+   - Needs Jonathan's OK and the Industries Shopify admin.
+4. **Server access for the real domain.**
+   - nginx must answer brenthelindustries.com + www, get a Let's Encrypt certificate, and drop the test noindex header and robots.txt for those hosts.
+   - The server has no SSH key and the Hetzner login in Chrome showed no servers. Jonathan has to find the Hetzner account that owns `brenthel-industries` (5.78.213.157), then use its web console.
+   - Fallback: rebuild from cloud-init with an updated config (it re-creates everything).
+5. **Content Jonathan must OK:**
+   - Privacy Policy wording (ported from Shopify);
+   - parts stock statuses (best guesses from the xlsx);
+   - Camburg-priced parts (above);
+   - pre-owned listings still for sale.
+
+### Should fix before launch (not blockers)
+- Add a real 404 page (nginx `error_page 404 /404.html`). Today a missing URL shows nginx's default page.
+- Add Google Analytics 4. Only the Google Ads tag is on the site now. Cloudflare Web Analytics can be turned on for the zone too.
+- Run Lighthouse (mobile + desktop) on home, a vehicle page, a parts page and a listing. Fix anything under ~90 for Performance or SEO.
+
+### Launch-day steps (with Jonathan's OK at each DNS step)
+1. Cloudflare: apex + www → 5.78.213.157 (proxied). Keep the Shopify Email DKIM, mailer, google and facebook TXT records.
+2. Cloudflare Bulk Redirects: load `tools/redirects.csv`.
+3. Workers: add routes `brenthelindustries.com/api/meta-event` and `brenthelindustries.com/api/yt-feed`. Delete META_TEST_EVENT_CODE.
+4. Server: real-domain nginx block + certificate + no noindex.
+5. Google Search Console: verify the domain (TXT already there), submit `sitemap.xml`, request indexing for the home page.
+6. Shopify: install or confirm the Google & YouTube and Facebook & Instagram apps for Purchase events. Turn on enhanced conversions.
+
+### Checks after DNS moves (same day)
+- Crawl every URL in sitemap.xml on the real domain: all 200, canonical = brenthelindustries.com, no noindex header.
+- Every old Shopify URL (68 sitemap + system paths) 301s to a page that loads. Spot-check /products/…, /collections/…, /blogs/…, /cart, /account.
+- Submit every form once (contact, Build & Price, parts request, shop order, newsletter):
+  - the lead lands in the Hub with ad source;
+  - an email arrives at info@brenthel.com;
+  - Meta Test Events shows Lead (browser + server, same event id);
+  - the Google Ads conversion fires.
+- Test checkout order on Shopify with a 100% discount code; Purchase shows in Meta and Google. Then cancel it.
+- Logos, header and menus on desktop and phone (iPhone + Android widths).
+- SSL padlock on apex, www and shop. www redirects to the apex.
+- Images and YouTube feed load (`/api/yt-feed`). The hero video plays on phone.
+- server-status.txt shows the latest commit.
+
+### Other open items
+- Parts stock recount.
+- Enom: confirm auto-renew (domain expires June 2027).
