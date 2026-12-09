@@ -39,10 +39,10 @@ PAGES = {  # route -> (title, description)
               "Founded in 2004 by Jonathan and Jordan Brenthel. Every shop, every platform and the people behind Brenthel Industries."),
     "contact": ("Contact Brenthel Industries", "Talk to Brenthel Industries about a new build, a pre-owned truck, race prep or Arrive & Race. 2050 Trumble Rd, Perris, CA."),
     "build": ("Build Your Truck — Configurator & Pricing", "Configure a Brenthel race vehicle with live pricing and send the exact spec to our team."),
-    "shop": ("Shop — Apparel & Gear", "Brenthel apparel, hats and gear."),
-    "parts": ("Parts — Trophy Truck & Race Parts", "Brenthel race parts and components."),
+    "shop": ("Shop — Apparel & Gear", "Official Brenthel Industries apparel: race tees, hoodies, hats, stickers and koozies from the Perris, CA trophy truck shop."),
+    "parts": ("Parts — Trophy Truck & Race Parts", "Trophy truck and race parts from Brenthel Industries: suspension, bodies, hubs, headers, fabrication parts, lighting and wheels."),
     "sponsors": ("Partners & Sponsors", "The partners and sponsors behind the Brenthel race program."),
-    "schedule": ("Race Schedule", "Where Brenthel trucks are racing next."),
+    "schedule": ("Race Schedule", "The 2027 desert race calendar: SCORE, AORC and Legacy races Brenthel trucks run, from the Parker 400 and Mint 400 to the Baja 1000."),
     "privacy": ("Privacy Policy", "How Brenthel Industries collects, uses and protects your information, and your privacy choices."),
 }
 SUFFIX = " | Brenthel Industries"
@@ -114,7 +114,7 @@ DATA_JS = r"""() => ({
   listings: PREOWNED.map(x => ({id: x.id, t: x.t, price: x.price, sold: !!x.sold, img: x.img[0], lead: (typeof poLead === 'function') ? poLead(x) : ''})),
   news: NEWS.map(n => ({id: n.id, t: n.t, d: n.d, img: n.img, date: n.date, cat: n.cat})),
   services: SERVICES.map(s => ({id: s.id, t: s.t, d: s.d})),
-  products: PRODUCTS.map(p => ({id: p.id, name: p.name, d: p.d, price: p.price, img: p.img[0]})),
+  products: PRODUCTS.map(p => ({id: p.id, name: p.name, sub: p.sub || '', d: p.d, price: p.price, img: p.img[0]})),
 })"""
 
 
@@ -176,7 +176,7 @@ def main():
             ld = {"@context": "https://schema.org", "@type": "Product", "name": pr["name"], "image": f"{SITE}/{pr['img']}",
                   "description": clip(pr["d"], 300), "brand": {"@type": "Brand", "name": "Brenthel"},
                   "offers": {"@type": "Offer", "price": pr["price"], "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}
-            routes.append((f"/product/{pr['id']}", f"product/{pr['id']}", f"{pr['name']}{SUFFIX}", clip(pr["d"]), ld))
+            routes.append((f"/product/{pr['id']}", f"product/{pr['id']}", f"{pr['name']}{(' — ' + pr['sub']) if pr.get('sub') and sum(x['name'] == pr['name'] for x in data['products']) > 1 else ''}{SUFFIX}", clip(pr["d"]), ld))
 
         made = []
         for path, h, title, desc, ld in routes:

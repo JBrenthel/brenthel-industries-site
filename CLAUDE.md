@@ -79,6 +79,11 @@ The Actions do anything that needs the internet.
   - shorter menu ("Build & Price ▾");
   - timeline with the 2026 season, Dakar 2014, Johnson Valley campus.
 
+## Site check (12/9)
+- Crawled all 129 pages locally (desktop + phones): all load, canonicals right, one H1 each, Pixel on every page, logo sizes match the rule.
+- Fixed: Google Ads tag never configured (no `gtag()`/`config`, so lead conversions never fired); Instagram tiles on /media showed "images/ig-1.jpg" labels (now race photos); two school links that 404 before the cutover; Livery Builder requests now go to the Hub (they were only saved inside claude.ai); short meta descriptions; duplicate Desert tee titles.
+- Old Shopify sitemap now lists 70 URLs; the only new one without a stub is `/agents.md` (a Shopify system file, no redirect needed).
+
 ## Phase: parts expansion (decided 12/7, after a Camburg comparison)
 Goal: more small, repeat-buy race and builder parts next to the big-ticket arms, bodies and headers.
 **No kits.** That means no vehicle bolt-on kits and no uniball, clevis, seal or rebuild, hardware or hand-brake kits. Sell individual parts only.
@@ -152,7 +157,7 @@ The site works on the test host. These block launching on brenthelindustries.com
 ### Blockers (in this order)
 1. **Lead capture.**
    - The Hub endpoint isn't deployed, so every form falls back to opening the visitor's email app: no saved lead, no Meta Lead, no Google conversion.
-   - Fix: Jonathan merges and deploys `website-leads` in brenthel-hub, then switch `HUB_LEAD_URL` in `js/hub-leads.js` to the live Hub.
+   - Fix: Jonathan merges and deploys `website-leads` in brenthel-hub, then switch `HUB_LEAD_URL` in `js/hub-leads.js` **and** `livery-builder.html` to the live Hub.
    - Check CORS for brenthelindustries.com.
 2. **No online payment.**
    - The shop cart (16 PRODUCTS) and the parts pages only send an order or quote request. Nobody can pay on the site, and the old Shopify site took payment.

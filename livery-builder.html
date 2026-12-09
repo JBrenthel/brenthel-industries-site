@@ -110,6 +110,7 @@ fbq('init', '1429487529267438');
 <script>fbq('track','PageView');</script>
 <!-- Google tag (Google Ads AW-744962714 — Brenthel Industries account 784-003-0811) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-744962714"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-744962714');</script>
 </head>
 <body style="margin:0">
 <div class="wrap">
@@ -438,7 +439,8 @@ function hexPat(pid, c) {
     + `<path d="M26 0 L52 15 L52 45 L26 60 L0 45 L0 15 Z M26 60 L26 90" fill="none" stroke="${c.pattern}" stroke-width="3"/></pattern>`;
 }
 
-const CONTACT_EMAIL = 'jonathan@brenthel.com';
+const CONTACT_EMAIL = 'info@brenthel.com';
+const HUB_LEAD_URL = 'https://brenthel-hub-test.web.app/api/lead';   // same as js/hub-leads.js; switch to the live Hub at go-live
 const ALLOW_CLIENT_LOGO = false; // true = show the logo upload step (future client version)
 const PALETTE = ['#f4f4f2','#b8bcc2','#8d8f93','#6d7075','#3b3e43','#121212','#e31b23','#a5121d','#f26b1d','#ffe300','#d7f20f','#7bc142','#1f8a3b','#12a3a8','#1b8ed1','#2a3b9a','#163a73','#5b2d8e','#e0408f','#c8a46a'];
 const FONTS = { saira: { fam: 'LvSaira', w: 800, skew: -9, cw: .52 }, russo: { fam: 'LvRusso', w: 400, skew: 0, cw: .66 } };
@@ -694,7 +696,22 @@ async function submitRequest(e) {
   const design = designOf(), code = encodeDesign(design);
   const contact = { name: v('rq-name'), team: v('rq-team'), email: v('rq-email'), phone: v('rq-phone'), event: v('rq-event'), notes: v('rq-notes') };
   let saved = false;
-  if (DB && MYID) {
+  // Send the request to the Brenthel Hub as a lead (same intake as the site's other forms)
+  try {
+    let host = window; try { if (window.parent && window.parent.brenthelMeta) host = window.parent; } catch (e) {}
+    const msg = [contact.team && 'Team: ' + contact.team, contact.event && 'Event: ' + contact.event, contact.notes, 'Design code: ' + code].filter(Boolean).join('\n');
+    const r = await fetch(HUB_LEAD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+      site: 'brenthelindustries.com', type: 'Livery request', interests: ['Livery'], name: contact.name, email: contact.email, phone: contact.phone,
+      message: msg, tracking: (host.brenthelMeta && host.brenthelMeta.tracking()) || { page_url: location.href }, website: '' }) });
+    if (r.ok) {
+      const res = await r.json(); saved = true;
+      if (res && res.eventId) {
+        if (host.brenthelMeta) host.brenthelMeta.track('Lead', { content_name: 'Livery request', content_category: 'Livery' }, { eventId: res.eventId, browserOnly: true });
+        if (host.brenthelGoogleLead) host.brenthelGoogleLead({ email: contact.email, phone: contact.phone, eventId: res.eventId });
+      }
+    }
+  } catch (err) {}
+  if (!saved && DB && MYID) {
     try {
       const ref = DB.doc('requests/' + MYID), snap = await ref.get(), prev = (snap.exists && snap.data() && snap.data().items) || [];
       const item = { id: Date.now().toString(36), at: new Date().toISOString(), contact, design, code, logo: await logoThumb() };

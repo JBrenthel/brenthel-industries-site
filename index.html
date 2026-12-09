@@ -1256,6 +1256,7 @@ fbq('init', '1429487529267438');
 </script>
 <!-- Google tag (Google Ads AW-744962714 — Brenthel Industries account 784-003-0811) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-744962714"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-744962714');</script>
 </head>
 <body class="loading">
 
@@ -2898,9 +2899,9 @@ function renderCompare(){
 
 /* ============================================================ PROGRAMS + FAMILY ============================================================ */
 const PROGRAMS=[
-  {k:'You Ride',t:'Jump in the Passenger Seat',d:'Strap in for the ride of a lifetime as a passenger in a Spec Trophy Truck at Johnson Valley. No training required.',cta:'Book Ride-Along',url:'https://brentheltts.com/ride-along',img:'images/tts/ride.jpg'},
+  {k:'You Ride',t:'Jump in the Passenger Seat',d:'Strap in for the ride of a lifetime as a passenger in a Spec Trophy Truck at Johnson Valley. No training required.',cta:'Book Ride-Along',url:'https://brentheltts.com/pages/ride-along',img:'images/tts/ride.jpg'},
   {k:'You Drive',t:'Learn to Drive a Trophy Truck',d:'Take the wheel of a Spec Trophy Truck in the legendary Johnson Valley — with a professional driving coach by your side, step by step.',cta:'Book Arrive & Drive',url:'https://brentheltts.com/',img:'images/tts/drive.jpg'},
-  {k:'You Race',t:'Race a Trophy Truck',d:'Professional off-road competition without the hassle. Our expert pit crew provides full support as you race a Brenthel truck in an actual event.',cta:'Book Arrive & Race',url:'https://brentheltts.com/arrive-race',img:'images/tts/race.jpg'}
+  {k:'You Race',t:'Race a Trophy Truck',d:'Professional off-road competition without the hassle. Our expert pit crew provides full support as you race a Brenthel truck in an actual event.',cta:'Book Arrive & Race',url:'https://brentheltts.com/pages/arrive-race',img:'images/tts/race.jpg'}
 ];
 const FAMILY=[
   {t:'Brenthel Snow',d:'The same engineering obsession, built for the mountains. Explore the snow side of the Brenthel family.',cta:'Visit Brenthel Snow',url:'https://brenthelsnow.com/',logo:'images/brenthel-snow-logo.png'},
@@ -3301,7 +3302,8 @@ function renderInstagram(){
   }
   /* fallback: drop-in tile grid (ig-1..6.jpg) linking to the profile */
   const url='https://www.instagram.com/brenthelindustries/';
-  let h='';for(let i=1;i<=6;i++){h+=`<a class="ig-cell media rv" href="${url}" target="_blank" rel="noopener" data-img="images/ig-${i}.jpg" data-label="images/ig-${i}.jpg"><span class="ig-ov">◉ View on Instagram</span></a>`;}
+  const pics=['gallery/mint400-1','gallery/bitd-1','gallery/shop-1','gallery/mint400-2','gallery/bitd-2','gallery/shop-2'];
+  let h='';for(let i=0;i<6;i++){h+=`<a class="ig-cell media rv" href="${url}" target="_blank" rel="noopener" data-img="images/${pics[i]}.jpg" data-label="Brenthel on Instagram"><span class="ig-ov">◉ View on Instagram</span></a>`;}
   g.innerHTML=h;
 }
 
