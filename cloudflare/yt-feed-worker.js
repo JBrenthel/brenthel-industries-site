@@ -2,7 +2,7 @@
    Replaces the old Netlify function. Reads the channel's public YouTube feed and returns
    [{ id, t, d }] (video id, title, YYYY-MM-DD), newest first. The page adds any videos it
    doesn't already list. Cached for 1 hour. No keys needed.
-   Routes: test.brenthelindustries.com/api/yt-feed (now), brenthelindustries.com/api/yt-feed (go-live)
+   Routes: test.brenthelindustries.com/api/yt-feed, brenthel.com/api/yt-feed (added 12/13, live once proxied at GO)
    Source of truth: this file in the brenthel-industries-site repo. */
 const CHANNEL = 'UChPMYiaGY8vMWGs0gFpyc5w';   // Brenthel Industries (@brenthelindustries27)
 

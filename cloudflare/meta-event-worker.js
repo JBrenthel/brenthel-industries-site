@@ -1,13 +1,13 @@
 /* ============================================================
-   Cloudflare Worker: POST /api/meta-event for brenthelindustries.com (and test.)
+   Cloudflare Worker: POST /api/meta-event for brenthel.com, brenthelindustries.com (and test.)
    The site is static files on nginx (brenthel-industries server), so the Conversions API
    endpoint runs here on Cloudflare. Same code as the TTS Worker; only settings differ.
 
    Routes:   test.brenthelindustries.com/api/meta-event   (now)
-             brenthelindustries.com/api/meta-event        (add at go-live)
+             brenthel.com/api/meta-event                  (added 12/13, live once brenthel.com is proxied at GO)
    Settings -> Variables and secrets:
      META_PIXEL_ID        = 1429487529267438        (text)
-     SITE_URL             = https://brenthelindustries.com/ (text)
+     SITE_URL             = https://brenthel.com/       (text)
      META_CAPI_TOKEN      = <Conversions API token> (SECRET; paste in Cloudflare only)
      META_TEST_EVENT_CODE = <TEST...>               (text; delete after testing)
    Source of truth: this file in the brenthel-industries-site repo. Body below is
@@ -89,7 +89,7 @@ async function handlePublicEvent(env, body, client) {
   }
   let src = String(body.event_source_url || '');
   // Only accept page URLs from our own sites. SITE_URL is the fallback.
-  if (!/^https:\/\/(test\.)?(brentheltts|brenthelindustries)\.com\//.test(src)) src = env.SITE_URL || 'https://brentheltts.com/';
+  if (!/^https:\/\/(test\.)?(brentheltts|brenthelindustries|brenthel)\.com\//.test(src)) src = env.SITE_URL || 'https://brentheltts.com/';
   return sendMetaEvent(env, {
     event_name: body.event_name, event_id: id, event_source_url: src.slice(0, 500),
     custom_data: custom, fbp: body.fbp || undefined, fbc: body.fbc || undefined
