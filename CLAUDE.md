@@ -35,7 +35,7 @@ The Actions do anything that needs the internet.
 - Commit as `github-actions[bot]`. Never put a personal email address in workflow files.
 
 ## Forms and leads
-- `js/hub-leads.js` posts every form to `HUB_LEAD_URL = https://brenthel-hub-test.web.app/api/lead` (test Hub). If that fails it falls back to email to info@brenthel.com. Switch to the live Hub at go-live.
+- `js/hub-leads.js` posts every form to `HUB_LEAD_URL = https://hub.brenthel.com/api/lead` (live Hub since 12/13; `livery-builder.html` has its own copy). If that fails it falls back to email to info@brenthel.com. Switch to the live Hub at go-live.
 - The Hub side is built by Jonathan (repo JBrenthel/brenthel-hub, branch `website-leads`, not merged or deployed yet). Body: `{site, type, program, interests[], name, email, phone, group_size, dates, message, build_recap, order_lines[], value, tracking{utm_*, fbclid, gclid, fbp, fbc, landing_page, page_url}, website(honeypot)}`. The Hub replies `{ok, eventId}`. CORS must allow brenthelindustries.com and test.brenthelindustries.com.
 - Brian has nothing to do with the website, Hub or CRM.
 
@@ -88,6 +88,10 @@ The Actions do anything that needs the internet.
 - Lighthouse old vs new (before this fix): every new page downloaded ~25 MB (the old Shopify pages ~2-16 MB) because the photo loader fetched every photo on the whole site, pre-rendered pages had other pages' photos baked in, and the 7.7 MB hero video loaded on every page.
 - Fix: photos load only when on screen (IntersectionObserver in `loadImages()`); prerender strips photos of hidden pages and marks their `<img>` lazy; runtime-built `<img>` are `loading="lazy"`; hero video starts after load, only on the home page, `images/hero-mobile.mp4` (432p, 2.4 MB) on phones; 32 oversized JPGs re-saved (max 1920 px, q78, same names). Result locally: 1.4-5.7 MB per page.
 - When adding photos: keep them under ~400 KB and 1920 px wide.
+
+## Hub switch (12/13)
+- Forms on the site (and livery-builder.html) now post to the live Hub `https://hub.brenthel.com/api/lead`. Checked from GitHub: CORS preflight 204 for test., apex and www; 403 for other sites. The Hub knows the site as `brenthelindustries.com`.
+- Test leads from test.brenthelindustries.com now land in the live Hub/CRM and email info@brenthel.com. Mark them as tests.
 
 ## Phase: parts expansion (decided 12/7, after a Camburg comparison)
 Goal: more small, repeat-buy race and builder parts next to the big-ticket arms, bodies and headers.

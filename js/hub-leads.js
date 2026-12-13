@@ -12,7 +12,7 @@
 (function () {
   'use strict';
   // >>> Set this to the Hub's lead intake URL (Hub Claude chat builds it — see hub/lead-intake.md)
-  var HUB_LEAD_URL = 'https://brenthel-hub-test.web.app/api/lead';   // test Hub; switch to the live Hub at go-live
+  var HUB_LEAD_URL = 'https://hub.brenthel.com/api/lead';   // live Hub (switched 12/13)
   var SITE = 'brenthelindustries.com';
   var FALLBACK_EMAIL = 'info@brenthel.com';   // brenthelindustries.com has no mailbox
 

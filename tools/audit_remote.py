@@ -39,7 +39,7 @@ for repo in sys.argv[1:]:
         for m in re.findall(r"""(?:href|src)=["'](https?://[^"'#\s]+)""", t): links.add(m)
     for p in list(pathlib.Path(repo).glob("*.js")) + list(pathlib.Path(repo).glob("js/*.js")):
         for m in re.findall(r"""https?://[A-Za-z0-9.-]+\.[a-z]{2,}[^\s"'`)<>\\]*""", p.read_text(errors="ignore")): links.add(m)
-skip = ("googletagmanager", "facebook.com/tr", "connect.facebook.net", "fonts.googleapis", "fonts.gstatic", "schema.org", "w3.org", "localhost", "127.0.0.1", "brenthel-hub-test.web.app/api", "${")
+skip = ("googletagmanager", "facebook.com/tr", "connect.facebook.net", "fonts.googleapis", "fonts.gstatic", "schema.org", "w3.org", "localhost", "127.0.0.1", "hub.brenthel.com", "brenthel-hub-test.web.app/api", "${")
 links = sorted(l for l in links if not any(s in l for s in skip))
 def chk(l):
     st, final, _ = get(l, "GET")
