@@ -1254,6 +1254,7 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1429487529267438');
 </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Brenthel Industries","url":"https://brenthelindustries.com/","logo":"https://brenthelindustries.com/images/logo-trim.png","address":{"@type":"PostalAddress","streetAddress":"2050 Trumble Rd","addressLocality":"Perris","addressRegion":"CA","postalCode":"92571","addressCountry":"US"},"sameAs":["https://www.instagram.com/brenthelindustries/","https://www.youtube.com/@brenthelindustries27","https://www.facebook.com/brenthelindustries"]}</script>
 <!-- Google tag (Google Ads AW-744962714 — Brenthel Industries account 784-003-0811) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-744962714"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-744962714');</script>
@@ -1677,7 +1678,7 @@ fbq('init', '1429487529267438');
   <p>In certain circumstances, we may disclose your personal information to third parties for legitimate purposes subject to this Privacy Policy. Such circumstances may include:</p>
   <ul>
       <li>With Shopify, vendors and other third parties who perform services on our behalf (e.g. IT management, payment processing, data analytics, customer support, cloud storage, fulfillment and shipping).</li>
-      <li>With business and marketing partners to provide marketing services and advertise to you.  For example, we use Shopify to support personalized advertising with third-party services based on your online activity with different merchants and websites.  Our business and marketing partners will use your information in accordance with their own privacy notices. Depending on where you reside, you may have a right to direct us not to share information about you to show you targeted advertisements and marketing based on your online activity with different merchants and websites. You can exercise your rights to opt-out of those uses <a href="https://brenthelindustries.com/pages/data-sharing-opt-out"> here</a> .</li>
+      <li>With business and marketing partners to provide marketing services and advertise to you.  For example, we use Shopify to support personalized advertising with third-party services based on your online activity with different merchants and websites.  Our business and marketing partners will use your information in accordance with their own privacy notices. Depending on where you reside, you may have a right to direct us not to share information about you to show you targeted advertisements and marketing based on your online activity with different merchants and websites. You can exercise your rights to opt-out of those uses on our <a href="/privacy#choices">Your Privacy Choices page</a>.</li>
       <li>When you direct, request us or otherwise consent to our disclosure of certain information to third parties, such as to ship you products or through your use of social media widgets or login integrations.</li>
       <li>With our affiliates or otherwise within our corporate group.</li>
       <li>
@@ -1705,7 +1706,7 @@ fbq('init', '1429487529267438');
       <li>
 <strong>Right of Portability.</strong> You may have a right to receive a copy of the personal information we hold about you and to request that we transfer it to a third party, in certain circumstances and with certain exceptions.</li>
       <li>
-<strong>Right to Opt out of Sale or Sharing for Targeted Advertising.</strong> Depending on where you reside, you may have a right to opt out of the "sale" or "share" of your personal information or to opt out of the processing of your personal information for purposes considered to be "targeted advertising", as defined in applicable privacy laws. You can exercise your rights to opt-out of those uses <a href="https://brenthelindustries.com/pages/data-sharing-opt-out">here</a>. Please note that if you visit our website with the Global Privacy Control opt-out preference signal enabled, depending on where you are, we will automatically treat this as a request to opt-out for the device and browser that you use to visit the website. If we are able to associate the device sending the signal to a Shopify account, we will apply the opt out request to the account as well. To learn more about Global Privacy Control, you can visit https://globalprivacycontrol.org/. Other than the Global Privacy Control, we do not recognize other "Do Not Track" signals that may be sent from your web browser or device.</li>
+<strong>Right to Opt out of Sale or Sharing for Targeted Advertising.</strong> Depending on where you reside, you may have a right to opt out of the "sale" or "share" of your personal information or to opt out of the processing of your personal information for purposes considered to be "targeted advertising", as defined in applicable privacy laws. You can exercise your rights to opt-out of those uses on our <a href="/privacy#choices">Your Privacy Choices page</a>. Please note that if you visit our website with the Global Privacy Control opt-out preference signal enabled, depending on where you are, we will automatically treat this as a request to opt-out for the device and browser that you use to visit the website. If we are able to associate the device sending the signal to a Shopify account, we will apply the opt out request to the account as well. To learn more about Global Privacy Control, you can visit https://globalprivacycontrol.org/. Other than the Global Privacy Control, we do not recognize other "Do Not Track" signals that may be sent from your web browser or device.</li>
       <li>
       <strong>Managing Communication Preferences.</strong> We may send you promotional emails, and you may opt out of receiving these at any time by using the unsubscribe option displayed in our emails to you. If you opt out, we may still send you non-promotional emails, such as those about your account or orders that you have made.
       </li>
@@ -2885,7 +2886,7 @@ function renderCompare(){
     <div class="cmp-card"><div class="cmp-img" onclick="openVehicle('${v.id}')"><img loading="lazy" src="${v.img}" alt="${v.name}"></div>
       <span class="veh-tag ${v.tagClass}" style="position:static;display:inline-block;margin-top:12px">${v.tag}</span>
       <h3>${v.name}</h3>
-      <div class="cmp-ctas"><a class="btn ghost sm" onclick="openVehicle('${v.id}')">Details</a>${v.soon?'':v.nobuild?`<a class="btn primary sm" onclick="openContact('Truck Build')">Inquire</a>`:`<a class="btn primary sm" onclick="openBuild('${v.id}')">Build &amp; Price</a>`}</div>
+      <div class="cmp-ctas"><a class="btn ghost sm" onclick="openVehicle('${v.id}')">Full Specs</a>${v.soon?'':v.nobuild?`<a class="btn primary sm" onclick="openContact('Truck Build')">Inquire</a>`:`<a class="btn primary sm" onclick="openBuild('${v.id}')">Build &amp; Price</a>`}</div>
     </div>`).join('')+`</div>`;
   rows.forEach(r=>{
     const vals=vs.map(r[2]).map(String);
@@ -3146,7 +3147,7 @@ function ttsHTML(){
   </div>
   <div class="svc-sec"><div class="eyebrow">Three Programs</div><h3 class="heli-h">Pick your seat</h3>
     <div class="tts-progs">${TTS_PROGRAMS.map(([img,k,t,d,price,li,page])=>`<article class="tts-prog rv"><a class="tp-img" href="${TTS_URL}${page}" target="_blank" rel="noopener"><img src="images/tts/${img}.jpg" alt="${t}" loading="lazy"><span class="tp-k">${k}</span></a>
-      <div class="tp-body"><h4>${t}</h4><svg class="sg-line card-line" viewBox="0 0 240 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3H214L230 16"/></svg><div class="tp-price">${price}</div><p>${d}</p><ul class="bi-dots">${li.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ghost sm" href="${TTS_URL}${page}" target="_blank" rel="noopener">Learn More ↗</a></div></article>`).join('')}</div>
+      <div class="tp-body"><h4>${t}</h4><svg class="sg-line card-line" viewBox="0 0 240 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3H214L230 16"/></svg><div class="tp-price">${price}</div><p>${d}</p><ul class="bi-dots">${li.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ghost sm" href="${TTS_URL}${page}" target="_blank" rel="noopener">${t} ↗</a></div></article>`).join('')}</div>
   </div>
   <div class="svc-sec"><div class="eyebrow">Arrive & Drive Courses</div><h3 class="heli-h">Book your seat</h3>
     <div class="tts-courses">${TTS_COURSES.map(([n,t,d,p])=>`<div class="tts-course rv"><span class="tc-n">${n}</span><h4>${t}</h4><p>${d}</p><b>${p}</b></div>`).join('')}</div>
@@ -3462,6 +3463,21 @@ function startHero(){const v=document.getElementById('heroVideo');const pg=docum
   if(!v||v.src||!pg||!pg.classList.contains('active')||(navigator.connection&&navigator.connection.saveData))return;
   v.src=matchMedia('(max-width: 768px)').matches?v.dataset.srcMobile:v.dataset.src;v.play().catch(()=>{});}
 window.addEventListener('load',()=>setTimeout(startHero,300));
+/* Click-only links get a real href (Google can follow them; Ctrl/Cmd-click opens a new tab); a plain click still switches pages in place */
+function hrefFor(oc){let m;
+  if((m=oc.match(/openVehicle\('([^'$]+)'/)))return '/vehicle/'+m[1];
+  if((m=oc.match(/openListing\('([^'$]+)'/)))return '/listing/'+m[1];
+  if((m=oc.match(/openProduct\('([^'$]+)'/)))return '/product/'+m[1];
+  if((m=oc.match(/openService\('([^'$]+)'/)))return '/service/'+m[1];
+  if((m=oc.match(/\bgo\('([a-z-]+)'/))){const g=m[1];if(g==='home')return '/';if(g==='livery')return '/livery-builder.html';
+    return ['vdetail','service','product','listing','article'].includes(g)?null:'/'+g;}
+  if(/openBuild/.test(oc))return '/build';if(/openCompare/.test(oc))return '/compare';if(/openShop/.test(oc))return '/shop';
+  if(/requestPart|openContact/.test(oc))return '/contact';if(/openParts/.test(oc))return '/parts';return null;}
+function linkify(){document.querySelectorAll('a[onclick]:not([href])').forEach(a=>{const h=hrefFor(a.getAttribute('onclick'));if(h){a.setAttribute('href',h);a.setAttribute('data-spa','');}});}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-spa]');if(!a)return;
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)e.stopPropagation();else e.preventDefault();},true);
+let lkq=0;new MutationObserver(()=>{if(!lkq)lkq=requestAnimationFrame(()=>{lkq=0;linkify();});}).observe(document.documentElement,{childList:true,subtree:true});
+linkify();
 /* Photos load only when their block is on screen (or close), so a page never downloads other pages' photos */
 let imgIO=null;
 function loadImages(){
