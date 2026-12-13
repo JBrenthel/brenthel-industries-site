@@ -18,7 +18,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://brenthelindustries.com"
+SITE = "https://brenthel.com"
 OUT_DIRS = ["privacy", "policies", "search", "cart", "account", "vehicles", "vehicle", "compare", "preowned", "listing", "wins", "services", "service",
             "media", "gallery", "news", "article", "about", "contact", "build", "shop", "product",
             "parts", "sponsors", "schedule", "pages", "products", "collections", "blogs"]

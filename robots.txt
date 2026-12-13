@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://brenthelindustries.com/sitemap.xml
+Sitemap: https://brenthel.com/sitemap.xml
