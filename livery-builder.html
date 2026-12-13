@@ -701,7 +701,7 @@ async function submitRequest(e) {
     let host = window; try { if (window.parent && window.parent.brenthelMeta) host = window.parent; } catch (e) {}
     const msg = [contact.team && 'Team: ' + contact.team, contact.event && 'Event: ' + contact.event, contact.notes, 'Design code: ' + code].filter(Boolean).join('\n');
     const r = await fetch(HUB_LEAD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-      site: 'brenthelindustries.com', type: 'Livery request', interests: ['Livery'], name: contact.name, email: contact.email, phone: contact.phone,
+      site: 'brenthel.com', type: 'Livery request', interests: ['Livery'], name: contact.name, email: contact.email, phone: contact.phone,
       message: msg, tracking: (host.brenthelMeta && host.brenthelMeta.tracking()) || { page_url: location.href }, website: '' }) });
     if (r.ok) {
       const res = await r.json(); saved = true;
