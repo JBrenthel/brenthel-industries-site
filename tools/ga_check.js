@@ -24,7 +24,7 @@ const GA = 'G-0X3DSTZJYJ', BASE = process.env.BASE || 'https://brenthel.com', LE
   for (const js of ["go('vehicles')", "openVehicle('luxury-prerunner')", "go('contact')"]) { await p.evaluate(js); await p.waitForTimeout(2500); }
   console.log('Address after page changes:', await p.evaluate(() => location.pathname));
   if (LEAD) {
-    await p.check('#contactForm input[name=interest] >> nth=0');
+    await p.check('#contactForm input[name=interest] >> nth=0', { force: true });
     await p.fill('#contactForm [name=name]', 'TEST Claude Code - GA4 check, please ignore');
     await p.fill('#contactForm [name=email]', 'info@brenthel.com');
     await p.fill('#contactForm [name=phone]', '(951) 555-0100');
