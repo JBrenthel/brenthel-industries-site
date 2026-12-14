@@ -92,6 +92,18 @@ The Actions do anything that needs the internet.
 ## Hub switch (12/13)
 - Forms on the site (and livery-builder.html) now post to the live Hub `https://hub.brenthel.com/api/lead`. Checked from GitHub: CORS preflight 204 for test., apex and www; 403 for other sites. The Hub knows the site as `brenthelindustries.com`.
 - Test leads from test.brenthelindustries.com now land in the live Hub/CRM and email info@brenthel.com. Mark them as tests.
+- **Update 12/13 evening:** the Hub now requires `site: 'brenthel.com'` (sent by `js/hub-leads.js` and `livery-builder.html`). CORS allows brenthel.com, www, test.brenthel.com, brenthelindustries.com and test.brenthelindustries.com. All 5 forms tested OK (emails to info@, jonathan@, jordan@, mark@). Newsletter signups send no email.
+
+## Main domain becomes brenthel.com (12/13)
+- The site will go live on **brenthel.com** (zone moved into "Jonathan@brenthel.com's Account", SSL Full (strict)); brenthelindustries.com will 301 to it. Canonicals, sitemap and robots now use `https://brenthel.com` (`SITE` in `tools/prerender.py`).
+- Server: nginx `sites-available/brenthel.com` (enabled) serves `/srv/brenthel-industries` with a Cloudflare Origin cert in `/etc/ssl/brenthel/`; old Shopify URLs redirect via `/etc/nginx/brenthel-redirects.map`; `/cart`, `/checkout`, `/account/`, `/buy/`, `/customer_authentication` → `/shop`. Test: `bash /root/test-brenthel-nginx.sh` (107 old URLs).
+- Old Shopify site archived on the server in `/srv/archive/brenthelindustries.com-shopify-2026-12-13/` (514 MB, all pages + product JSON).
+- Workers routes `brenthel.com/api/meta-event` and `/api/yt-feed` added; at GO delete `META_TEST_EVENT_CODE` and set `SITE_URL` to `https://brenthel.com/`.
+
+## Shopify checkout for merch (12/13, waiting on Shopify products)
+- `index.html` has `SHOP_DOMAIN` and `SHOP_VARIANTS` next to PRODUCTS, **both empty for now**. Fill them when the 16 merch products exist in Shopify: `SHOP_VARIANTS = { 'tee-racetrucks': { S: 123, M: 124, ... }, 'sticker-icon': 456 }` (sized items by size S-3XL, one-size items as one id).
+- When `SHOP_DOMAIN` is set and every cart line has a variant id, the cart shows **Checkout**: it fires Meta `InitiateCheckout` (cart value, USD) and sends the browser to `https://SHOP_DOMAIN/cart/<variant>:<qty>,...` (same pattern as the TTS site). Otherwise the cart keeps the order-request form (Hub lead + email to info@).
+- `/cart` and `/account` still redirect to `/shop`.
 
 ## Phase: parts expansion (decided 12/7, after a Camburg comparison)
 Goal: more small, repeat-buy race and builder parts next to the big-ticket arms, bodies and headers.
