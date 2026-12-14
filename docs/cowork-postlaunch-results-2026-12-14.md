@@ -209,9 +209,9 @@ Notes on the audit:
   - Added to portfolio 1005085086191284 (domain ID 1175123854958649).
   - TXT `facebook-domain-verification=sjpme50p0pk94fi7vppvrsfx8xx3qq` on the brenthel.com apex. **Keep this record.**
   - All 3 domains are now Verified: brenthel.com, brenthelindustries.com and brentheltts.com.
-- **Search Console brenthelindustries.com: in progress.**
-  - Property started. Google's TXT is `google-site-verification=FHXJ3zQA38ijasc8YyUNtougaYi-LW1X7xdA3ABmZkM` (brenthelindustries.com apex). It's waiting for Jonathan's OK to add it.
-  - Then: Verify, then Settings > Change of address to brenthel.com. Stop before Confirm for Jonathan.
+- **Search Console brenthelindustries.com: VERIFIED (12/14).**
+  - TXT `google-site-verification=FHXJ3zQA38ijasc8YyUNtougaYi-LW1X7xdA3ABmZkM` added on the brenthelindustries.com apex. Keep it, and keep the older `google-site-verification=PXjl…` record too.
+  - Change of address: brenthel.com is selected in Settings > Change of address. **"Validate & Update" was not clicked yet**; it's waiting for Jonathan's OK.
 
 ## Ideas: what else can be done from code (for Claude Code)
 1. **Uptime alert (free, no new accounts):**
