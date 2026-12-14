@@ -114,5 +114,6 @@
     var ev = { send_to: SEND_TO, currency: 'USD', value: d.value || 1 };
     if (d.eventId) ev.transaction_id = d.eventId;
     gtag('event', 'conversion', ev);
+    if (window.GA4_ID) gtag('event', 'generate_lead', { send_to: window.GA4_ID, currency: 'USD', value: d.value || 1, transaction_id: d.eventId });
   };
 })();
