@@ -245,3 +245,8 @@ The site works on the test host. These block launching on brenthelindustries.com
 - Parts: every `"st": "in"` set to `"order"` (shows "Made to order") until the inventory count is done (Jeff). Put real stock back after the count.
 - Hero video: removed the second DNA Carpentry champagne shot (was at 51.9-54.9 s); `hero.mp4` 75 s, 7.9 MB; `hero-mobile.mp4` 2.6 MB. `?v=` on the video URLs in index.html busts the cache; bump it whenever the video changes.
 - Wanted: a clip of Colton spraying champagne on the podium (Parker preferred, else Laughlin 2026 #8127) to go where the repeat was.
+
+## Follow-ups from the Cowork results (12/14)
+- `setRoute()` now writes clean paths (`/contact`, `/vehicle/<id>`, `/listing/<id>` …) for every pre-rendered route (`PRE_TOP` + vehicle/listing/product/service/article). Only routes with no pre-rendered file keep `/#…`: parts and shop categories, livery, bare vdetail. Old `/#contact` links still open the right page.
+- Luxury Prerunner Max Power = 600 HP (from its own spec sheet: LS3 · 600 HP).
+- `tools/server-audit.sh` reads nginx `server_name` with `grep -R` (sites-enabled holds symlinks).
