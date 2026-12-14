@@ -230,3 +230,10 @@ The site works on the test host. These block launching on brenthelindustries.com
 ### Other open items
 - Parts stock recount.
 - Enom: confirm auto-renew (domain expires June 2027).
+
+## GO: live on brenthel.com (12/13, ~00:55 UTC 12/14)
+- brenthel.com: `@ A 5.78.213.157` and `www CNAME brenthel.com`, both proxied; Always Use HTTPS on. brenthel.com and www were removed from the Industries Shopify store (its primary is now store.brenthelindustries.com, DNS "Invalid", unused).
+- brenthelindustries.com: `@ A 5.78.213.157` proxied, `www CNAME brenthelindustries.com` proxied, AAAA (Shopify 2620:127:f00f:5::) deleted. Redirect Rule "brenthelindustries.com to brenthel.com": hosts apex + www → `concat("https://brenthel.com", http.request.uri.path)`, 301, query kept. test.brenthelindustries.com is not redirected.
+- Meta Worker: META_TEST_EVENT_CODE deleted, SITE_URL = https://brenthel.com/. Events are now real data.
+- Checked after GO: 129/129 pages 200, no noindex; 107 old Shopify URLs 301 to pages that load; SSL valid on all four hosts; /api/yt-feed 200; email records unchanged.
+- Rollback: brenthel.com `@ A 23.227.38.65`, `www CNAME shops.myshopify.com` (DNS only) and re-add the domain in Shopify; brenthelindustries.com `@ A 23.227.38.65` + `AAAA 2620:127:f00f:5::`, `www CNAME shops.myshopify.com` (DNS only), disable the Redirect Rule.
