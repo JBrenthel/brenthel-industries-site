@@ -33,7 +33,8 @@ const GA = 'G-0X3DSTZJYJ', BASE = process.env.BASE || 'https://brenthel.com', LE
     await p.waitForTimeout(20000);
     console.log('Form note:', (await p.evaluate(() => (document.getElementById('formNote') || {}).innerText || '')).slice(0, 160));
   }
-  await p.waitForTimeout(3000);
+  // GA4 batches events; leaving the page flushes the queue (like a real visitor closing the tab).
+  await p.waitForTimeout(6000); await p.goto('about:blank'); await p.waitForTimeout(3000);
   console.log('GA4 hits for', GA + ':');
   for (const h of hits.filter(h => h.kind === 'GA4' && h.tid === GA)) console.log(' ', h.en.padEnd(16), h.dl, h.tr ? 'transaction_id=' + h.tr : '');
   console.log('Other Google hits:', hits.filter(h => !(h.kind === 'GA4' && h.tid === GA)).map(h => h.kind + ':' + (h.en || h.tid)).join(', ') || 'none');
