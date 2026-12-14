@@ -1451,7 +1451,7 @@ fbq('init', '1429487529267438');
       <div class="media" data-img="images/luxury-prerunner.jpg" data-label="Luxury Prerunner — images/luxury-prerunner.jpg"><span class="veh-tag ">Prerun · Luxury</span></div>
       <div class="veh-body"><h3>Luxury Prerunner</h3><div class="sub">The Brenthel Luxury Prerunner blends race-level performance with high-end comfort, built to conquer the desert in style.</div>
         <div class="veh-specs">
-          <div><div class="v">—</div><div class="k">Max Power</div></div>
+          <div><div class="v">600 HP</div><div class="k">Max Power</div></div>
           <div><div class="v">135 MPH</div><div class="k">Top Speed</div></div>
         </div>
         <div class="price-pill">Starting at $850k · Explore Model <span>→</span></div>
@@ -1728,7 +1728,7 @@ fbq('init', '1429487529267438');
         <div class="num">05 / 07</div>
         <h2>Luxury Prerunner</h2><p>The Brenthel Luxury Prerunner blends race-level performance with high-end comfort, built to conquer the desert in style.</p>
         <div class="spec-figures">
-          <div class="fig"><div class="v">—</div><div class="k">Max Engine Power</div></div>
+          <div class="fig"><div class="v">600 HP</div><div class="k">Max Engine Power</div></div>
           <div class="fig"><div class="v">135 MPH</div><div class="k">Top Speed</div></div>
         </div>
         <div class="use-line"><div class="v">PRERUN / RECREATIONAL</div><div class="k">Race / Prerun / Recreational</div></div><div class="price-line"><b>Starting at $850k</b></div>
@@ -2898,7 +2898,7 @@ const VEHICLES = [
    hp:'525 HP',mph:'121 MPH',use:'RACE',price:'Starting at $545k',roller:'Roller from $265k'},
   {id:'luxury-prerunner',name:'Luxury Prerunner',cat:'street',tag:'Prerun · Luxury',tagClass:'',img:'images/luxury-prerunner.jpg',
    desc:'The Brenthel Luxury Prerunner blends race-level performance with high-end comfort, built to conquer the desert in style.',
-   hp:'—',mph:'135 MPH',use:'PRERUN / RECREATIONAL',price:'Starting at $850k',roller:'Roller from $475k',rollerLow:true},
+   hp:'600 HP',mph:'135 MPH',use:'PRERUN / RECREATIONAL',price:'Starting at $850k',roller:'Roller from $475k',rollerLow:true},
   {id:'sandcar-2',name:'Gen 1 Sandcar / 2 Seat',cat:'sand',tag:'Sand · Recreational',tagClass:'',img:'images/sandcar-2-seat.jpg',
    desc:'The Gen 1 Sandcar is our newest addition to the duning world. Engineered with Brenthel race DNA for high-performance fun in the sand. Available in 2 or 4 seat configurations.',
    hp:'700 HP',mph:'125 MPH',use:'RECREATIONAL',price:'Starting at $299k'},
@@ -4011,7 +4011,11 @@ function submitBuild(e){
   note.style.display='block';
 }
 
-function setRoute(h){const cur=location.pathname.replace(/^\/+|\/+$/g,'');const k=h.replace(/^vdetail/,'vehicle');history.replaceState(null,'',cur&&(cur===k||cur.startsWith(k+'/'))?location.pathname:'/#'+h);}
+/* Clean path URLs for every page that has a pre-rendered file; '#' only for routes without one (parts/shop categories, livery, a bare vdetail) */
+const PRE_TOP=['vehicles','compare','preowned','wins','services','media','gallery','news','about','contact','build','shop','parts','sponsors','schedule','privacy'];
+function setRoute(h){const k=h.replace(/^vdetail/,'vehicle');let u;
+  if(k==='home'||k==='')u='/';else if(PRE_TOP.includes(k)||/^(vehicle|listing|product|service|article)\/[^\/]+$/.test(k))u='/'+k;else u='/#'+h;
+  if(location.pathname+location.hash!==u)history.replaceState(null,'',u+location.search);}
 function go(page,anchor){
   if(!PAGES.includes(page))page='home';
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
