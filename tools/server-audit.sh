@@ -13,6 +13,8 @@ for f in /etc/letsencrypt/live/*/cert.pem; do [ -f "$f" ] && echo "CERT $(basena
 for f in $(grep -rhoE 'ssl_certificate +[^;]+' /etc/nginx 2>/dev/null | awk '{print $2}' | sort -u); do [ -f "$f" ] && echo "NGINX CERT $f expires $(openssl x509 -enddate -noout -in "$f" 2>/dev/null | cut -d= -f2)"; done
 echo "certbot: $(command -v certbot >/dev/null && echo installed || echo none), certbot.timer: $(systemctl is-active certbot.timer 2>/dev/null)"
 echo "nginx server_name: $(grep -RhoE 'server_name[^;]*' /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null | sort -u | tr '\n' ' ')"
+echo "ssh.socket: $(systemctl is-enabled ssh.socket 2>/dev/null)/$(systemctl is-active ssh.socket 2>/dev/null), keys-only drop-in: $([ -f /etc/ssh/sshd_config.d/10-brenthel-keys-only.conf ] && echo present || echo MISSING), authorized keys: $(grep -c '^ssh-' /root/.ssh/authorized_keys 2>/dev/null || echo 0)"
+echo "sshd: $(sshd -T 2>/dev/null | grep -E '^(permitrootlogin|passwordauthentication) ' | tr '\n' ' ')"
 p 2
 echo "=== 3/5 CLAUDE + CREDENTIAL NAMES (values hidden) ==="
 echo "claude CLI: $(command -v claude || echo none)"; ls /root/.claude/.credentials.json /home/*/.claude/.credentials.json 2>/dev/null

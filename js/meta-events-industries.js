@@ -71,7 +71,15 @@
   }
 
   // Wrap the site's page switcher.
-  function current() { var h = (location.hash || '#home').slice(1).split('?')[0] || 'home'; return { page: h.split('/')[0], view: h }; }
+  // The route is the path (/contact, /vehicle/<id>) or, for pages without their own file, the hash (#parts/bodies).
+  function current() {
+    var h = (location.hash || '').slice(1).split('?')[0];
+    if (!h) h = location.pathname.replace(/^\/+|\/+$/g, '').replace(/(^|\/)index\.html$/, '');
+    h = h || 'home';
+    var page = h.split('/')[0];
+    if (page === 'vehicle') page = 'vdetail';
+    return { page: page, view: h };
+  }
   function report() { setTimeout(function () { var c = current(); onPage(c.page, c.view); }, 0); }  // after the site updates the hash
   if (typeof window.go === 'function') {
     var origGo = window.go;

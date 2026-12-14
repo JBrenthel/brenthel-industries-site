@@ -31,6 +31,13 @@
         if (res && res.eventId && window.brenthelMeta) {
           var d = { content_name: payload.type, content_category: payload.interests ? payload.interests.join(', ') : payload.type };
           if (payload.value) { d.value = payload.value; d.currency = 'USD'; }
+          // Advanced matching for the browser Lead: the Pixel hashes em/ph itself before sending (better match quality).
+          if (window.fbq) {
+            var am = {};
+            if (payload.email) am.em = String(payload.email).trim().toLowerCase();
+            var ph = String(payload.phone || '').replace(/\D/g, ''); if (ph.length === 10) ph = '1' + ph; if (ph) am.ph = ph;
+            if (am.em || am.ph) { try { fbq('init', '1429487529267438', am); } catch (e) {} }
+          }
           window.brenthelMeta.track('Lead', d, { eventId: res.eventId, browserOnly: true });
         }
         if (res && res.eventId && payload.type !== 'Newsletter signup' && window.brenthelGoogleLead) {

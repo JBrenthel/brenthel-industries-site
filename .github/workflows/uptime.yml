@@ -1,0 +1,66 @@
+# Free site-down alert: every 15 minutes GitHub checks brenthel.com.
+# If a check fails twice in a row (1 minute apart) it opens a GitHub issue labelled "site-down",
+# which GitHub emails to the repo owner. When the site is back, the issue is closed with a comment.
+name: Uptime check
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the site
+        id: check
+        run: |
+          UA="Mozilla/5.0 (compatible; BrenthelUptime/1.0; +https://brenthel.com)"
+          check() {
+            fails=""
+            for u in https://brenthel.com/ https://brenthel.com/vehicles https://brenthel.com/contact https://brenthel.com/api/yt-feed; do
+              c=$(curl -s -o /dev/null -w '%{http_code}' -A "$UA" --max-time 20 "$u" || echo 000)
+              [ "$c" = "200" ] || fails="$fails\n- $u returned $c (expected 200)"
+            done
+            r=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -A "$UA" --max-time 20 https://brenthelindustries.com/vehicles || echo 000)
+            case "$r" in 301\ https://brenthel.com/vehicles*) ;; *) fails="$fails\n- https://brenthelindustries.com/vehicles returned \"$r\" (expected 301 to https://brenthel.com/vehicles)";; esac
+            printf "%b" "$fails"
+          }
+          f1=$(check)
+          if [ -n "$f1" ]; then sleep 60; f2=$(check); else f2=""; fi
+          if [ -n "$f2" ]; then
+            echo "down=1" >> "$GITHUB_OUTPUT"
+            { echo 'details<<EOF'; printf "%b\n" "$f2"; echo EOF; } >> "$GITHUB_OUTPUT"
+            printf "%b\n" "$f2"
+          else
+            echo "down=0" >> "$GITHUB_OUTPUT"
+            echo "All checks passed."
+          fi
+
+      - name: Open or close the site-down issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DOWN: ${{ steps.check.outputs.down }}
+          DETAILS: ${{ steps.check.outputs.details }}
+        run: |
+          gh label create site-down --color B60205 --description "brenthel.com uptime check failed" 2>/dev/null || true
+          open=$(gh issue list --label site-down --state open --json number -q '.[0].number')
+          now=$(TZ=America/Los_Angeles date '+%-m/%-d %-I:%M %p PT')
+          if [ "$DOWN" = "1" ]; then
+            body=$(printf "brenthel.com check failed at %s (twice, 1 minute apart):\n\n%s\n\nRun: %s/%s/actions/runs/%s\n\nThis issue closes by itself when the site is back." "$now" "$DETAILS" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+            if [ -z "$open" ]; then
+              gh issue create --title "brenthel.com is down ($now)" --label site-down --body "$body"
+            fi
+            exit 1
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Back up: all checks passed at $now."
+          fi
