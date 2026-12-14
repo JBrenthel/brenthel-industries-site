@@ -1,0 +1,20 @@
+# Manual check that GA4 (and the Google Ads tag) fire on the live site. Run from Actions > GA check.
+name: GA check
+on:
+  workflow_dispatch:
+    inputs:
+      send_test_lead:
+        description: 'Also submit ONE contact form marked TEST (lands in the Hub and emails the team)'
+        default: 'no'
+        type: choice
+        options: ['no', 'yes']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node tools/ga_check.js
+        env:
+          SEND_TEST_LEAD: ${{ inputs.send_test_lead }}
