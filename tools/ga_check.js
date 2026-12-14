@@ -19,6 +19,8 @@ const GA = 'G-0X3DSTZJYJ', BASE = process.env.BASE || 'https://brenthel.com', LE
   });
   p.on('response', r => { if (/hub\.brenthel\.com\/api\/lead/.test(r.url())) r.text().then(t => console.log('Hub replied', r.status(), t.slice(0, 120))).catch(() => {}); });
   await p.goto(BASE + '/', { waitUntil: 'load' }); await p.waitForTimeout(4000);
+  console.log('Live page GA4_ID:', await p.evaluate(() => window.GA4_ID), '| dataLayer:', await p.evaluate(() => JSON.stringify((window.dataLayer||[]).map(a => Array.from(a).slice(0,2))).slice(0, 300)));
+  console.log('Server status:', (await (await p.request.get(BASE.replace('://', '://test.') .replace('test.brenthel.com','test.brenthelindustries.com') + '/server-status.txt')).text()).slice(0, 200));
   for (const js of ["go('vehicles')", "openVehicle('luxury-prerunner')", "go('contact')"]) { await p.evaluate(js); await p.waitForTimeout(2500); }
   console.log('Address after page changes:', await p.evaluate(() => location.pathname));
   if (LEAD) {
