@@ -2702,7 +2702,8 @@ fbq('init', '1429487529267438');
   <div class="cart-items" id="cartItems"><div class="cart-empty">Your cart is empty.<br><a class="btn ghost sm" style="margin-top:18px" onclick="closeCart();go('shop')" href="/shop" data-spa="">Browse the Shop</a></div></div>
   <div class="cart-f" id="cartFoot" style="display: none;">
     <div class="cart-sub"><span>Subtotal</span><span id="cartSub">$0</span></div>
-    <p class="cart-note">Online checkout is coming soon. Send your order and our team will confirm sizes, shipping and payment with you.</p>
+    <p class="cart-note" id="cartNote">Online checkout is coming soon. Send your order and our team will confirm sizes, shipping and payment with you.</p>
+    <button class="btn primary" id="cartCheckout" type="button" onclick="goCheckout()" style="display:none">Checkout <span>→</span></button>
     <form id="orderForm" onsubmit="sendOrder(event)">
       <div class="field"><input name="name" required="" autocomplete="name" placeholder="Full name *"></div>
       <div class="field"><input name="email" type="email" required="" autocomplete="email" placeholder="Email *"></div>
@@ -4237,6 +4238,13 @@ const PRODUCTS=[
   {id:'sticker-checker',cat:'acc',name:'Checker Patch Sticker',sub:'Die-cut sticker',price:5,img:[M+'sticker-checker.jpg'],
    d:'The checkered Brenthel Industries patch with a Brenthel yellow border.',det:[['Design','Checkered Brenthel Industries patch'],['Colors','Black, white and Brenthel yellow']]}
 ];
+/* Shopify checkout. Fill these in once the merch exists in Shopify:
+   SHOP_DOMAIN = the store's domain (e.g. 'shop.brenthel.com' or 'xxxx.myshopify.com').
+   SHOP_VARIANTS = product id -> { S: <variant id>, M: ..., XL: ... } for sized items, or one <variant id> for one-size items.
+   The cart sends the browser to https://SHOP_DOMAIN/cart/<variant>:<qty>,... only when SHOP_DOMAIN is set AND every
+   cart line has a variant id. Otherwise the cart keeps the order-request form (Hub lead + email to info@). */
+const SHOP_DOMAIN='';
+const SHOP_VARIANTS={};
 let shopCat='all',pdId=null,pdIdx=0,pdQty=1;
 let cart=[];
 try{cart=JSON.parse(localStorage.getItem('brenthel_cart')||'[]')||[];}catch(e){cart=[];}
@@ -4379,9 +4387,25 @@ function renderCart(){
   document.getElementById('cartBtn').classList.toggle('has',count>0);
   document.getElementById('cartSub').textContent=money(sub);
   document.getElementById('cartFoot').style.display=count?'':'none';
+  if(count&&document.getElementById('orderNote').style.display!=='block')cartMode();
   document.getElementById('cartItems').innerHTML=count?cart.map((c,i)=>{const p=PRODUCTS.find(x=>x.id===c.id);return `<div class="ci"><img loading="lazy" src="${p.img[0]}" alt="${p.name}"><div><div class="n">${p.name}</div><div class="m">${p.sub}${c.size?' · Size '+c.size:''}</div><div class="qty"><button onclick="setQty(${i},-1)" aria-label="Decrease">−</button><span>${c.qty}</span><button onclick="setQty(${i},1)" aria-label="Increase">+</button></div></div><div class="r">${money(p.price*c.qty)}<button onclick="setQty(${i},-${c.qty})">Remove</button></div></div>`;}).join(''):`<div class="cart-empty">Your cart is empty.<br><a class="btn ghost sm" style="margin-top:18px" onclick="closeCart();go('shop')">Browse the Shop</a></div>`;
 }
-function openCart(){document.getElementById('orderNote').style.display='none';document.getElementById('orderForm').style.display='';document.getElementById('cart').classList.add('open');document.getElementById('cartOv').classList.add('open');}
+function variantFor(c){const v=SHOP_VARIANTS[c.id];if(v==null)return null;return typeof v==='object'?(v[c.size]||null):v;}
+function canCheckout(){return !!SHOP_DOMAIN&&cart.length>0&&cart.every(c=>variantFor(c));}
+function cartMode(){
+  const online=canCheckout();
+  document.getElementById('cartCheckout').style.display=online?'':'none';
+  document.getElementById('orderForm').style.display=online?'none':'';
+  document.getElementById('cartNote').textContent=online?'Secure checkout on our Shopify store. Shipping and tax are added at checkout.':'Online checkout is coming soon. Send your order and our team will confirm sizes, shipping and payment with you.';
+}
+function goCheckout(){
+  if(!canCheckout()){cartMode();return;}
+  const sub=cart.reduce((a,c)=>a+c.qty*PRODUCTS.find(p=>p.id===c.id).price,0),n=cart.reduce((a,c)=>a+c.qty,0);
+  try{if(window.brenthelMeta)brenthelMeta.track('InitiateCheckout',{value:sub,currency:'USD',num_items:n,content_type:'product',content_ids:cart.map(c=>c.id)});}catch(e){}
+  const url='https://'+SHOP_DOMAIN+'/cart/'+cart.map(c=>variantFor(c)+':'+c.qty).join(',');
+  setTimeout(()=>{location.href=url;},300);
+}
+function openCart(){document.getElementById('orderNote').style.display='none';cartMode();document.getElementById('cart').classList.add('open');document.getElementById('cartOv').classList.add('open');}
 function closeCart(){document.getElementById('cart').classList.remove('open');document.getElementById('cartOv').classList.remove('open');}
 function sendOrder(e){
   e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim();
