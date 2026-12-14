@@ -16,7 +16,8 @@ Moved from the claude.ai "Brenthel Sites" project on 12/7/2026.
 - nginx serves `/srv/brenthel-industries`; `site-sync.timer` does fetch + hard reset to `origin/main` every 60 s. **Push to main = live on test.brenthelindustries.com in ~1 min.** Server has no write key.
 - Status: https://test.brenthelindustries.com/server-status.txt (last pull + commit).
 - Clean URLs: `try_files $uri $uri.html $uri/index.html =404`. Test host is noindex (nginx robots.txt + X-Robots-Tag).
-- Root password was emailed by Hetzner at creation and is kept by Jonathan. No SSH key. Ubuntu 26.04 has no cron, so use systemd timers.
+- Root password was emailed by Hetzner at creation and is kept by Jonathan (Hetzner web console). Ubuntu 26.04 has no cron, so use systemd timers.
+- **SSH (12/14): key-only.** `ssh root@5.78.213.157` works with the Claude Code PC key (`.claude/server/claude-code.pub`). Password logins over SSH are off (`/etc/ssh/sshd_config.d/10-brenthel-keys-only.conf`); ssh.socket enabled. No Hetzner firewall. Set up by `tools/ssh-setup.sh` (run from the web console). The web console still works with the root password as the backup way in. Note: the web console garbles `|` and `_`, so put multi-step commands in a script in this repo and run it by path.
 
 ## Site structure
 - One-page app in `index.html` (`<base href="/">`), routes by path (`/wins`, `/vehicle/<id>`…). Data lives in JS constants in index.html:
