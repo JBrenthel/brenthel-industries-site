@@ -171,7 +171,7 @@ Notes:
 
 Later idea, not in this phase: a **rear-end builder** under Build & Price. It would be a step-by-step configurator (width, housing, hubs, axles, brakes, 3rd member, labor) that sends the build and total to the Hub as a lead, like Camburg's. Jonathan decides.
 
-## Launch readiness (reviewed 12/8): NOT ready yet
+## Launch readiness (reviewed 12/8) - superseded: site went live on brenthel.com 12/13 (see GO section below)
 Jonathan 12/8: launch does not need Shopify checkout or parts sales. The old Shopify store sold only ~3 items in a few years, so it can go offline when the domain moves; the plan is to build something better here. Blockers 2, 3 and the parts content below are post-launch. /cart and /account now redirect to /shop on the site (prerender.py + redirects.csv), not to a shop subdomain. Launch needs blockers 1 and 4, the content OKs (privacy, pre-owned), and the should-fix list.
 The site works on the test host. These block launching on brenthelindustries.com:
 
@@ -237,3 +237,4 @@ The site works on the test host. These block launching on brenthelindustries.com
 - Meta Worker: META_TEST_EVENT_CODE deleted, SITE_URL = https://brenthel.com/. Events are now real data.
 - Checked after GO: 129/129 pages 200, no noindex; 107 old Shopify URLs 301 to pages that load; SSL valid on all four hosts; /api/yt-feed 200; email records unchanged.
 - Rollback: brenthel.com `@ A 23.227.38.65`, `www CNAME shops.myshopify.com` (DNS only) and re-add the domain in Shopify; brenthelindustries.com `@ A 23.227.38.65` + `AAAA 2620:127:f00f:5::`, `www CNAME shops.myshopify.com` (DNS only), disable the Redirect Rule.
+- Post-launch check for Cowork: `docs/cowork-postlaunch-check.md` (live site, server audit, Search Console, Google Ads, Meta, domains, branch cleanup).
