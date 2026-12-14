@@ -236,3 +236,18 @@ Notes on the audit:
 10. **brenthelindustries.com SSL mode:** Full (automatic). Set it to Full (strict) to match brenthel.com (only redirects run there; needs Jonathan's OK).
 11. **DMARC for brenthel.com is p=none.** After a couple of weeks of reports, move to quarantine (DNS, needs Jonathan's OK).
 12. **The 6 LPXX#01 interior photos** (Drive IDs above). If the PC has Drive for desktop, resize and add them.
+
+## Google: change of address + GA4 (12/14 ~15:40 PT, Cowork)
+- **Search Console change of address brenthelindustries.com → brenthel.com:**
+  - "Validation passed": 301 from homepage ✓, verification for both sites ✓.
+  - Recommended check "301-redirects from sample pages" shows a warning. Redirects were found for /collections/pre-owned-vehicles, /pages/luxury-prerunner and /pages/vehicles. "Duplicate redirect targets": https://brenthelindustries.com/ and /pages/pre-owned-vehicles land on the same page as another old URL.
+  - The warning is OK, but if one of those old URLs has a better 1:1 target, update `/etc/nginx/brenthel-redirects.map` and the redirect list.
+  - **Confirm Move was left for Jonathan to click** (auto mode blocks it). Check it in Settings > Change of address.
+- **GA4 created** under account "Brenthel Industries" (420584851), signed in as jonathan@brenthel.com.
+  - Property "Brenthel Industries - brenthel.com", **property ID 569819952**. US, (GMT-08:00) Los Angeles, USD. Autos & Vehicles, Small, objective Generate leads. Data sharing boxes left unchecked.
+  - Web stream "brenthel.com", https://brenthel.com, stream ID 16550190648. **Measurement ID `G-0X3DSTZJYJ`.**
+  - Enhanced measurement ON, incl. "Page changes based on browser history events".
+  - Event data retention: 14 months (saved). User data: 14 months.
+  - **No tag installed.** Google's "Set up a Google tag" wizard suggested reusing the existing AW-744962714 tag on the site (linked to the cancelled Ads account). I discarded it and published nothing.
+  - **Claude Code:** add `gtag('config','G-0X3DSTZJYJ')` next to the existing gtag. Fire `generate_lead` on Hub success, with the same event id.
+  - **Pending:** after ~1 day of data, Admin > Events: mark `generate_lead` as a key event.
