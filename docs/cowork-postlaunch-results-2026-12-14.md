@@ -195,3 +195,44 @@ Notes on the audit:
   - The 16 site merch items exist in no Shopify store, so the cart stays order-request until SHOP_DOMAIN/SHOP_VARIANTS are filled.
   - Open decision: put merch in the TTS store (Cowork can create it via the Shopify connector) or the Industries store (needs that admin login).
 - Shopify URL Redirects export for the Industries store wasn't done (Chrome had only the TTS Shopify login). Jonathan said leave it.
+
+## Account follow-ups (12/14 afternoon, Cowork)
+- **Enom:** auto-renew was already ON for brenthel.com and brenthelindustries.com (both expire 6/8/2027), and for all 13 domains in the account. No change made. (The Enom login used is "snowboards".)
+- **Cloudflare alert: not created.** Neither "Origin Error Rate Alert" nor "Passive Origin Monitoring" (`real_origin_monitoring`) is offered in the Notifications UI on the Free plan. Health Checks also need a paid plan. Options:
+  - Cloudflare Observability > Monitors (beta);
+  - a free outside uptime check (UptimeRobot/Better Stack);
+  - a GitHub Action that curls https://brenthel.com every 15 min and opens an issue or emails on failure. This is the easiest from code; see "Ideas" below.
+- **Search Console brenthel.com: DONE.**
+  - Domain property `sc-domain:brenthel.com` verified via TXT `google-site-verification=Vqh6gavGUA5kdp5D_O3QC2L54dcDECVQRcQmS7EBNz0` on the brenthel.com apex (added 12/14). **Keep this record.**
+  - Sitemap https://brenthel.com/sitemap.xml submitted: "Sitemap submitted successfully", 129 pages discovered.
+- **Meta brenthel.com: VERIFIED.**
+  - Added to portfolio 1005085086191284 (domain ID 1175123854958649).
+  - TXT `facebook-domain-verification=sjpme50p0pk94fi7vppvrsfx8xx3qq` on the brenthel.com apex. **Keep this record.**
+  - All 3 domains are now Verified: brenthel.com, brenthelindustries.com and brentheltts.com.
+- **Search Console brenthelindustries.com: in progress.**
+  - Property started. Google's TXT is `google-site-verification=FHXJ3zQA38ijasc8YyUNtougaYi-LW1X7xdA3ABmZkM` (brenthelindustries.com apex). It's waiting for Jonathan's OK to add it.
+  - Then: Verify, then Settings > Change of address to brenthel.com. Stop before Confirm for Jonathan.
+
+## Ideas: what else can be done from code (for Claude Code)
+1. **Uptime alert (free, no new accounts):**
+   - Add `.github/workflows/uptime.yml`. Every 15 minutes, curl https://brenthel.com/, /vehicles, /api/yt-feed, and the brenthelindustries.com 301.
+   - On failure, open a GitHub issue (GitHub emails Jonathan). Use the cron schedule in Actions, not the server.
+2. **Fix the `#` routes:**
+   - `go()` from the menu leaves `brenthel.com/#contact`. Make `go()` use `history.pushState('/contact')`, like `setRoute()`.
+   - Make sure a direct `#x` URL redirects to `/x`. Shared links and Search Console will then see clean URLs.
+3. **Luxury Prerunner Max Power "—":** fill in the value or hide the stat when empty.
+4. **Meta event quality (EMQ 3.2-4.3):**
+   - Send `fbc` (from `_fbc` cookie / `fbclid`) and `fbp` from the browser to the Worker.
+   - Hash and send `em`/`ph` on Lead (from the form).
+   - Use the same `event_id` browser + server so Meta dedups. It currently says "Improve deduplication".
+   - Check that `event_source_url` is brenthel.com. The Websites panel shows brenthel.com with only 1 event.
+5. **Google Ads:** account 784-003-0811 is cancelled. Either Jonathan reactivates it, or the tag moves to the active account's AW id/label (Jonathan to choose). Until then, consider adding GA4 so traffic and conversions are measured somewhere.
+6. **GA4 + Cloudflare Web Analytics:** both still on the should-fix list. Cloudflare Web Analytics is one toggle on the zone (free, no cookie banner).
+7. **server-audit.sh:**
+   - Fix the blank "nginx server_name" (grep `sites-enabled/*`).
+   - Add a check for ssh.socket and for the `10-brenthel-keys-only.conf` drop-in.
+8. **Livery Builder ~10 s send:** time `POST hub.brenthel.com/api/lead` and show "Sending…" progress, or make the Hub reply before it emails.
+9. **Newsletter signups send no email** (CLAUDE.md 12/13). Have the Hub email info@ or add the signups to a list.
+10. **brenthelindustries.com SSL mode:** Full (automatic). Set it to Full (strict) to match brenthel.com (only redirects run there; needs Jonathan's OK).
+11. **DMARC for brenthel.com is p=none.** After a couple of weeks of reports, move to quarantine (DNS, needs Jonathan's OK).
+12. **The 6 LPXX#01 interior photos** (Drive IDs above). If the PC has Drive for desktop, resize and add them.
