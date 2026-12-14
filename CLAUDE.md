@@ -238,3 +238,8 @@ The site works on the test host. These block launching on brenthelindustries.com
 - Checked after GO: 129/129 pages 200, no noindex; 107 old Shopify URLs 301 to pages that load; SSL valid on all four hosts; /api/yt-feed 200; email records unchanged.
 - Rollback: brenthel.com `@ A 23.227.38.65`, `www CNAME shops.myshopify.com` (DNS only) and re-add the domain in Shopify; brenthelindustries.com `@ A 23.227.38.65` + `AAAA 2620:127:f00f:5::`, `www CNAME shops.myshopify.com` (DNS only), disable the Redirect Rule.
 - Post-launch check for Cowork: `docs/cowork-postlaunch-check.md` (live site, server audit, Search Console, Google Ads, Meta, domains, branch cleanup).
+
+## Team feedback fixes (12/14)
+- Parts: every `"st": "in"` set to `"order"` (shows "Made to order") until the inventory count is done (Jeff). Put real stock back after the count.
+- Hero video: removed the second DNA Carpentry champagne shot (was at 51.9-54.9 s); `hero.mp4` 75 s, 7.9 MB; `hero-mobile.mp4` 2.6 MB. `?v=` on the video URLs in index.html busts the cache; bump it whenever the video changes.
+- Wanted: a clip of Colton spraying champagne on the podium (Parker preferred, else Laughlin 2026 #8127) to go where the repeat was.
