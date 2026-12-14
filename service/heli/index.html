@@ -3432,8 +3432,7 @@ function openVehicle(id){
     `<a class="btn ghost" href="/vehicles" onclick="go('vehicles');return false">All Vehicles</a>`+
     `<a class="btn ghost" href="https://brentheltts.com/" target="_blank" rel="noopener">Drive at School ↗</a>`+
     (v.roller&&v.rollerLow?`<div class="roller-line" style="flex-basis:100%;margin:14px 0 0">Also available as a roller: ${v.roller.replace('Roller from ','from ')}</div>`:'');
-  go('vdetail');
-  if(history&&history.replaceState)setRoute('vehicle/'+id);
+  go('vdetail',undefined,'vehicle/'+id);
 }
 /* ============================================================ COMPARE ============================================================ */
 let cmpSel=['awd-trophy-truck','2wd-trophy-truck','gen35-6100'];
@@ -3556,8 +3555,7 @@ function openListing(id){
   document.getElementById('poSoldStamp').hidden=!x.sold;
   poShow(0);
   document.getElementById('poThumbs').innerHTML=x.img.length>1?x.img.map((src,i)=>`<button class="${i?'':'on'}${x.sold?' sold-th':''}" onclick="poShow(${i})" aria-label="Photo ${i+1}"><img src="${src}" alt="" loading="lazy"></button>`).join(''):'';
-  go('listing');
-  if(history&&history.replaceState)setRoute('listing/'+id);
+  go('listing',undefined,'listing/'+id);
 }
 let poIdx=0;
 function poShow(i){poIdx=i;const im=document.getElementById('poImg');im.src=PHOTO_SETS.po[i];document.querySelectorAll('#poThumbs button').forEach((b,k)=>b.classList.toggle('on',k===i));}
@@ -3820,8 +3818,7 @@ function openService(id){
   const c=document.getElementById('svcCtaWrap');
   const primary=s.cta.href?`<a class="btn primary" href="${s.cta.href}" target="_blank" rel="noopener">${s.cta.label}</a>`:`<a class="btn primary" onclick="openContact('${{'arrive-race':'Arrive n Race',machining:'Parts',fabrication:'Truck Build',engineering:'Truck Build',prep:'I Want to Race'}[s.id]||''}')">${s.cta.label} <span>→</span></a>`;
   c.innerHTML=s.heli?'':s.tts?ttsBookHTML():primary+`<a class="btn ghost" href="/services" onclick="go('services');return false">All Services</a>`;
-  go('service');
-  if(history&&history.replaceState)setRoute('service/'+id);
+  go('service',undefined,'service/'+id);
 }
 function renderNews(){
   document.getElementById('newsGrid').innerHTML=NEWS.map(n=>`
@@ -3951,8 +3948,7 @@ function openArticle(id){
     if(x.c) return h+`<p class="art-credit">${esc(x.c)}</p>`;
     return h;
   }).join('')+(ul?'</ul>':'');
-  go('article');
-  if(history&&history.replaceState)setRoute('article/'+id);
+  go('article',undefined,'article/'+id);
 }
 
 /* ============================================================ ROUTING ============================================================ */
@@ -4018,7 +4014,7 @@ const PRE_TOP=['vehicles','compare','preowned','wins','services','media','galler
 function setRoute(h){const k=h.replace(/^vdetail/,'vehicle');let u;
   if(k==='home'||k==='')u='/';else if(PRE_TOP.includes(k)||/^(vehicle|listing|product|service|article)\/[^\/]+$/.test(k))u='/'+k;else u='/#'+h;
   if(location.pathname+location.hash!==u)history.replaceState(null,'',u+location.search);}
-function go(page,anchor){
+function go(page,anchor,route){
   if(!PAGES.includes(page))page='home';
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+page).classList.add('active');
@@ -4028,7 +4024,7 @@ function go(page,anchor){
   closeMenu();loadImages();observeReveal();if(page==='livery')initLivery();
   if(anchor){setTimeout(()=>{const el=document.getElementById(anchor);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},90);}
   else window.scrollTo({top:0,behavior:'auto'});
-  if(history&&history.replaceState)setRoute(''+page);
+  if(history&&history.replaceState)setRoute(route||''+page); /* one address change per page view, so GA4 history page_views see the final URL */
   if(page==='home'&&document.readyState==='complete')startHero();
 }
 /* Livery builder: load the framed app on first visit, match the dark theme, size the frame to its content */
@@ -4340,8 +4336,7 @@ function renderShop(){
   document.getElementById('shopGrid').innerHTML=list.map(prodCard).join('');
 }
 function openShop(cat,anchor){
-  shopCat=SHOP_CATS[cat]?cat:'all';renderShop();go('shop',anchor);
-  if(history&&history.replaceState)setRoute('shop'+(shopCat==='all'?'':'/'+shopCat));
+  shopCat=SHOP_CATS[cat]?cat:'all';renderShop();go('shop',anchor,'shop'+(shopCat==='all'?'':'/'+shopCat));
 }
 function openProduct(id){
   const p=PRODUCTS.find(x=>x.id===id);if(!p){openShop('all');return;}
@@ -4364,8 +4359,7 @@ function openProduct(id){
   document.getElementById('pdThumbs').innerHTML=p.img.length>1?p.img.map((src,i)=>`<button class="${i?'':'on'}" onclick="pdShow(${i})" aria-label="View image ${i+1}"><img loading="lazy" src="${src}" alt=""></button>`).join(''):'';
   const more=PRODUCTS.filter(x=>x.id!==id).sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)).slice(0,3);
   document.getElementById('pdMore').innerHTML=more.map(prodCard).join('');
-  go('product');
-  if(history&&history.replaceState)setRoute('product/'+id);
+  go('product',undefined,'product/'+id);
 }
 function pdShow(i){
   const p=PRODUCTS.find(x=>x.id===pdId);pdIdx=i;
@@ -4608,8 +4602,7 @@ function renderParts(){
 function openParts(cat){
   partsCat=(cat==='all'||PART_CATS.some(c=>c.id===cat))?cat:'all';
   const q=document.getElementById('partsQ');if(q&&partsCat!=='all'){q.value='';partsQuery='';}
-  renderParts();go('parts',partsCat==='all'?undefined:'partsSec');
-  if(history&&history.replaceState)setRoute('parts'+(partsCat==='all'?'':'/'+partsCat));
+  renderParts();go('parts',partsCat==='all'?undefined:'partsSec','parts'+(partsCat==='all'?'':'/'+partsCat));
 }
 function requestPart(i){const x=PARTS[i];const buy=x.st==='in'||x.st==='order';openContact('Parts',`${buy?'Part order':'Part quote request'}: ${x.brand} - ${x.name}${x.sku?' ('+x.sku+')':''}${x.price?' - '+money(x.price)+' ea':''}\nQuantity / vehicle / shipping or pickup: `);}
 renderShop();renderCart();renderParts();observeReveal();
