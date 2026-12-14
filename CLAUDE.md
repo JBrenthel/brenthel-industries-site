@@ -239,6 +239,7 @@ The site works on the test host. These block launching on brenthelindustries.com
 - Checked after GO: 129/129 pages 200, no noindex; 107 old Shopify URLs 301 to pages that load; SSL valid on all four hosts; /api/yt-feed 200; email records unchanged.
 - Rollback: brenthel.com `@ A 23.227.38.65`, `www CNAME shops.myshopify.com` (DNS only) and re-add the domain in Shopify; brenthelindustries.com `@ A 23.227.38.65` + `AAAA 2620:127:f00f:5::`, `www CNAME shops.myshopify.com` (DNS only), disable the Redirect Rule.
 - Post-launch check for Cowork: `docs/cowork-postlaunch-check.md` (live site, server audit, Search Console, Google Ads, Meta, domains, branch cleanup).
+- **Cowork results 12/14: `docs/cowork-postlaunch-results-2026-12-14.md`** (Google Ads account cancelled, no Search Console property for brenthel.com, brenthel.com not verified in Meta, no Cloudflare alerts, `#` routes from the menu, key-only SSH set up, Luxury Prerunner gallery changes, 6 LPXX#01 interior photos still to add).
 
 ## Team feedback fixes (12/14)
 - Parts: every `"st": "in"` set to `"order"` (shows "Made to order") until the inventory count is done (Jeff). Put real stock back after the count.
