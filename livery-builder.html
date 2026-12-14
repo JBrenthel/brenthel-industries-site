@@ -112,7 +112,7 @@ fbq('init', '1429487529267438');
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-744962714"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-744962714');
 /* Google Analytics 4: set the G- measurement ID here (also in livery-builder.html); empty = off */
-window.GA4_ID='';if(window.GA4_ID)gtag('config',window.GA4_ID);</script>
+window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID);</script>
 </head>
 <body style="margin:0">
 <div class="wrap">
@@ -710,6 +710,10 @@ async function submitRequest(e) {
       if (res && res.eventId) {
         if (host.brenthelMeta) host.brenthelMeta.track('Lead', { content_name: 'Livery request', content_category: 'Livery' }, { eventId: res.eventId, browserOnly: true });
         if (host.brenthelGoogleLead) host.brenthelGoogleLead({ email: contact.email, phone: contact.phone, eventId: res.eventId });
+        else if (typeof gtag === 'function') {   // opened on its own (no site wrapper): send the Google lead events here
+          gtag('event', 'conversion', { send_to: 'AW-744962714/XETmCNSBjsYdEJr1nOMC', currency: 'USD', value: 1, transaction_id: res.eventId });
+          if (window.GA4_ID) gtag('event', 'generate_lead', { send_to: window.GA4_ID, currency: 'USD', value: 1, transaction_id: res.eventId });
+        }
       }
     }
   } catch (err) {}
