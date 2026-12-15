@@ -533,6 +533,7 @@ footer{background:var(--black);border-top:1px solid var(--line);padding:70px 0 4
 .foot-grid a{display:block;color:var(--fog);font-size:14.5px;padding:6px 0;transition:color .2s;cursor:pointer}
 .foot-grid a:hover{color:var(--accent)}
 .foot-brand p{color:var(--smoke);font-size:14px;max-width:300px;margin-top:16px}
+.foot-brand p.foot-phone{margin-top:10px}.foot-brand .foot-phone a{display:inline;padding:0;margin:0;color:var(--accent-2);text-decoration:none}.foot-phone a:hover{text-decoration:underline}
 .socials{display:flex;gap:12px;margin-top:20px}
 .socials a{width:40px;height:40px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;color:var(--fog);transition:.2s;font-family:'Oswald';font-size:12px}
 .socials a:hover{border-color:var(--accent);color:var(--accent)}
@@ -1253,7 +1254,7 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1429487529267438');
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Brenthel Industries","url":"https://brenthel.com/","logo":"https://brenthel.com/images/logo-trim.png","address":{"@type":"PostalAddress","streetAddress":"2050 Trumble Rd","addressLocality":"Perris","addressRegion":"CA","postalCode":"92571","addressCountry":"US"},"sameAs":["https://www.instagram.com/brenthelindustries/","https://www.youtube.com/@brenthelindustries27","https://www.facebook.com/brenthelindustries"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Brenthel Industries","url":"https://brenthel.com/","logo":"https://brenthel.com/images/logo-trim.png","address":{"@type":"PostalAddress","streetAddress":"2050 Trumble Rd","addressLocality":"Perris","addressRegion":"CA","postalCode":"92571","addressCountry":"US"},"telephone":"+1-949-642-3003","email":"info@brenthel.com","sameAs":["https://www.instagram.com/brenthelindustries/","https://www.youtube.com/@brenthelindustries27","https://www.facebook.com/brenthelindustries"]}</script>
 <!-- Google tag (Google Ads AW-744962714 — Brenthel Industries account 784-003-0811) -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-744962714"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-744962714');
@@ -2510,6 +2511,7 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID);</scr
     </form>
     <div class="rv in">
       <div class="info-line"><div class="ic">◎</div><div><div class="t">Facility</div><div class="d">Perris, California · 55,000 sq ft</div></div></div>
+      <div class="info-line"><div class="ic">☎</div><div><div class="t">Phone</div><div class="d"><a href="tel:+19496423003" style="color:var(--accent-2)">(949) 642-3003</a></div></div></div>
       <div class="info-line"><div class="ic">✉</div><div><div class="t">Email</div><div class="d"><a href="mailto:info@brenthel.com" style="color:var(--accent-2)">info@brenthel.com</a></div></div></div>
       <div class="info-line"><div class="ic">◆</div><div><div class="t">Shop &amp; Parts</div><div class="d"><a href="/shop" onclick="go('shop');return false" style="color:var(--accent-2);cursor:pointer">Apparel, accessories &amp; parts catalog →</a></div></div></div>
       <div class="info-line"><div class="ic">◈</div><div><div class="t">Trophy Truck School</div><div class="d"><a href="https://brentheltts.com/" target="_blank" rel="noopener" style="color:var(--accent-2)">brentheltts.com ↗</a></div></div></div>
@@ -2823,6 +2825,7 @@ ESTIMATED TOTAL: $625,000">
       <div class="foot-brand">
         <div class="brand" onclick="go('home')" style="cursor:pointer"><img src="images/logo-trim.png" class="brand-logo foot" alt="Brenthel Race Trucks" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"><div class="brand-fallback"><div class="mark"><span>B</span></div><div><b>Brenthel</b><small>Industries</small></div></div></div>
         <p>The most advanced off-road race vehicles in the world. Designed, engineered, and built in Perris, California.</p>
+        <p class="foot-phone"><a href="tel:+19496423003">(949) 642-3003</a> · <a href="mailto:info@brenthel.com">info@brenthel.com</a></p>
         <div class="socials">
           <a href="https://www.instagram.com/brenthelindustries" target="_blank" rel="noopener" title="Instagram">IG</a>
           <a href="https://www.youtube.com/@brenthelindustries27" target="_blank" rel="noopener" title="YouTube">YT</a>
@@ -3178,7 +3181,7 @@ const SERVICES = [
    li:['Ride Along: group days from $15,000','Arrive & Drive: 1–3 day courses from $5,500','Arrive & Race: rent a championship truck','Pro coach in the right seat'],
    intro:[],
    features:[{t:'Trophy Truck',img:'images/bg/bg-273-dust.jpg',cover:true,d:'Full unlimited class — the flagship 850+ HP platform.'},{t:'6100 / TT Spec',img:'images/bg/bg-6123-roost.jpg',cover:true,d:'Spec class under 5,000 lbs — proven, durable and fast.'},{t:"What's Included",img:'images/shop-life/pit-crew.jpg',cover:true,d:'Race-ready championship-proven truck, pro support crew, full prep & tech inspection, and crew support through the entire event.'},{t:'Customizable',img:'images/bg/bg-vanguart-jump.jpg',cover:true,d:'Optional pro driver coaching, data analysis and custom livery packages.'}],
-   note:'5× Best In The Desert champions (2020–2024) — 6100, Trophy Truck & Trick Truck Unlimited.  ·  2050 Trumble Rd, Perris CA  ·  (949) 566-8555',
+   note:'5× Best In The Desert champions (2020–2024) — 6100, Trophy Truck & Trick Truck Unlimited.  ·  2050 Trumble Rd, Perris CA  ·  (949) 642-3003',
    cta:{label:'Visit BrenthelTTS ↗',href:'https://brentheltts.com/'}},
   {id:'fabrication',banner:'images/shop/fab-4.jpg',ic:'▦',t:'Fabrication',d:'CAD-designed, laser-cut 4130 chromoly, TIG-welded on precision fixtures, from bare tube to finished race chassis.',
    li:['CAD-designed 4130 chromoly chassis','Laser-cut tube & sheet','TIG welding on purpose-built fixtures','Full chassis, arms & assembly'],
