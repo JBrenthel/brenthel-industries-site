@@ -1,0 +1,47 @@
+name: Fetch Luxury Prerunner interior photos (one-time)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/fetch-lux-interior.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - name: Download and resize (max 1920 px, under 400 KB)
+        run: |
+          python3 - <<'PY'
+          import io, urllib.request
+          from PIL import Image
+          files = {
+            'lux-blk-int-cab':     '1igZ2RcpznOCjXlS7M1EmdpRbVDAztAgP',
+            'lux-blk-int-seats':   '166CGZ7gVfSb-EJlm6_CAJ_Qog8q-w0IA',
+            'lux-blk-int-console': '1aqvAUzl_tMLxdtoY9l32qU07tNRXHdNt',
+            'lux-blk-int-stitch':  '1mAgxJ15V0WEIwRT4CZN_CxVX8h-qio0x',
+            'lux-blk-int-dash':    '19eGmwoMI-c3DJL9V7K8TW3VECKY8XZvD',
+            'lux-blk-int-wheel':   '1wa3nDOEIFa9JmrioJ7KhZRAFkHqCExYj',
+          }
+          for name, fid in files.items():
+              url = f'https://lh3.googleusercontent.com/d/{fid}=w1920'
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+              data = urllib.request.urlopen(req, timeout=60).read()
+              im = Image.open(io.BytesIO(data)).convert('RGB')
+              im.thumbnail((1920, 1920))
+              q = 80
+              while True:
+                  buf = io.BytesIO(); im.save(buf, 'JPEG', quality=q, optimize=True, progressive=True)
+                  if buf.tell() < 400_000 or q <= 60: break
+                  q -= 4
+              open(f'images/veh/{name}.jpg', 'wb').write(buf.getvalue())
+              print(name, im.size, q, buf.tell())
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/veh/lux-blk-int-*.jpg
+          git commit -m "Add 6 LPXX#01 interior photos (1920 px, <400 KB)" && git push || echo "nothing to commit"
