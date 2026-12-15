@@ -536,6 +536,7 @@ footer{background:var(--black);border-top:1px solid var(--line);padding:70px 0 4
 .foot-grid h4{font-family:'Oswald';text-transform:uppercase;letter-spacing:.16em;font-size:13px;color:var(--smoke);margin-bottom:18px}
 .foot-grid a{display:block;color:var(--fog);font-size:14.5px;padding:6px 0;transition:color .2s;cursor:pointer}
 .foot-grid a:hover{color:var(--accent)}
+.opt-box{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:22px;padding:20px 22px;border:1px solid var(--line);border-radius:12px;background:var(--carbon)}.opt-t{font-family:'Oswald';text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--smoke)}.opt-s{font-size:15px;color:var(--white);margin-top:4px;max-width:560px}
 .foot-brand p{color:var(--smoke);font-size:14px;max-width:300px;margin-top:16px}
 .foot-brand p.foot-phone{margin-top:10px}.foot-brand .foot-phone a{display:inline;padding:0;margin:0;color:var(--accent-2);text-decoration:none}.foot-phone a:hover{text-decoration:underline}
 .socials{display:flex;gap:12px;margin-top:20px}
@@ -1254,19 +1255,26 @@ footer>.wrap{position:relative;z-index:1}
 <meta name="twitter:card" content="summary_large_image">
 
 <script>
+/* Ad-tracking opt-out (Your Privacy Choices): a browser's Global Privacy Control signal, or the opt-out button on /privacy#choices
+   (localStorage brenthel_ads_optout=1). When opted out: no Meta Pixel or server events, no Google Ads; GA4 counts visits only. */
+window.BR_OPTOUT=(function(){var g=navigator.globalPrivacyControl===true;try{return g||localStorage.getItem('brenthel_ads_optout')==='1'}catch(e){return g}})();
+if(!window.BR_OPTOUT){
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1429487529267438');
+}else{window.fbq=function(){};}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Brenthel Industries","url":"https://brenthel.com/","logo":"https://brenthel.com/images/logo-trim.png","address":{"@type":"PostalAddress","streetAddress":"2050 Trumble Rd","addressLocality":"Perris","addressRegion":"CA","postalCode":"92571","addressCountry":"US"},"telephone":"+1-949-642-3003","email":"info@brenthel.com","sameAs":["https://www.instagram.com/brenthelindustries/","https://www.youtube.com/@brenthelindustries27","https://www.facebook.com/brenthelindustries"]}</script>
 <!-- Google tag (Google Ads AW-744962714 — Brenthel Industries account 784-003-0811) -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-744962714"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-744962714');
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+if(window.BR_OPTOUT)gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('js',new Date());if(!window.BR_OPTOUT)gtag('config','AW-744962714');
 /* Google Analytics 4: set the G- measurement ID here (also in livery-builder.html); empty = off */
-window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID);</script>
+window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window.BR_OPTOUT?{allow_google_signals:false,allow_ad_personalization_signals:false}:{});</script>
 <script type="application/ld+json" data-prerender-ld="1">{"@context": "https://schema.org", "@type": "Product", "name": "Brenthel Certified Gen 3.5 Ready to Race", "brand": {"@type": "Brand", "name": "Brenthel Industries"}, "image": "https://brenthel.com/images/preowned/brenthel-certified-gen-3-5-ready-to-race-1.jpg", "url": "https://brenthel.com/listing/brenthel-certified-gen-3-5-ready-to-race", "itemCondition": "https://schema.org/UsedCondition", "description": "Now is your chance to get into a great 6100 truck with all fresh updates and ready to race", "offers": {"@type": "Offer", "price": 385000, "priceCurrency": "USD", "seller": {"@type": "Organization", "name": "Brenthel Industries", "url": "https://brenthel.com", "address": {"@type": "PostalAddress", "streetAddress": "2050 Trumble Rd", "addressLocality": "Perris", "addressRegion": "CA", "postalCode": "92571", "addressCountry": "US"}}, "availability": "https://schema.org/SoldOut"}}</script></head>
 <body class="">
 
@@ -2019,7 +2027,11 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID);</scr
   <p>Should you have any questions about our privacy practices or this Privacy Policy, or if you would like to exercise any of the rights available to you, please email us at Info@Brenthel.com. You can find our other contact details on our contact information policy. </p>
     <h2 id="choices">Your Privacy Choices</h2>
     <p>As described above, we collect personal information from your interactions with us and our website, including through cookies and similar technologies, and we may share it with advertising partners to show you more relevant ads on other websites. Depending on where you live, this may be considered a "sale", "sharing" or "targeted advertising" under certain U.S. state privacy laws, and you may have the right to opt out.</p>
-    <p>If you visit with the Global Privacy Control signal turned on, we treat it as a request to opt out for that browser and device. To opt out by request, or to access, correct or delete your information, email <a href="mailto:info@brenthel.com?subject=Privacy%20request">info@brenthel.com</a> or <a href="/contact" onclick="openContact('','Privacy request (opt out / access / delete):\n');return false">send us a request</a>.</p>
+    <p>If you visit with the Global Privacy Control signal turned on, we treat it as a request to opt out for that browser and device. To opt out by request, or to access, correct or delete your information, email <a href="mailto:info@brenthel.com?subject=Privacy%20request">info@brenthel.com</a> or <a href="/contact" onclick="openContact('','Privacy request (opt out / access / delete):\n');return false">send us a request</a>, or use the button below.</p>
+    <div id="optBox" class="opt-box">
+      <div><div class="opt-t">Ad tracking on this browser</div><div class="opt-s" id="optState">On. We share site activity with Meta and Google Ads to show relevant ads.</div></div>
+      <button class="btn ghost" id="optBtn" type="button" onclick="brenthelOptToggle()">Opt out</button>
+    </div>
   </div></section>
 </div>
 <div class="page" id="page-sponsors">
@@ -2969,7 +2981,7 @@ const VDETAIL={
 
 const VGALLERY={
  'awd-trophy-truck':['images/awd-studio-profile.jpg','images/veh/awd-engine.jpg','images/veh/awd-interior.jpg','images/veh/awd-studio-1.jpg','images/veh/awd-studio-2.jpg','images/veh/awd-studio-3.jpg','images/veh/awd-1.jpg','images/veh/awd-2.jpg','images/veh/awd-3.jpg','images/veh/awd-4.jpg','images/veh/awd-5.jpg','images/veh/awd-6.jpg','images/veh/awd-7.jpg','images/veh/awd-8.jpg','images/veh/awd-9.jpg','images/veh/awd-10.jpg'],
- 'luxury-prerunner':['images/veh/lux-studio-2.jpg','images/veh/lux-black-3.jpg','images/veh/lux-studio-front-34.jpg','images/veh/lux-studio-low.jpg','images/veh/lux-studio-high.jpg','images/veh/lux-black-4.jpg','images/veh/lux-studio-rear.jpg','images/veh/lux-studio-front.jpg','images/veh/lux-studio-hood-up.jpg','images/veh/lux-studio-open-34.jpg','images/veh/lux-studio-open-low.jpg','images/veh/lux-studio-open-rear.jpg','images/veh/lux-int-1.jpg','images/veh/lux-int-2.jpg','images/veh/lux-int-3.jpg','images/veh/lux-int-seats.jpg','images/veh/lux-int-console.jpg','images/veh/lux-int-dash-motec.jpg','images/veh/lux-blk-int-radio.jpg','images/veh/lux-detail-engine.jpg','images/veh/lux-detail-front-susp.jpg','images/veh/lux-detail-rear-axle.jpg','images/veh/lux-detail-jacks.jpg','images/veh/lux-detail-trailing-arm.jpg','images/veh/lux-black-1.jpg','images/veh/lux-black-2.jpg','images/veh/lux-1.jpg','images/veh/lux-2.jpg','images/veh/lux-3.jpg','images/veh/lux-4.jpg','images/veh/lux-5.jpg','images/veh/lux-6.jpg','images/veh/lux-7.jpg','images/veh/lux-8.jpg','images/luxury-prerunner.jpg'],
+ 'luxury-prerunner':['images/veh/lux-studio-2.jpg','images/veh/lux-black-3.jpg','images/veh/lux-studio-front-34.jpg','images/veh/lux-studio-low.jpg','images/veh/lux-studio-high.jpg','images/veh/lux-black-4.jpg','images/veh/lux-studio-rear.jpg','images/veh/lux-studio-front.jpg','images/veh/lux-studio-hood-up.jpg','images/veh/lux-studio-open-34.jpg','images/veh/lux-studio-open-low.jpg','images/veh/lux-studio-open-rear.jpg','images/veh/lux-int-1.jpg','images/veh/lux-int-2.jpg','images/veh/lux-int-3.jpg','images/veh/lux-int-seats.jpg','images/veh/lux-int-console.jpg','images/veh/lux-int-dash-motec.jpg','images/veh/lux-blk-int-cab.jpg','images/veh/lux-blk-int-radio.jpg','images/veh/lux-blk-int-seats.jpg','images/veh/lux-blk-int-console.jpg','images/veh/lux-blk-int-stitch.jpg','images/veh/lux-blk-int-dash.jpg','images/veh/lux-blk-int-wheel.jpg','images/veh/lux-detail-engine.jpg','images/veh/lux-detail-front-susp.jpg','images/veh/lux-detail-rear-axle.jpg','images/veh/lux-detail-jacks.jpg','images/veh/lux-detail-trailing-arm.jpg','images/veh/lux-black-1.jpg','images/veh/lux-black-2.jpg','images/veh/lux-1.jpg','images/veh/lux-2.jpg','images/veh/lux-3.jpg','images/veh/lux-4.jpg','images/veh/lux-5.jpg','images/veh/lux-6.jpg','images/veh/lux-7.jpg','images/veh/lux-8.jpg','images/luxury-prerunner.jpg'],
  'sandcar-4':['images/veh/sand-1.jpg','images/veh/sand-2.jpg','images/veh/sand-3.jpg','images/veh/sand-4.jpg']
 };
 const FLEET=['images/veh/fleet-1.jpg','images/veh/fleet-2.jpg','images/veh/fleet-3.jpg','images/veh/fleet-4.jpg','images/veh/fleet-5.jpg','images/veh/fleet-6.jpg','images/veh/fleet-7.jpg','images/veh/fleet-8.jpg','images/veh/fleet-9.jpg','images/veh/fleet-10.jpg','images/veh/fleet-11.jpg','images/veh/fleet-12.jpg','images/veh/fleet-13.jpg','images/veh/fleet-14.jpg','images/veh/fleet-15.jpg','images/veh/fleet-16.jpg','images/veh/fleet-17.jpg','images/veh/fleet-18.jpg','images/veh/fleet-19.jpg','images/veh/fleet-20.jpg','images/veh/fleet-21.jpg','images/veh/fleet-22.jpg','images/veh/fleet-23.jpg','images/veh/fleet-24.jpg','images/veh/fleet-25.jpg','images/veh/fleet-26.jpg'];
@@ -4031,6 +4043,18 @@ function filterVeh(cat,btn){
 function setMenu(on){const m=document.getElementById('menu');m.classList.toggle('open',on);const o=document.getElementById('menuOv');if(o)o.classList.toggle('open',on);
   const b=document.getElementById('burger');if(b)b.setAttribute('aria-expanded',on?'true':'false');
   document.documentElement.classList.toggle('lock',on&&getComputedStyle(document.getElementById('burger')).display!=='none');}
+/* Your Privacy Choices: opt this browser out of ad tracking (Meta, Google Ads). GA4 visit counting stays, without ad signals. */
+function brenthelOptRender(){const st=document.getElementById('optState'),b=document.getElementById('optBtn');if(!st||!b)return;
+  const gpc=navigator.globalPrivacyControl===true;
+  if(gpc){st.textContent='Off. Your browser sends the Global Privacy Control signal, so this browser is opted out automatically.';b.style.display='none';return}
+  st.textContent=window.BR_OPTOUT?'Off. This browser is opted out of ad tracking (Meta and Google Ads).':'On. We share site activity with Meta and Google Ads to show relevant ads.';
+  b.textContent=window.BR_OPTOUT?'Opt back in':'Opt out';b.style.display='';}
+function brenthelOptToggle(){const out=!window.BR_OPTOUT;
+  try{if(out)localStorage.setItem('brenthel_ads_optout','1');else localStorage.removeItem('brenthel_ads_optout')}catch(e){}
+  if(out){const h=location.hostname.replace(/^www\./,''),exp='=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+    ['_fbp','_fbc','_gcl_au','_gcl_aw'].forEach(n=>{document.cookie=n+exp;document.cookie=n+exp+'; domain=.'+h;document.cookie=n+exp+'; domain='+h});}
+  location.reload();}
+document.addEventListener('DOMContentLoaded',brenthelOptRender);
 function toggleMenu(){setMenu(!document.getElementById('menu').classList.contains('open'))}
 function closeMenu(){setMenu(false)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();if(typeof closeCart==='function')closeCart();}});
@@ -4655,7 +4679,7 @@ function applyTextures(){
 }
 applyTextures();
 </script>
-<script src="/js/meta-events-industries.js?v=20261214c"></script>
+<script src="/js/meta-events-industries.js?v=20261215"></script>
 <script src="/js/hub-leads.js?v=20261214"></script>
 
 
