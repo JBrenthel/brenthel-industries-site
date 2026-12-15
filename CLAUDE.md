@@ -270,3 +270,8 @@ The site works on the test host. These block launching on brenthelindustries.com
 - When opted out: Meta Pixel isn't loaded (`fbq` is a no-op), no `/api/meta-event` calls, no Google Ads config or conversion (consent mode ads denied), GA4 still counts visits and `generate_lead` without Google signals or ad personalization. Hub leads carry `tracking.ads_opt_out='1'` with no fbp/fbc/fbclid/gclid.
 - Hub side (skip its Meta CAPI Lead when `ads_opt_out` is set): `docs/hub-privacy-optout.md`, for the Hub thread.
 - Any new ad/marketing tag must check `window.BR_OPTOUT` first.
+
+## Wheel sponsor: Raceline (12/14)
+- Method Race Wheels → **Raceline Wheels** (https://racelinewheels.com/) as the wheel sponsor: sponsor strip + /sponsors (Premier Partners, text card until a logo file arrives), parts intro/search/brand list, wheels category, Build & Price includes, vehicle specs and the compare table ("17\" Raceline beadlocks").
+- Left as Method on purpose: old race-report articles, pre-owned listing specs (those trucks run Method), and the 4 Method wheels in PARTS stock (MR103/MR207).
+- `images/sponsors/logo-method.png` is now unused. Add a Raceline logo as `images/sponsors/logo-raceline.(svg|png)` when Jonathan has one.
