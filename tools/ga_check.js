@@ -13,7 +13,7 @@ const GA = 'G-0X3DSTZJYJ', BASE = process.env.BASE || 'https://brenthel.com', LE
     const q = new URL(u).searchParams, body = r.postData() || '';
     const lines = body ? body.split('\r\n').filter(Boolean) : [''];
     for (const l of lines) {
-      const all = new URLSearchParams(q.toString() + (l ? '&' + l : ''));
+      const all = new URLSearchParams((l ? l + '&' : '') + q.toString());
       hits.push({ kind: /g\/collect/.test(u) ? 'GA4' : 'Ads', tid: all.get('tid') || '', en: all.get('en') || all.get('label') || '', dl: (all.get('dl') || '').replace(BASE, ''), tr: all.get('ep.transaction_id') || all.get('oid') || '' });
     }
   });
@@ -26,7 +26,6 @@ const GA = 'G-0X3DSTZJYJ', BASE = process.env.BASE || 'https://brenthel.com', LE
       console.log('Fetch', u.replace(/\?nc=\d+/, '?nc=…'), r.status(), 'cf-cache:', h['cf-cache-status'] || '-', 'age:', h['age'] || '-', 'cache-control:', h['cache-control'] || '-', 'new go():', t.includes('function go(page,anchor,route)'), u.endsWith('.txt') ? t.slice(0, 160).replace(/\n/g, ' | ') : '');
     } catch (e) { console.log('Fetch', u, 'failed', e.message.slice(0, 80)); }
   }
-  console.log('Live go() takes route arg:', await p.evaluate(() => go.length === 3));
   for (const js of ["go('vehicles')", "openVehicle('luxury-prerunner')", "go('contact')"]) { await p.evaluate(js); await p.waitForTimeout(2500); console.log('  after', js, '->', await p.evaluate(() => location.pathname + location.hash)); }
   console.log('Address after page changes:', await p.evaluate(() => location.pathname));
   if (LEAD) {
