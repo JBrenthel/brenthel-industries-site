@@ -100,19 +100,26 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 
 <meta name="facebook-domain-verification" content="2f3ckyy48sb49729jxf2ltvexta4sa" />
 <script>
+/* Ad-tracking opt-out (Your Privacy Choices): a browser's Global Privacy Control signal, or the opt-out button on /privacy#choices
+   (localStorage brenthel_ads_optout=1). When opted out: no Meta Pixel or server events, no Google Ads; GA4 counts visits only. */
+window.BR_OPTOUT=(function(){var g=navigator.globalPrivacyControl===true;try{return g||localStorage.getItem('brenthel_ads_optout')==='1'}catch(e){return g}})();
+if(!window.BR_OPTOUT){
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1429487529267438');
+}else{window.fbq=function(){};}
 </script>
 <script>fbq('track','PageView');</script>
 <!-- Google tag (Google Ads AW-744962714 — Brenthel Industries account 784-003-0811) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-744962714"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-744962714');
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+if(window.BR_OPTOUT)gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('js',new Date());if(!window.BR_OPTOUT)gtag('config','AW-744962714');
 /* Google Analytics 4: set the G- measurement ID here (also in livery-builder.html); empty = off */
-window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID);</script>
+window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window.BR_OPTOUT?{allow_google_signals:false,allow_ad_personalization_signals:false}:{});</script>
 </head>
 <body style="margin:0">
 <div class="wrap">
@@ -711,7 +718,7 @@ async function submitRequest(e) {
         if (host.brenthelMeta) host.brenthelMeta.track('Lead', { content_name: 'Livery request', content_category: 'Livery' }, { eventId: res.eventId, browserOnly: true });
         if (host.brenthelGoogleLead) host.brenthelGoogleLead({ email: contact.email, phone: contact.phone, eventId: res.eventId });
         else if (typeof gtag === 'function') {   // opened on its own (no site wrapper): send the Google lead events here
-          gtag('event', 'conversion', { send_to: 'AW-744962714/XETmCNSBjsYdEJr1nOMC', currency: 'USD', value: 1, transaction_id: res.eventId });
+          if (!window.BR_OPTOUT) gtag('event', 'conversion', { send_to: 'AW-744962714/XETmCNSBjsYdEJr1nOMC', currency: 'USD', value: 1, transaction_id: res.eventId });
           if (window.GA4_ID) gtag('event', 'generate_lead', { send_to: window.GA4_ID, currency: 'USD', value: 1, transaction_id: res.eventId });
         }
       }

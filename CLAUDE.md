@@ -264,3 +264,9 @@ The site works on the test host. These block launching on brenthelindustries.com
 - **Phone menu fix:** iOS Safari let the page pan sideways (overflow-x was only on body), exposing the parked menu/cart. Now `html`+`body` use `overflow-x:clip` (hidden fallback); closed `.menu` and `.cart` are `visibility:hidden`; opening the menu or cart adds `html.lock` (page can't scroll behind); `#menuOv` scrim closes the menu on tap; Esc closes menu and cart; burger has aria-expanded. Re-test on a real iPhone after menu or drawer changes.
 - **No emoji / symbol-font icons:** one drawn line-icon set in `ICON` + `ico(name,size)` (next to SERVICES): compass, gear, wrench, heli, wheel, beam, pin, phone, mail, bag, play, insta. Service cards use `ic:'<name>'`; contact lines use inline SVGs from the same set. Keep → ↗ ▼ ✓ ← (normal UI cues). Don't add emoji or symbol characters as icons.
 - Still open: the burger menu shows on every screen under 1430px (most laptops); consider the full menu bar from ~1100px.
+
+## Privacy opt-out (12/15)
+- `window.BR_OPTOUT` (set first thing in <head> of index.html and livery-builder.html) = browser Global Privacy Control signal, or localStorage `brenthel_ads_optout=1` (the "Opt out" button at /privacy#choices, which also deletes _fbp/_fbc/_gcl cookies and reloads).
+- When opted out: Meta Pixel isn't loaded (`fbq` is a no-op), no `/api/meta-event` calls, no Google Ads config or conversion (consent mode ads denied), GA4 still counts visits and `generate_lead` without Google signals or ad personalization. Hub leads carry `tracking.ads_opt_out='1'` with no fbp/fbc/fbclid/gclid.
+- Hub side (skip its Meta CAPI Lead when `ads_opt_out` is set): `docs/hub-privacy-optout.md`, for the Hub thread.
+- Any new ad/marketing tag must check `window.BR_OPTOUT` first.

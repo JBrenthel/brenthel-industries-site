@@ -31,6 +31,11 @@
   function kept(k) { try { return sessionStorage.getItem('bm_' + k); } catch (e) { return null; } }
   function fbc() { var c = cookie('_fbc'); if (c) return c; var id = kept('fbclid'); return id ? 'fb.1.' + (kept('fbc_ts') || Date.now()) + '.' + id : null; }
   function tracking() {
+    if (window.BR_OPTOUT) {   // opted out: no ad ids; the Hub skips its Meta server event when ads_opt_out is set
+      var o = { landing_page: kept('landing') || location.href, page_url: location.href, ads_opt_out: '1' };
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { var v = kept(k); if (v) o[k] = v; });
+      return o;
+    }
     var t = { fbp: cookie('_fbp'), fbc: fbc(), landing_page: kept('landing') || location.href, page_url: location.href };
     KEEP.forEach(function (k) { var v = kept(k); if (v) t[k] = v; });
     return t;
@@ -39,6 +44,7 @@
   function track(name, data, opts) {
     data = data || {}; opts = opts || {};
     var id = opts.eventId || uid();
+    if (window.BR_OPTOUT) { if (DEBUG) console.log('[meta] skipped (opted out)', name); return id; }   // Your Privacy Choices / GPC
     if (window.fbq) fbq('track', name, data, { eventID: id });
     if (!opts.browserOnly) {
       var body = JSON.stringify({ event_name: name, event_id: id, event_source_url: location.href, custom_data: data, fbp: cookie('_fbp'), fbc: fbc() });
@@ -110,10 +116,12 @@
     var ud = {};
     if (d.email) ud.email = String(d.email).trim().toLowerCase();
     if (d.phone) { var p = String(d.phone).replace(/\D/g, ''); if (p.length === 10) p = '1' + p; if (p) ud.phone_number = '+' + p; }
-    if (ud.email || ud.phone_number) gtag('set', 'user_data', ud);
-    var ev = { send_to: SEND_TO, currency: 'USD', value: d.value || 1 };
-    if (d.eventId) ev.transaction_id = d.eventId;
-    gtag('event', 'conversion', ev);
+    if (!window.BR_OPTOUT) {   // opted out: no Google Ads conversion or user data; GA4 still counts the lead
+      if (ud.email || ud.phone_number) gtag('set', 'user_data', ud);
+      var ev = { send_to: SEND_TO, currency: 'USD', value: d.value || 1 };
+      if (d.eventId) ev.transaction_id = d.eventId;
+      gtag('event', 'conversion', ev);
+    }
     if (window.GA4_ID) gtag('event', 'generate_lead', { send_to: window.GA4_ID, currency: 'USD', value: d.value || 1, transaction_id: d.eventId });
   };
 })();
