@@ -21,6 +21,11 @@ const GA = 'G-0X3DSTZJYJ', BASE = process.env.BASE || 'https://brenthel.com', LE
   await p.goto(BASE + '/', { waitUntil: 'load' }); await p.waitForTimeout(4000);
   console.log('Live page GA4_ID:', await p.evaluate(() => window.GA4_ID), '| dataLayer:', await p.evaluate(() => JSON.stringify((window.dataLayer||[]).map(a => Array.from(a).slice(0,2))).slice(0, 300)));
   try { const r = await p.request.get(BASE + '/server-status.txt'); console.log('Server status:', r.status(), (await r.text()).slice(0, 200)); } catch (e) { console.log('Server status: n/a'); }
+  for (const u of [BASE + '/', BASE + '/?nc=' + Date.now(), BASE + '/contact', 'https://test.brenthelindustries.com/server-status.txt']) {
+    try { const r = await p.request.get(u); const t = await r.text(); const h = r.headers();
+      console.log('Fetch', u.replace(/\?nc=\d+/, '?nc=…'), r.status(), 'cf-cache:', h['cf-cache-status'] || '-', 'age:', h['age'] || '-', 'cache-control:', h['cache-control'] || '-', 'new go():', t.includes('function go(page,anchor,route)'), u.endsWith('.txt') ? t.slice(0, 160).replace(/\n/g, ' | ') : '');
+    } catch (e) { console.log('Fetch', u, 'failed', e.message.slice(0, 80)); }
+  }
   console.log('Live go() takes route arg:', await p.evaluate(() => go.length === 3));
   for (const js of ["go('vehicles')", "openVehicle('luxury-prerunner')", "go('contact')"]) { await p.evaluate(js); await p.waitForTimeout(2500); console.log('  after', js, '->', await p.evaluate(() => location.pathname + location.hash)); }
   console.log('Address after page changes:', await p.evaluate(() => location.pathname));
