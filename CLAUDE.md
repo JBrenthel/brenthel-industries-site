@@ -259,3 +259,8 @@ The site works on the test host. These block launching on brenthelindustries.com
 - **One address change per page view (12/14):** `go(page, anchor, route)` takes the final address as its 3rd argument. Detail and category openers (vehicle, listing, service, article, product, shop and parts categories) pass it instead of calling `setRoute()` after `go()`. Two quick `replaceState` calls made GA4 record the wrong page. Live check: Actions > "GA check" (`tools/ga_check.js`; input send_test_lead=yes submits one TEST contact form).
 
 - **Phone (12/15):** main number **(949) 642-3003** (`tel:+19496423003`): contact page, footer, Organization JSON-LD `telephone`, Perris location card. The old (949) 566-8555 is gone.
+
+## Albert's feedback (12/15)
+- **Phone menu fix:** iOS Safari let the page pan sideways (overflow-x was only on body), exposing the parked menu/cart. Now `html`+`body` use `overflow-x:clip` (hidden fallback); closed `.menu` and `.cart` are `visibility:hidden`; opening the menu or cart adds `html.lock` (page can't scroll behind); `#menuOv` scrim closes the menu on tap; Esc closes menu and cart; burger has aria-expanded. Re-test on a real iPhone after menu or drawer changes.
+- **No emoji / symbol-font icons:** one drawn line-icon set in `ICON` + `ico(name,size)` (next to SERVICES): compass, gear, wrench, heli, wheel, beam, pin, phone, mail, bag, play, insta. Service cards use `ic:'<name>'`; contact lines use inline SVGs from the same set. Keep → ↗ ▼ ✓ ← (normal UI cues). Don't add emoji or symbol characters as icons.
+- Still open: the burger menu shows on every screen under 1430px (most laptops); consider the full menu bar from ~1100px.
