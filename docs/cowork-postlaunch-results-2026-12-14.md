@@ -251,3 +251,8 @@ Notes on the audit:
   - **No tag installed.** Google's "Set up a Google tag" wizard suggested reusing the existing AW-744962714 tag on the site (linked to the cancelled Ads account). I discarded it and published nothing.
   - **Claude Code:** add `gtag('config','G-0X3DSTZJYJ')` next to the existing gtag. Fire `generate_lead` on Hub success, with the same event id.
   - **Pending:** after ~1 day of data, Admin > Events: mark `generate_lead` as a key event.
+
+## Google follow-ups (12/14 ~18:50 PT, Cowork)
+- GA4: `generate_lead` marked as a key event. It was already arriving from brenthel.com, along with page_view, form_start, first_visit, session_start and user_engagement. The lead-gen template also added close_convert_lead, qualify_lead and purchase as key events; they have no data.
+- GA4 ↔ Search Console: linked sc-domain:brenthel.com to web stream "brenthel.com" (link created).
+- Search Console change of address: **confirmed**. "This site is currently moving" brenthelindustries.com → brenthel.com, started Dec 15, 2026 (UTC). Keep the 301s from brenthelindustries.com in place for at least 180 days, ideally for good.
