@@ -120,7 +120,7 @@ CLEAN_JS = r"""
 """
 
 DATA_JS = r"""() => ({
-  vehicles: VEHICLES.map(v => ({id: v.id, name: v.name, d: v.desc, img: v.img})),
+  vehicles: VEHICLES.map(v => ({id: v.id, name: v.name, d: v.desc, img: v.img, price: v.price || ''})),
   listings: PREOWNED.map(x => ({id: x.id, t: x.t, price: x.price, sold: !!x.sold, img: x.img[0], lead: (typeof poLead === 'function') ? poLead(x) : ''})),
   news: NEWS.map(n => ({id: n.id, t: n.t, d: n.d, img: n.img, date: n.date, cat: n.cat})),
   services: SERVICES.map(s => ({id: s.id, t: s.t, d: s.d})),
@@ -165,6 +165,10 @@ def main():
         for v in data["vehicles"]:
             ld = {"@context": "https://schema.org", "@type": "Product", "name": v["name"], "brand": {"@type": "Brand", "name": "Brenthel Industries"},
                   "description": clip(v["d"], 300), "image": f"{SITE}/{v['img']}", "url": f"{SITE}/vehicle/{v['id']}"}
+            pm = re.search(r"\$(\d+(?:\.\d+)?)k", v.get("price") or "", re.I)
+            if pm:
+                ld["offers"] = {"@type": "Offer", "price": int(float(pm.group(1)) * 1000), "priceCurrency": "USD", "seller": org,
+                                "availability": "https://schema.org/PreOrder" if v["id"] == "spec-truck-37" else "https://schema.org/InStock"}
             routes.append((f"/vehicle/{v['id']}", f"vehicle/{v['id']}", f"{v['name']}{SUFFIX}", clip(v["d"]), ld))
         for x in data["listings"]:
             price = f" — ${x['price']:,}" if x.get("price") and not x["sold"] else (" — Sold" if x["sold"] else "")
@@ -206,7 +210,7 @@ def main():
     listing_ids = {x["id"] for x in data["listings"]}
     redirects = {"/collections/frontpage": "/", "/collections/pre-owned-vehicles": "/preowned", "/blogs/bi-blog": "/news",
                  "/collections/all": "/preowned", "/collections": "/preowned", "/search": "/", "/policies/privacy-policy": "/privacy",
-                 "/cart": "/shop", "/account": "/shop", "/pages/arrive-drive": "/services", "/pages/arrive-race": "/service/arrive-race"}
+                 "/cart": "/shop", "/account": "/shop", "/spec37": "/vehicle/spec-truck-37", "/pages/arrive-drive": "/services", "/pages/arrive-race": "/service/arrive-race"}
     for k, v in OLD_PAGES.items():
         redirects[f"/pages/{k}"] = v
     for k, v in OLD_BLOG.items():

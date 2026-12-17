@@ -77,7 +77,8 @@
     var boxes = [].slice.call(f.querySelectorAll('input')).filter(function (i) { return i.type !== 'hidden' && i.type !== 'email' && i.type !== 'submit'; });
     var emailBox = f.querySelector('input[type=email]');
     var total = parseInt(String((document.getElementById('buildTotalField') || {}).value || '').replace(/[^0-9]/g, ''), 10);
-    var lead = { type: 'Build request', interests: ['Truck Build'],
+    var spec37 = typeof buildState === 'object' && buildState && buildState.id === 'spec-truck-37';
+    var lead = { type: 'Build request', interests: spec37 ? ['Truck Build', 'Spec 37'] : ['Truck Build'], program: spec37 ? 'Spec 37' : undefined,
       name: boxes[0] ? boxes[0].value.trim() : '', email: emailBox ? emailBox.value.trim() : '', phone: boxes[1] ? boxes[1].value.trim() : '',
       build_recap: (document.getElementById('buildRecapField') || {}).value || '', value: isNaN(total) ? undefined : total };
     var note = document.getElementById('buildNote');
