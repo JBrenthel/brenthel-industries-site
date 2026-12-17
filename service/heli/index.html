@@ -84,7 +84,7 @@ img{max-width:100%;display:block}
 .menu a.cta-btn.cta-ghost{background:transparent;color:var(--accent)!important;border:1.5px solid var(--accent);box-shadow:none;margin-right:8px;padding:9.5px 18px}
 .menu a.cta-btn.cta-ghost:hover,.menu a.cta-btn.cta-ghost.active{background:rgba(255,194,14,.12)}
 .menu a.cta-btn.cta-ghost::after{display:none}
-@media(max-width:1430px){.menu a.cta-btn{display:block;width:100%;text-align:center;box-sizing:border-box}.menu a.cta-btn.cta-ghost{margin:16px 0 10px;padding:11px 20px}.menu .has-drop[data-navgroup=build] .cta-btn{margin:0}}
+@media(max-width:1099px){.menu a.cta-btn{display:block;width:100%;text-align:center;box-sizing:border-box}.menu a.cta-btn.cta-ghost{margin:16px 0 10px;padding:11px 20px}.menu .has-drop[data-navgroup=build] .cta-btn{margin:0}}
 .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
 .burger span{width:26px;height:2px;background:var(--white);transition:.25s}
 
@@ -566,7 +566,7 @@ body.loading{overflow:hidden}
 @keyframes plBar{to{width:100%}}
 
 /* ---------- Responsive ---------- */
-@media(max-width:1080px){.menu>a,.has-drop>.drop-t{padding:9px 9px;font-size:12px}}
+@media(min-width:1100px) and (max-width:1279px){.menu>a,.has-drop>.drop-t{padding:10px 5px;font-size:12.5px;letter-spacing:.04em}.drop-t .car{margin-left:3px}.menu a.cta-btn{padding:10px 14px;letter-spacing:.08em;font-size:12.5px}.menu>a.active::after,.has-drop.active>.drop-t::after{left:5px;right:5px}}
 @media(max-width:960px){
   .veh-grid,.po-grid,.news-grid{grid-template-columns:repeat(2,1fr)}
   .stats .grid{grid-template-columns:repeat(2,1fr)}
@@ -580,7 +580,7 @@ body.loading{overflow:hidden}
   .gal .cell{grid-column:span 1!important;grid-row:span 1!important}
   .gal .g-a{grid-column:span 2!important}
 }
-@media(max-width:1430px){
+@media(max-width:1099px){
   .burger{display:flex;z-index:100}
   .menu{position:fixed;inset:0 0 0 auto;width:min(86vw,360px);background:var(--carbon);border-left:1px solid var(--line);flex-direction:column;align-items:stretch;gap:2px;padding:92px 20px 40px;transform:translateX(100%);transition:transform .3s,visibility 0s .3s;visibility:hidden;z-index:99;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .menu.open{transform:none;visibility:visible;transition:transform .3s}
@@ -1370,6 +1370,7 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window
           <div class="cap">Build &amp; Price</div>
           <a onclick="openBuild('awd-trophy-truck')" href="/build" data-spa="">AWD Trophy Truck</a>
           <a onclick="openBuild('2wd-trophy-truck')" href="/build" data-spa="">2WD Trophy Truck</a>
+          <a onclick="openBuild('gen4-6100')" href="/build" data-spa="">Gen 4 · 6100 Spec TT</a>
           <a onclick="openBuild('luxury-prerunner')" href="/build" data-spa="">Luxury Prerunner</a>
           <a onclick="openBuild('sandcar-2')" href="/build" data-spa="">Gen 1 Sandcar · 2 Seat</a>
           <a onclick="openBuild('sandcar-4')" href="/build" data-spa="">Gen 1 Sandcar · 4 Seat</a>
@@ -1455,7 +1456,7 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window
           <div><div class="v">525 HP</div><div class="k">Max Power</div></div>
           <div><div class="v">117 MPH</div><div class="k">Top Speed</div></div>
         </div>
-        <div class="price-pill">Starting at $375k · Explore Model <span>→</span></div>
+        <div class="price-pill">Starting at $495k · Explore Model <span>→</span></div>
       </div></div>
     <div class="veh-card rv in" onclick="openVehicle('gen4-6100')">
       <div class="media" data-img="images/gen4-6100.jpg" data-label="Gen 4 · 6100 Spec TT — images/gen4-6100.jpg"><span class="veh-tag race">Race · Spec Class</span></div>
@@ -1464,7 +1465,7 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window
           <div><div class="v">525 HP</div><div class="k">Max Power</div></div>
           <div><div class="v">121 MPH</div><div class="k">Top Speed</div></div>
         </div>
-        <div class="roller-line">Roller from $265k</div><div class="price-pill">Starting at $545k · Explore Model <span>→</span></div>
+        <div class="price-pill">Starting at $545k · Explore Model <span>→</span></div>
       </div></div>
     <div class="veh-card rv in" onclick="openVehicle('luxury-prerunner')">
       <div class="media" data-img="images/luxury-prerunner.jpg" data-label="Luxury Prerunner — images/luxury-prerunner.jpg"><span class="veh-tag ">Prerun · Luxury</span></div>
@@ -1724,8 +1725,8 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window
           <div class="fig"><div class="v">525 HP</div><div class="k">Max Engine Power</div></div>
           <div class="fig"><div class="v">117 MPH</div><div class="k">Top Speed</div></div>
         </div>
-        <div class="use-line"><div class="v">RACE</div><div class="k">Race / Prerun / Recreational</div></div><div class="price-line"><b>Starting at $375k</b></div>
-        <div class="spec-cta"><a class="price-pill big" onclick="openVehicle('gen35-6100')" href="/vehicle/gen35-6100" data-spa="">View Full Details <span>→</span></a><a class="btn ghost" onclick="openContact('Truck Build')" href="/contact" data-spa="">From $375k · Inquire</a><a class="btn ghost" onclick="openCompare('gen35-6100')" href="/compare" data-spa="">Compare</a></div>
+        <div class="use-line"><div class="v">RACE</div><div class="k">Race / Prerun / Recreational</div></div><div class="price-line"><b>Starting at $495k</b></div>
+        <div class="spec-cta"><a class="price-pill big" onclick="openVehicle('gen35-6100')" href="/vehicle/gen35-6100" data-spa="">View Full Details <span>→</span></a><a class="btn ghost" onclick="openContact('Truck Build')" href="/contact" data-spa="">From $495k · Inquire</a><a class="btn ghost" onclick="openCompare('gen35-6100')" href="/compare" data-spa="">Compare</a></div>
       </div>
     </div></div></section>
     <section class="spec-row" data-cat="race" id="gen4-6100"><div class="wrap"><div class="inner">
@@ -1737,8 +1738,8 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window
           <div class="fig"><div class="v">525 HP</div><div class="k">Max Engine Power</div></div>
           <div class="fig"><div class="v">121 MPH</div><div class="k">Top Speed</div></div>
         </div>
-        <div class="use-line"><div class="v">RACE</div><div class="k">Race / Prerun / Recreational</div></div><div class="price-line"><b>Starting at $545k</b><span>Roller from $265k</span></div>
-        <div class="spec-cta"><a class="price-pill big" onclick="openVehicle('gen4-6100')" href="/vehicle/gen4-6100" data-spa="">View Full Details <span>→</span></a><a class="btn ghost" onclick="openContact('Truck Build')" href="/contact" data-spa="">From $545k · Inquire</a><a class="btn ghost" onclick="openCompare('gen4-6100')" href="/compare" data-spa="">Compare</a></div>
+        <div class="use-line"><div class="v">RACE</div><div class="k">Race / Prerun / Recreational</div></div><div class="price-line"><b>Starting at $545k</b></div>
+        <div class="spec-cta"><a class="price-pill big" onclick="openVehicle('gen4-6100')" href="/vehicle/gen4-6100" data-spa="">View Full Details <span>→</span></a><a class="btn ghost" onclick="openBuild('gen4-6100')" href="/build" data-spa="">Build &amp; Price</a><a class="btn ghost" onclick="openCompare('gen4-6100')" href="/compare" data-spa="">Compare</a></div>
       </div>
     </div></div></section>
     <section class="spec-row" data-cat="street" id="luxury-prerunner"><div class="wrap"><div class="inner">
@@ -2745,7 +2746,7 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window
       <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / Build &amp; Price</div>
       <div class="eyebrow">Build &amp; Price Your Own</div>
       <h1 style="margin-top:10px">Build Your <span id="buildName">2WD Trophy Truck</span></h1>
-      <div class="build-tabs" id="buildTabs"><button class="" onclick="openBuild('awd-trophy-truck')">AWD TT</button><button class="on" onclick="openBuild('2wd-trophy-truck')">2WD TT</button><button class="" onclick="openBuild('luxury-prerunner')">Prerunner</button><button class="" onclick="openBuild('sandcar-2')">Sandcar 2</button><button class="" onclick="openBuild('sandcar-4')">Sandcar 4</button></div>
+      <div class="build-tabs" id="buildTabs"><button class="" onclick="openBuild('awd-trophy-truck')">AWD TT</button><button class="on" onclick="openBuild('2wd-trophy-truck')">2WD TT</button><button class="" onclick="openBuild('gen4-6100')">Gen 4 6100</button><button class="" onclick="openBuild('luxury-prerunner')">Prerunner</button><button class="" onclick="openBuild('sandcar-2')">Sandcar 2</button><button class="" onclick="openBuild('sandcar-4')">Sandcar 4</button></div>
     </div>
     <div class="build-showcase"><img id="buildHeroImg" alt="" src="images/2wd-trophy-truck.jpg" loading="lazy"></div>
   </section>
@@ -2767,6 +2768,7 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window
           <div class="sum-h">Your Build</div>
           <div id="sumLines"><div class="sum-row base"><span>2WD Trophy Truck — base</span><b>$625,000</b></div></div>
           <div class="sum-total"><span>Est. Total</span><span id="sumTotal">$625,000</span></div>
+          <div id="sumRoller" class="roller-line" style="display:none;margin:10px 0 0"></div>
           <p class="muted" style="font-size:12px;margin-bottom:18px">Estimate based on current build-sheet pricing. Final quote confirmed by our team.</p>
           <form onsubmit="submitBuild(event)">
             <input type="hidden" id="buildTotalField" value="2WD Trophy Truck — $625,000">
@@ -2817,7 +2819,7 @@ ESTIMATED TOTAL: $625,000">
       <span class="veh-tag race" style="position:static;display:inline-block;margin-top:12px">Race · Spec Class</span>
       <h3>Gen 3.5 · 6100 Spec TT</h3>
       <div class="cmp-ctas"><a class="btn ghost sm" onclick="openVehicle('gen35-6100')" href="/vehicle/gen35-6100" data-spa="">Full Specs</a><a class="btn primary sm" onclick="openContact('Truck Build')" href="/contact" data-spa="">Inquire</a></div>
-    </div></div><div class="cmp-row" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Max Power</div><div class="cmp-v"><b class="cmp-big best">1,100 HP</b><div class="cmp-bar"><i style="width:100%" class="best"></i></div></div><div class="cmp-v"><b class="cmp-big best">1,100 HP</b><div class="cmp-bar"><i style="width:100%" class="best"></i></div></div><div class="cmp-v"><b class="cmp-big">525 HP</b><div class="cmp-bar"><i style="width:48%"></i></div></div></div><div class="cmp-row" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Top Speed</div><div class="cmp-v"><b class="cmp-big">146 MPH</b><div class="cmp-bar"><i style="width:99%"></i></div></div><div class="cmp-v"><b class="cmp-big best">148 MPH</b><div class="cmp-bar"><i style="width:100%" class="best"></i></div></div><div class="cmp-v"><b class="cmp-big">117 MPH</b><div class="cmp-bar"><i style="width:79%"></i></div></div></div><div class="cmp-row same" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Use</div><div class="cmp-v">RACE</div><div class="cmp-v">RACE</div><div class="cmp-v">RACE</div></div><div class="cmp-row" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Drivetrain</div><div class="cmp-v">AWD</div><div class="cmp-v">2WD</div><div class="cmp-v">2WD</div></div><div class="cmp-row same" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Seats</div><div class="cmp-v">2</div><div class="cmp-v">2</div><div class="cmp-v">2</div></div><div class="cmp-row" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Engine</div><div class="cmp-v">Danzio P600 big block</div><div class="cmp-v">Danzio P600 big block</div><div class="cmp-v">Danzio P600</div></div><div class="cmp-row" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Transmission</div><div class="cmp-v">Fortin FRST 4.0 5-spd sequential</div><div class="cmp-v">Fortin FRST 4.0 5-spd sequential</div><div class="cmp-v">Turbo 400 Culhane + Fortin underdrive</div></div><div class="cmp-row" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Suspension</div><div class="cmp-v">3.0" FOX coilovers · 4.5" FOX bypass</div><div class="cmp-v">3.0" FOX coilovers · 4.5" FOX bypass</div><div class="cmp-v">3.0" FOX coilovers · 4.4" FOX bypass</div></div><div class="cmp-row same" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Wheels &amp; Tires</div><div class="cmp-v">17" Raceline beadlocks · 40" tires</div><div class="cmp-v">17" Raceline beadlocks · 40" tires</div><div class="cmp-v">17" Raceline beadlocks · 40" tires</div></div><div class="cmp-row same" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Fuel Cell</div><div class="cmp-v">95 gal</div><div class="cmp-v">95 gal</div><div class="cmp-v">95 gal</div></div><div class="cmp-row same" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Roller</div><div class="cmp-v">—</div><div class="cmp-v">—</div><div class="cmp-v">—</div></div><div class="cmp-row" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Starting Price</div><div class="cmp-v"><b>$850k</b></div><div class="cmp-v"><b>$625k</b></div><div class="cmp-v"><b>$375k</b></div></div></div></div>
+    </div></div><div class="cmp-row" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Max Power</div><div class="cmp-v"><b class="cmp-big best">1,100 HP</b><div class="cmp-bar"><i style="width:100%" class="best"></i></div></div><div class="cmp-v"><b class="cmp-big best">1,100 HP</b><div class="cmp-bar"><i style="width:100%" class="best"></i></div></div><div class="cmp-v"><b class="cmp-big">525 HP</b><div class="cmp-bar"><i style="width:48%"></i></div></div></div><div class="cmp-row" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Top Speed</div><div class="cmp-v"><b class="cmp-big">146 MPH</b><div class="cmp-bar"><i style="width:99%"></i></div></div><div class="cmp-v"><b class="cmp-big best">148 MPH</b><div class="cmp-bar"><i style="width:100%" class="best"></i></div></div><div class="cmp-v"><b class="cmp-big">117 MPH</b><div class="cmp-bar"><i style="width:79%"></i></div></div></div><div class="cmp-row same" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Use</div><div class="cmp-v">RACE</div><div class="cmp-v">RACE</div><div class="cmp-v">RACE</div></div><div class="cmp-row" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Drivetrain</div><div class="cmp-v">AWD</div><div class="cmp-v">2WD</div><div class="cmp-v">2WD</div></div><div class="cmp-row same" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Seats</div><div class="cmp-v">2</div><div class="cmp-v">2</div><div class="cmp-v">2</div></div><div class="cmp-row" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Engine</div><div class="cmp-v">Danzio P600 big block</div><div class="cmp-v">Danzio P600 big block</div><div class="cmp-v">Danzio P600</div></div><div class="cmp-row" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Transmission</div><div class="cmp-v">Fortin FRST 4.0 5-spd sequential</div><div class="cmp-v">Fortin FRST 4.0 5-spd sequential</div><div class="cmp-v">Turbo 400 Culhane + Fortin underdrive</div></div><div class="cmp-row" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Suspension</div><div class="cmp-v">3.0" FOX coilovers · 4.5" FOX bypass</div><div class="cmp-v">3.0" FOX coilovers · 4.5" FOX bypass</div><div class="cmp-v">3.0" FOX coilovers · 4.4" FOX bypass</div></div><div class="cmp-row same" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Wheels &amp; Tires</div><div class="cmp-v">17" Raceline beadlocks · 40" tires</div><div class="cmp-v">17" Raceline beadlocks · 40" tires</div><div class="cmp-v">17" Raceline beadlocks · 40" tires</div></div><div class="cmp-row same" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Fuel Cell</div><div class="cmp-v">95 gal</div><div class="cmp-v">95 gal</div><div class="cmp-v">95 gal</div></div><div class="cmp-row same" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Roller</div><div class="cmp-v">—</div><div class="cmp-v">—</div><div class="cmp-v">—</div></div><div class="cmp-row" style="grid-template-columns:var(--cmpk) repeat(3,minmax(var(--cmpc),1fr))"><div class="cmp-k">Starting Price</div><div class="cmp-v"><b>$850k</b></div><div class="cmp-v"><b>$625k</b></div><div class="cmp-v"><b>$495k</b></div></div></div></div>
   </div></section>
 </div>
 
@@ -2917,10 +2919,10 @@ const VEHICLES = [
    hp:'1,100 HP',mph:'148 MPH',use:'RACE',price:'Starting at $625k'},
   {id:'gen35-6100',name:'Gen 3.5 · 6100 Spec TT',cat:'race',tag:'Race · Spec Class',tagClass:'race',img:'images/gen35-6100.jpg',nobuild:true,
    desc:'The 6100 Gen 3.5 is our premier spec-class trophy truck, delivering Brenthel’s signature performance, reliability, and race-ready engineering.',
-   hp:'525 HP',mph:'117 MPH',use:'RACE',price:'Starting at $375k'},
-  {id:'gen4-6100',name:'Gen 4 · 6100 Spec TT',cat:'race',tag:'Race · Spec Class',tagClass:'race',img:'images/gen4-6100.jpg',nobuild:true,
+   hp:'525 HP',mph:'117 MPH',use:'RACE',price:'Starting at $495k'},
+  {id:'gen4-6100',name:'Gen 4 · 6100 Spec TT',cat:'race',tag:'Race · Spec Class',tagClass:'race',img:'images/gen4-6100.jpg',
    desc:'The Gen 4 6100 is the latest and greatest trophy truck to roll out of the Brenthel factory, built for speed, strength and championship performance.',
-   hp:'525 HP',mph:'121 MPH',use:'RACE',price:'Starting at $545k',roller:'Roller from $265k'},
+   hp:'525 HP',mph:'121 MPH',use:'RACE',price:'Starting at $545k',roller:'Roller from $265k',rollerLow:true},
   {id:'luxury-prerunner',name:'Luxury Prerunner',cat:'street',tag:'Prerun · Luxury',tagClass:'',img:'images/luxury-prerunner.jpg',
    desc:'The Brenthel Luxury Prerunner blends race-level performance with high-end comfort, built to conquer the desert in style.',
    hp:'600 HP',mph:'135 MPH',use:'PRERUN / RECREATIONAL',price:'Starting at $850k',roller:'Roller from $475k',rollerLow:true},
@@ -3989,6 +3991,9 @@ const BUILD={
  '2wd-trophy-truck':{name:'2WD Trophy Truck',short:'2WD TT',img:'images/2wd-trophy-truck.jpg',base:625000,
   includes:['Danzio P600 complete engine','Turbo 400 Culhane transmission + Fortin Underdrive','Custom stainless headers','Front: 3.0" FOX coilovers + 4.4" FOX Bypass (BI valving)','Rear: 3.0" FOX coilovers + 4.4" FOX Bypass','Billet trailing & control arms','Six 17" Raceline beadlock wheels + six 40" tires','Two Sparco seats + two PRP CamLock harnesses','Driver/passenger GPS displays, data logging & brake pressure sensors','Fire suppression system','Full fiberglass body with aluminum paneling'],
   addons:[['AC (per unit)',9000],['Paddle shifting',8500],['Billet steering box',7000],['Spare parts kit',6500],['Wrap with custom design',3500],['Light package',3500],['Starlink mount',2100],['Toolbag / first aid',1500],['Fluid drink system',1200],['Mag Loc',500]]},
+ 'gen4-6100':{name:'Gen 4 · 6100 Spec TT',short:'Gen 4 6100',img:'images/gen4-6100.jpg',base:545000,
+  includes:['Danzio P600 complete engine','Turbo 400 Culhane transmission + Fortin underdrive','New body & aero (CFD-developed)','Billet dash','+2" front / +2–3" rear travel over Gen 3.5','Front: 3.0" FOX coilovers · Rear: 4.4" FOX bypass, billet hubs, uprights & trailing arms','6-piston Alcon brakes · power steering w/ billet pump','Six 17" Raceline beadlocks + 40" tires','100+ gal FIA/SCORE-legal fuel cell','Hydraulic jacks included'],
+  addons:[['FOX Live Valve (wiring, programming)',25000],['Carbon body (not vacuum bagged)',8500],['A/C (per unit — 2 for passenger)',9000],['Paddle shifting',8500],['Active aero',7500],['Carbon fuel can',6500],['Spare parts pack',5000],['Mini Starlink & StarStream',4500],['Wrap with design',3500],['Light package (2×30", Q Series, 50" top)',3500],['Actuated light bar package',3000],['Toolbag / first aid / Milwaukee impact',2500],['Fluid drink system (each)',1200],['Mag lock',500]]},
  'luxury-prerunner':{name:'Luxury Prerunner',short:'Prerunner',img:'images/luxury-prerunner.jpg',base:850000,
   includes:['100% CAD-designed 4130 chassis, arms, geometry & fixtures','LS3 600hp engine + Culhane 4L80 transmission','3.0" FOX coilovers + 4.0" FOX bypass, billet hubs & uprights','Dual-pass radiator, dual electric fans, oil/trans coolers','Alcon 6-piston calipers + six 17" Raceline beadlock wheels','Six 40" tires','Two Sparco seats + CamLock harnesses','Motec display (driver), 12" HDS GPS (passenger), iPad center display','95-gallon FIA/SCORE-legal fuel cell'],
   addons:[['Supercharged 1000hp engine',55000],['FOX Live Valve',15000],['HOWE jacks',9500],['Paddle shifting',8500],['Carbon hood / bedsides',7500],['Starlink live streaming',6250],['Leather seat re-wrap',5500],['Spare parts package',5000],['Steering wheel actuator',2500],['Winch',2500],['Tool / first aid kit',1500]]},
@@ -4018,6 +4023,7 @@ function updateTotal(){
   [...buildState.sel].sort((a,b)=>a-b).forEach(i=>{total+=v.addons[i][1];lines+=`<div class="sum-row"><span>${v.addons[i][0]}</span><b>+${fmt(v.addons[i][1])}</b></div>`;});
   document.getElementById('sumLines').innerHTML=lines;
   document.getElementById('sumTotal').textContent=fmt(total);
+  {const vv=VEHICLES.find(x=>x.id===buildState.id),r=document.getElementById('sumRoller');r.style.display=vv&&vv.roller?'block':'none';if(vv&&vv.roller)r.textContent='Also available as a roller: '+vv.roller.replace('Roller from ','from ');}
   document.getElementById('buildTotalField').value=v.name+' — '+fmt(total);
   /* build the selected-options recap for the inquiry email body */
   let recap='BUILD: '+v.name+'\nBase price: '+fmt(v.base)+'\n';
