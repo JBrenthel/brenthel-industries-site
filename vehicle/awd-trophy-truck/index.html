@@ -97,15 +97,39 @@ img{max-width:100%;display:block}
 .btn.sm{padding:11px 20px;font-size:12.5px}
 
 /* ---------- Hero ---------- */
-.hero{min-height:100vh;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+.hero{min-height:100vh;min-height:var(--hero-h,100vh);display:flex;align-items:flex-end;position:relative;overflow:visible;z-index:5}
+.hero-media-clip{position:absolute;inset:0;overflow:hidden;z-index:1}
 .hero .media{position:absolute;inset:0}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;background:#0a0a0b}
 .hero-scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(9,9,11,.55) 0%,rgba(9,9,11,.15) 35%,rgba(9,9,11,.55) 72%,var(--black) 100%),radial-gradient(120% 90% at 15% 90%,rgba(9,9,11,.85),transparent 60%)}
-.hero-inner{position:relative;z-index:3;width:100%;padding-bottom:70px}
-.hero h1{font-size:clamp(52px,9.5vw,150px);font-weight:700;line-height:.9;letter-spacing:-.01em}
+.hero-inner{position:relative;z-index:3;width:100%;padding-bottom:56px}
+.hero h1{font-size:clamp(52px,min(9.5vw,12.5vh),150px);font-weight:700;line-height:.9;letter-spacing:-.01em}
 .hero h1 .stroke{color:transparent;-webkit-text-stroke:2px var(--white)}
 .hero p{max-width:560px;margin:24px 0 34px;font-size:18px;color:var(--fog)}
+@media(min-width:761px){.hero p{margin:18px 0 26px}#page-home .stats .stat{padding:30px 32px}}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+/* Meet the Trucks: photo + spec panel under the hero button */
+.mt-wrap{position:relative}
+.mt-wrap .car{font-size:10px;margin-left:2px;transition:transform .2s}
+.mt-wrap.open .car{transform:rotate(180deg)}
+.mt-panel{position:absolute;top:calc(100% + 12px);left:0;width:min(1180px,calc(100vw - 64px));background:rgba(15,15,17,.97);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s;z-index:40}
+.mt-panel::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.mt-wrap.open .mt-panel{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+@media(hover:hover) and (min-width:761px){.mt-wrap:hover .mt-panel,.mt-wrap:focus-within .mt-panel{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}.mt-wrap:hover .car{transform:rotate(180deg)}}
+.mt-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.mt-card{display:flex;flex-direction:column;border-radius:10px;padding:10px 10px 12px;background:var(--steel);border:1px solid transparent;transition:border-color .15s,transform .15s;text-align:left;min-width:0}
+.mt-card:hover,.mt-card:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.mt-img{aspect-ratio:2.5/1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.mt-img img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.mt-card b{font-family:'Oswald';text-transform:uppercase;letter-spacing:.05em;font-size:13px;font-weight:600;color:var(--white);line-height:1.2}
+.mt-card .mt-tag{font-family:'Oswald';text-transform:uppercase;letter-spacing:.14em;font-size:9.5px;color:var(--accent);margin-bottom:3px}
+.mt-card .mt-spec{font-size:11.5px;color:var(--fog);margin-top:5px}
+.mt-card .mt-price{font-family:'Oswald';font-size:12.5px;letter-spacing:.04em;color:var(--white);margin-top:auto;padding-top:7px}
+.mt-foot{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px;padding:10px 4px 0;border-top:1px solid var(--line)}
+.mt-foot a{font-family:'Oswald';text-transform:uppercase;letter-spacing:.12em;font-size:11.5px;color:var(--fog)}
+.mt-foot a:hover{color:var(--white)}.mt-foot a.hl{color:var(--accent)}
+@media(max-width:1180px){.mt-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.mt-panel{position:static;width:auto;margin-top:12px;display:none;opacity:1;visibility:visible;transform:none;padding:10px}.mt-wrap.open .mt-panel{display:block}.mt-wrap{flex-basis:100%}.mt-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:46%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.mt-card{scroll-snap-align:start}.mt-foot{justify-content:flex-start;gap:14px}}
 .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;font-family:'Oswald';text-transform:uppercase;letter-spacing:.3em;font-size:10px;color:var(--smoke);display:flex;flex-direction:column;align-items:center;gap:8px}
 @media(max-width:760px){.scroll-hint{display:none}}
 .scroll-hint .bar{width:1px;height:44px;background:linear-gradient(var(--smoke),transparent);animation:drop 1.8s infinite}
@@ -1386,16 +1410,23 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window
 
 <!-- ============================================================ HOME ============================================================ -->
 <div class="page" id="page-home">
-  <section class="hero">
+  <section class="hero" id="homeHero" style="--hero-h: 900px;">
+    <div class="hero-media-clip">
     <video class="hero-video" id="heroVideo" muted="" loop="" playsinline="" preload="none" poster="images/hero.jpg" data-src="images/hero.mp4?v=20261214" data-src-mobile="images/hero-mobile.mp4?v=20261214">
     </video>
     <div class="hero-scrim"></div>
+    </div>
     <div class="wrap hero-inner">
       <div class="eyebrow rv in">Perris, California · Est. 2004</div>
       <h1 class="rv in" style="margin-top:16px">Built to<br><span class="stroke">Conquer</span></h1>
       <p class="rv in">Championship Trophy Trucks, 6100 Spec trucks, Luxury Prerunners and sand cars — designed, built and raced in Perris, CA. Public pricing on every build.</p>
       <div class="hero-actions rv in">
-        <a class="btn primary" href="/build" onclick="openBuild('awd-trophy-truck');return false">Build &amp; Price <span>→</span></a>
+        <div class="mt-wrap" id="mtWrap">
+          <a class="btn primary" id="mtBtn" href="/vehicles" aria-expanded="false" aria-controls="mtPanel" onclick="return mtClick(event)">Meet the Trucks <span class="car">▼</span></a>
+          <div class="mt-panel" id="mtPanel" role="region" aria-label="Our trucks"><div class="mt-grid" id="mtGrid" data-done="1"><a class="mt-card" href="/vehicle/awd-trophy-truck" onclick="mtClose();openVehicle('awd-trophy-truck');return false"><div class="mt-img"><img data-mt="images/veh-thumb/awd-trophy-truck.webp" alt="AWD Trophy Truck" width="440" height="170" loading="lazy"></div><span class="mt-tag">Race · All-Wheel-Drive</span><b>AWD Trophy Truck</b><span class="mt-spec">1,100 HP · 146 MPH</span><span class="mt-price">From $850k</span></a><a class="mt-card" href="/vehicle/2wd-trophy-truck" onclick="mtClose();openVehicle('2wd-trophy-truck');return false"><div class="mt-img"><img data-mt="images/veh-thumb/2wd-trophy-truck.webp" alt="2WD Trophy Truck" width="440" height="170" loading="lazy"></div><span class="mt-tag">Race · Championship</span><b>2WD Trophy Truck</b><span class="mt-spec">1,100 HP · 148 MPH</span><span class="mt-price">From $625k</span></a><a class="mt-card" href="/vehicle/gen35-6100" onclick="mtClose();openVehicle('gen35-6100');return false"><div class="mt-img"><img data-mt="images/veh-thumb/gen35-6100.webp" alt="Gen 3.5 · 6100 Spec TT" width="440" height="170" loading="lazy"></div><span class="mt-tag">Race · Spec Class</span><b>Gen 3.5 · 6100 Spec TT</b><span class="mt-spec">525 HP · 117 MPH</span><span class="mt-price">From $495k</span></a><a class="mt-card" href="/vehicle/gen4-6100" onclick="mtClose();openVehicle('gen4-6100');return false"><div class="mt-img"><img data-mt="images/veh-thumb/gen4-6100.webp" alt="Gen 4 · 6100 Spec TT" width="440" height="170" loading="lazy"></div><span class="mt-tag">Race · Spec Class</span><b>Gen 4 · 6100 Spec TT</b><span class="mt-spec">525 HP · 121 MPH</span><span class="mt-price">From $545k</span></a><a class="mt-card" href="/vehicle/luxury-prerunner" onclick="mtClose();openVehicle('luxury-prerunner');return false"><div class="mt-img"><img data-mt="images/veh-thumb/luxury-prerunner.webp" alt="Luxury Prerunner" width="440" height="170" loading="lazy"></div><span class="mt-tag">Prerun · Luxury</span><b>Luxury Prerunner</b><span class="mt-spec">600 HP · 135 MPH</span><span class="mt-price">From $850k</span></a><a class="mt-card" href="/vehicle/sandcar-2" onclick="mtClose();openVehicle('sandcar-2');return false"><div class="mt-img"><img data-mt="images/veh-thumb/sandcar-2.webp" alt="Gen 1 Sandcar / 2 Seat" width="440" height="170" loading="lazy"></div><span class="mt-tag">Sand · Recreational</span><b>Gen 1 Sandcar / 2 Seat</b><span class="mt-spec">700 HP · 125 MPH</span><span class="mt-price">From $299k</span></a><a class="mt-card" href="/vehicle/sandcar-4" onclick="mtClose();openVehicle('sandcar-4');return false"><div class="mt-img"><img data-mt="images/veh-thumb/sandcar-4.webp" alt="Gen 1 Sandcar / 4 Seat" width="440" height="170" loading="lazy"></div><span class="mt-tag">Sand · Recreational</span><b>Gen 1 Sandcar / 4 Seat</b><span class="mt-spec">700 HP · 125 MPH</span><span class="mt-price"></span></a></div>
+            <div class="mt-foot"><a href="/vehicles" onclick="mtClose();go('vehicles');return false">All vehicles →</a><a onclick="mtClose();openCompare()" href="/compare" data-spa="">Compare side-by-side</a><a class="hl" href="/build" onclick="mtClose();openBuild('awd-trophy-truck');return false">Build &amp; Price →</a></div>
+          </div>
+        </div>
         <a class="btn ghost" href="/preowned" onclick="go('preowned');return false">Trucks For Sale <span>→</span></a>
       </div>
     </div>
@@ -4090,6 +4121,24 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();if(type
 
 /* ============================================================ IMAGE LOADER ============================================================ */
 /* Hero video starts after the page has loaded (the poster shows first); phones get the smaller file */
+/* Meet the Trucks panel (home hero) */
+function mtRender(){const g=document.getElementById('mtGrid');if(!g||g.dataset.done)return;g.dataset.done='1';
+  g.innerHTML=VEHICLES.filter(v=>!v.soon).map(v=>`<a class="mt-card" href="/vehicle/${v.id}" onclick="mtClose();openVehicle('${v.id}');return false"><div class="mt-img"><img data-mt="images/veh-thumb/${v.id}.webp" alt="${v.name.replace(/"/g,'&quot;')}" width="440" height="170"></div><span class="mt-tag">${v.tag||''}</span><b>${v.name}</b><span class="mt-spec">${[v.hp,v.mph].filter(Boolean).join(' · ')}</span><span class="mt-price">${(v.price||'').replace('Starting at ','From ')}</span></a>`).join('');}
+function mtLoadImgs(){document.querySelectorAll('#mtGrid img[data-mt]').forEach(i=>{i.src=i.dataset.mt;i.removeAttribute('data-mt')});}
+function mtOpen(){mtRender();mtLoadImgs();const w=document.getElementById('mtWrap');w.classList.add('open');document.getElementById('mtBtn').setAttribute('aria-expanded','true');}
+function mtClose(){const w=document.getElementById('mtWrap');if(!w)return;w.classList.remove('open');document.getElementById('mtBtn').setAttribute('aria-expanded','false');}
+function mtClick(e){e.preventDefault();const w=document.getElementById('mtWrap');if(w.classList.contains('open'))mtClose();else mtOpen();return false;}
+document.addEventListener('click',e=>{const w=document.getElementById('mtWrap');if(w&&w.classList.contains('open')&&!w.contains(e.target))mtClose();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')mtClose();});
+document.addEventListener('DOMContentLoaded',()=>{mtRender();const w=document.getElementById('mtWrap');if(w)w.addEventListener('mouseenter',mtLoadImgs);fitHero();});
+/* Home hero height: leave the ticker, latest results and the stats row in view on laptops/desktops */
+function fitHero(){const h=document.getElementById('homeHero');if(!h)return;
+  if(innerWidth<761||innerHeight<560){h.style.removeProperty('--hero-h');return}
+  const pg=document.getElementById('page-home');const st=pg&&pg.querySelector('.stats');const mq=pg&&pg.querySelector('.marquee');const lb=pg&&pg.querySelector('.latest-bar');
+  const below=(mq?mq.offsetHeight:0)+(lb?lb.offsetHeight:0)+(st?st.offsetHeight:0);
+  const inner=h.querySelector('.hero-inner');const need=(inner?inner.offsetHeight:0)+96; /* header + breathing room above the eyebrow */
+  h.style.setProperty('--hero-h',Math.max(need,innerHeight-below)+'px');}
+addEventListener('resize',fitHero);
 function startHero(){const v=document.getElementById('heroVideo');const pg=document.getElementById('page-home');
   if(!v||v.src||!pg||!pg.classList.contains('active')||(navigator.connection&&navigator.connection.saveData))return;
   v.src=matchMedia('(max-width: 768px)').matches?v.dataset.srcMobile:v.dataset.src;v.play().catch(()=>{});}
