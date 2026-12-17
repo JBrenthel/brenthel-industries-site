@@ -1348,6 +1348,7 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window
           <a onclick="openVehicle('2wd-trophy-truck')">2WD Trophy Truck</a>
           <a onclick="openVehicle('gen35-6100')">Gen 3.5 · 6100 Spec TT</a>
           <a onclick="openVehicle('gen4-6100')">Gen 4 · 6100 Spec TT</a>
+          <a href="/vehicle/spec-truck-37" onclick="openVehicle('spec-truck-37');return false">Spec Truck 37 <span style="color:var(--accent)">New</span></a>
           <div class="sep"></div>
           <div class="cap">Prerunner &amp; Sand</div>
           <a onclick="openVehicle('luxury-prerunner')">Luxury Prerunner</a>
@@ -1412,6 +1413,7 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window
           <a onclick="openBuild('2wd-trophy-truck')">2WD Trophy Truck</a>
           <a onclick="openBuild('gen35-6100')">Gen 3.5 · 6100 Spec TT</a>
           <a onclick="openBuild('gen4-6100')">Gen 4 · 6100 Spec TT</a>
+          <a onclick="openBuild('spec-truck-37')">Spec Truck 37</a>
           <a onclick="openBuild('luxury-prerunner')">Luxury Prerunner</a>
           <a onclick="openBuild('sandcar-2')">Gen 1 Sandcar · 2 Seat</a>
           <a onclick="openBuild('sandcar-4')">Gen 1 Sandcar · 4 Seat</a>
@@ -2328,6 +2330,7 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window
         <a onclick="openVehicle('awd-trophy-truck')">AWD Trophy Truck</a>
         <a onclick="openVehicle('2wd-trophy-truck')">2WD Trophy Truck</a>
         <a onclick="openVehicle('gen35-6100')">Gen 3.5 · 6100 Spec TT</a>
+        <a onclick="openVehicle('spec-truck-37')">Spec Truck 37</a>
         <a onclick="openVehicle('luxury-prerunner')">Luxury Prerunner</a>
         <a onclick="openVehicle('sandcar-2')">Gen 1 Sandcar</a>
         <a onclick="openCompare()">Compare Vehicles</a>
@@ -2386,6 +2389,9 @@ const VEHICLES = [
   {id:'gen4-6100',name:'Gen 4 · 6100 Spec TT',cat:'race',tag:'Race · Spec Class',tagClass:'race',img:'images/gen4-6100.jpg',
    desc:'The Gen 4 6100 is the latest and greatest trophy truck to roll out of the Brenthel factory, built for speed, strength and championship performance.',
    hp:'525 HP',mph:'121 MPH',use:'RACE',price:'Starting at $545k',roller:'Roller from $265k',rollerLow:true},
+  {id:'spec-truck-37',name:'Spec Truck 37',cat:'race',tag:'Race · AORC SPEC Truck 37',tagClass:'race',img:'images/spec-truck-37.jpg',
+   desc:'New for 2027: built on our proven Gen 3.5 platform for the AORC SPEC Truck 37 class. Sealed LS3, GM 6-speed paddle shift and 37" DOT tires. Delivery Sept–Oct 2027.',
+   hp:'430 HP',mph:'TBD',use:'RACE',price:'Starting at $349k',priceNote:'Launch price for the first 3 trucks, then $399k · Delivery Sept–Oct 2027'},
   {id:'luxury-prerunner',name:'Luxury Prerunner',cat:'street',tag:'Prerun · Luxury',tagClass:'',img:'images/luxury-prerunner.jpg',
    desc:'The Brenthel Luxury Prerunner blends race-level performance with high-end comfort, built to conquer the desert in style.',
    hp:'600 HP',mph:'135 MPH',use:'PRERUN / RECREATIONAL',price:'Starting at $850k',roller:'Roller from $475k',rollerLow:true},
@@ -2429,6 +2435,16 @@ const VDETAIL={
     {g:'Cooling',i:['Custom dual-pass radiator w/ dual 14" fans','Oil cooler','Two transmission coolers','Power steering cooler']},
     {g:'Interior & Electronics',i:['Two Sparco seats w/ sliders + PRP CamLock harnesses','Driver 7" & passenger 12" HDS GPS','Carbon-fiber dash · fire suppression','Dual Total Power batteries · LIFE display','Data logging · speed pit limiter · hydraulic jacks']},
     {g:'Fuel & Body',i:['100+ gallon FIA/SCORE-legal fuel cell','Redundant Weldon fuel pumps','Full fiberglass body w/ aluminum paneling']}]},
+ 'spec-truck-37':{intro:'Built for the AORC SPEC Truck 37 class on our proven Gen 3.5 platform: 37" DOT tires, a sealed LS3 and a GM 6-speed automatic with paddle shifting, set up for the class from day one. Launch price $349,000 for the first 3 trucks, then $399,000. Delivery September–October 2027. A 50% deposit holds a build slot.',
+   specs:[
+    {g:'Engine & Drivetrain',i:['Sealed GM LS3, 430 HP, from an AORC-approved engine builder','GM 6-speed automatic w/ paddle shifting','Torque converter matched to the 6-speed','Custom B.I. stainless headers','4" custom 4130 rear housing (fully TIG-welded, billet mounts)','300M gun-drilled 36-spline axles','10" Tubeworks cross-tie or Gearworks 3rd member','1480 single driveline, high-speed balanced']},
+    {g:'Suspension',i:['3.0" coilovers w/ B.I. valving & bumpstops (front & rear)','4.0" bypass w/ B.I. valving (front & rear)','2.5" hollow-bolt 4130 front snout','7075 aircraft billet hubs','4130 upper/lower control arms','Fabricated 4130 uprights & trailing arms']},
+    {g:'Chassis & Frame',i:['SCORE-legal trophy truck chassis','CAD-designed, CNC-cut 4130 tubing','Heat-treated, fully boxed 4130 arms','Grade 9 hardware on pivot points & suspension','Sandblasted & SteeliT painted finish']},
+    {g:'Brakes & Steering',i:['6-piston Alcon calipers · floating rotors','3.25" 4130 spindles','Power steering w/ HOWE high-flow pump','HOWE/PSS or Lee steering box w/ billet adapter','B.I. steering column w/ 4130 shaft']},
+    {g:'Wheels & Tires',i:['Six 17" Raceline beadlock wheels','Six Yokohama Geolandar M/T 37" DOT tires']},
+    {g:'Cooling',i:['CBR double-pass radiator w/ electric fans','Oil cooler · transmission cooler','Power steering cooler']},
+    {g:'Interior & Electronics',i:['Two Sparco seats w/ sliders + PRP CamLock harnesses','Window nets & side bags · fiberglass dash','Fire suppression system','Lowrance HDS12 Pro GPS','PCI race radio & intercom · helmet air','Digital dash w/ data logging','Two Total Power batteries','Two Rigid 30" light bars + Rigid Q-Series']},
+    {g:'Fuel & Body',i:['FIA/SCORE-legal fuel cell, gravity fill w/ dry breaks','Redundant Weldon fuel pumps','Full fiberglass body (AORC approved) w/ aluminum paneling','5,700 lb race weight']}]},
  'gen35-6100':{intro:'The Gen 3.5 established Brenthel as a leader in off-road innovation, combining strength, speed, and reliability. Our premier spec-class trophy truck — a proven, race-ready package with Brenthel’s signature engineering throughout. Contact us for availability and delivery timelines.',
    specs:[
     {g:'Engine & Drivetrain',i:['Danzio P600 complete','Turbo 400 Culhane transmission','Fortin underdrive','Custom B.I. stainless headers','4" custom 4130 housing (fully TIG-welded, billet mounts)','300M gun-drilled 36-spline TT axles','10" Tubeworks cross-tie or Gearworks 3rd member','1480 driveline w/ Abro high-speed balance']},
@@ -2470,6 +2486,7 @@ const VDETAIL={
 };
 
 const VGALLERY={
+ 'spec-truck-37':['images/veh/spec37-3q.jpg','images/veh/spec37-front.jpg','images/veh/spec37-side.jpg'],
  'awd-trophy-truck':['images/awd-studio-profile.jpg','images/veh/awd-engine.jpg','images/veh/awd-interior.jpg','images/veh/awd-studio-1.jpg','images/veh/awd-studio-2.jpg','images/veh/awd-studio-3.jpg','images/veh/awd-1.jpg','images/veh/awd-2.jpg','images/veh/awd-3.jpg','images/veh/awd-4.jpg','images/veh/awd-5.jpg','images/veh/awd-6.jpg','images/veh/awd-7.jpg','images/veh/awd-8.jpg','images/veh/awd-9.jpg','images/veh/awd-10.jpg'],
  'luxury-prerunner':['images/veh/lux-studio-2.jpg','images/veh/lux-black-3.jpg','images/veh/lux-studio-front-34.jpg','images/veh/lux-studio-low.jpg','images/veh/lux-studio-high.jpg','images/veh/lux-black-4.jpg','images/veh/lux-studio-rear.jpg','images/veh/lux-studio-front.jpg','images/veh/lux-studio-hood-up.jpg','images/veh/lux-studio-open-34.jpg','images/veh/lux-studio-open-low.jpg','images/veh/lux-studio-open-rear.jpg','images/veh/lux-int-1.jpg','images/veh/lux-int-2.jpg','images/veh/lux-int-3.jpg','images/veh/lux-int-seats.jpg','images/veh/lux-int-console.jpg','images/veh/lux-int-dash-motec.jpg','images/veh/lux-blk-int-cab.jpg','images/veh/lux-blk-int-radio.jpg','images/veh/lux-blk-int-seats.jpg','images/veh/lux-blk-int-console.jpg','images/veh/lux-blk-int-stitch.jpg','images/veh/lux-blk-int-dash.jpg','images/veh/lux-blk-int-wheel.jpg','images/veh/lux-detail-engine.jpg','images/veh/lux-detail-front-susp.jpg','images/veh/lux-detail-rear-axle.jpg','images/veh/lux-detail-jacks.jpg','images/veh/lux-detail-trailing-arm.jpg','images/veh/lux-black-1.jpg','images/veh/lux-black-2.jpg','images/veh/lux-1.jpg','images/veh/lux-2.jpg','images/veh/lux-3.jpg','images/veh/lux-4.jpg','images/veh/lux-5.jpg','images/veh/lux-6.jpg','images/veh/lux-7.jpg','images/veh/lux-8.jpg','images/luxury-prerunner.jpg'],
  'sandcar-4':['images/veh/sand-1.jpg','images/veh/sand-2.jpg','images/veh/sand-3.jpg','images/veh/sand-4.jpg']
@@ -2477,6 +2494,7 @@ const VGALLERY={
 const FLEET=['images/veh/fleet-1.jpg','images/veh/fleet-2.jpg','images/veh/fleet-3.jpg','images/veh/fleet-4.jpg','images/veh/fleet-5.jpg','images/veh/fleet-6.jpg','images/veh/fleet-7.jpg','images/veh/fleet-8.jpg','images/veh/fleet-9.jpg','images/veh/fleet-10.jpg','images/veh/fleet-11.jpg','images/veh/fleet-12.jpg','images/veh/fleet-13.jpg','images/veh/fleet-14.jpg','images/veh/fleet-15.jpg','images/veh/fleet-16.jpg','images/veh/fleet-17.jpg','images/veh/fleet-18.jpg','images/veh/fleet-19.jpg','images/veh/fleet-20.jpg','images/veh/fleet-21.jpg','images/veh/fleet-22.jpg','images/veh/fleet-23.jpg','images/veh/fleet-24.jpg','images/veh/fleet-25.jpg','images/veh/fleet-26.jpg'];
 /* Side-by-side compare data (condensed from VDETAIL / build sheets) */
 const CMP={
+ 'spec-truck-37':{drive:'2WD',seats:2,engine:'Sealed GM LS3 · 430 HP',trans:'GM 6-speed automatic, paddle shift',shocks:'3.0" coilovers · 4.0" bypass',wheels:'17" Raceline beadlocks · 37" Yokohama DOT tires',fuel:'Gravity fill'},
  '2wd-trophy-truck':{drive:'2WD',seats:2,engine:'Danzio P600 big block',trans:'Fortin FRST 4.0 5-spd sequential',shocks:'3.0" FOX coilovers · 4.5" FOX bypass',wheels:'17" Raceline beadlocks · 40" tires',fuel:'95 gal'},
  'awd-trophy-truck':{drive:'AWD',seats:2,engine:'Danzio P600 big block',trans:'Fortin FRST 4.0 5-spd sequential',shocks:'3.0" FOX coilovers · 4.5" FOX bypass',wheels:'17" Raceline beadlocks · 40" tires',fuel:'95 gal'},
  'gen4-6100':{drive:'2WD',seats:2,engine:'Danzio P600',trans:'Turbo 400 Culhane + Fortin underdrive',shocks:'3.0" FOX coilovers · 4.4" FOX bypass',wheels:'17" Raceline beadlocks · 40" tires',fuel:'100+ gal'},
@@ -2809,7 +2827,7 @@ function renderSponsors(){
   const half=unit.repeat(2);
   t.innerHTML=half+half;
 }
-const VCUT={'awd-trophy-truck':'images/awd-trophy-truck.png','2wd-trophy-truck':'images/2wd-trophy-truck.png','gen35-6100':'images/gen35-6100.png','gen4-6100':'images/gen4-6100.png','luxury-prerunner':'images/luxury-prerunner.png','sandcar-2':'images/sandcar-2-seat.png','sandcar-4':'images/sandcar-4-seat.png'};
+const VCUT={'spec-truck-37':'images/spec-truck-37.png','awd-trophy-truck':'images/awd-trophy-truck.png','2wd-trophy-truck':'images/2wd-trophy-truck.png','gen35-6100':'images/gen35-6100.png','gen4-6100':'images/gen4-6100.png','luxury-prerunner':'images/luxury-prerunner.png','sandcar-2':'images/sandcar-2-seat.png','sandcar-4':'images/sandcar-4-seat.png'};
 function renderHome(){
   document.getElementById('homeGrid').innerHTML=VEHICLES.map(v=>`
     <div class="veh-card rv" onclick="openVehicle('${v.id}')">
@@ -2922,7 +2940,8 @@ function openVehicle(id){
     `<a class="btn ghost" onclick="openCompare('${v.id}')">Compare</a>`+
     `<a class="btn ghost" href="/vehicles" onclick="go('vehicles');return false">All Vehicles</a>`+
     `<a class="btn ghost" href="https://brentheltts.com/" target="_blank" rel="noopener">Drive at School ↗</a>`+
-    (v.roller&&v.rollerLow?`<div class="roller-line" style="flex-basis:100%;margin:14px 0 0">Also available as a roller: ${v.roller.replace('Roller from ','from ')}</div>`:'');
+    (v.roller&&v.rollerLow?`<div class="roller-line" style="flex-basis:100%;margin:14px 0 0">Also available as a roller: ${v.roller.replace('Roller from ','from ')}</div>`:'')+
+    (v.priceNote?`<div class="roller-line" style="flex-basis:100%;margin:14px 0 0">${v.priceNote}</div>`:'');
   go('vdetail',undefined,'vehicle/'+id);
 }
 /* ============================================================ COMPARE ============================================================ */
@@ -3454,6 +3473,9 @@ const BUILD={
  '2wd-trophy-truck':{name:'2WD Trophy Truck',short:'2WD TT',img:'images/2wd-trophy-truck.jpg',base:625000,
   includes:['Danzio P600 complete engine','Turbo 400 Culhane transmission + Fortin Underdrive','Custom stainless headers','Front: 3.0" FOX coilovers + 4.4" FOX Bypass (BI valving)','Rear: 3.0" FOX coilovers + 4.4" FOX Bypass','Billet trailing & control arms','Six 17" Raceline beadlock wheels + six 40" tires','Two Sparco seats + two PRP CamLock harnesses','Driver/passenger GPS displays, data logging & brake pressure sensors','Fire suppression system','Full fiberglass body with aluminum paneling'],
   addons:[['AC (per unit)',9000],['Paddle shifting',8500],['Billet steering box',7000],['Spare parts kit',6500],['Wrap with custom design',3500],['Light package',3500],['Starlink mount',2100],['Toolbag / first aid',1500],['Fluid drink system',1200],['Mag Loc',500]]},
+ 'spec-truck-37':{name:'Spec Truck 37',short:'Spec 37',img:'images/spec-truck-37.jpg',base:349000,
+  includes:['Launch price for the first 3 trucks; $399,000 after · delivery Sept–Oct 2027','Sealed GM LS3, 430 HP · GM 6-speed automatic w/ paddle shifting','Custom B.I. stainless headers · 4" 4130 rear housing · 300M axles','Front & rear: 3.0" coilovers + 4.0" bypass (B.I. valving, bumpstops)','6-piston Alcon brakes · power steering w/ HOWE pump','Six 17" Raceline beadlocks + six Yokohama 37" DOT tires','Two Sparco seats + PRP CamLock harnesses · window nets & side bags','Lowrance HDS12 Pro GPS · PCI radio & intercom · helmet air','Digital dash w/ data logging · fire suppression','Two Rigid 30" light bars + Rigid Q-Series','CBR radiator · gravity-fill fuel cell · full fiberglass body'],
+  addons:[['Billet uprights (pair)',11068.76],['Billet trailing arms (pair)',9918.76],['Billet upper control arms (pair)',5500],['Spare parts package',5000],['Mini Starlink & StarStream',4550],['Full body wrap with custom design',3750],['50" top light bar (Rigid RDS PRO)',2699.99],['Half body wrap with custom design',2150],['Actuated top light bar',1299],['Fluid drink system (driver)',999.99],['Fluid drink system (co-driver)',999.99],['Second GPS screen (Lowrance Elite 7)',979.98],['Second alternator',749.95],['Race toolbag',675],['MagLock',249]]},
  'gen35-6100':{name:'Gen 3.5 · 6100 Spec TT',short:'Gen 3.5 6100',img:'images/gen35-6100.jpg',base:495000,
   includes:['Danzio P600 complete engine','Turbo 400 Culhane transmission + Fortin underdrive','Custom B.I. stainless headers','Front & rear: 3.0" FOX coilovers + 4.4" FOX bypass (B.I. valving, bumpstops)','Billet hubs, uprights (2" drop) & trailing arms · heat-treated 4130 arms','6-piston Alcon brakes · power steering w/ billet pump','Carbon dash · fire suppression · Sparco seats + PRP CamLock harnesses','7" + 12" HDS GPS · LIFE displays · data logging · pit limiter','Hydraulic jacks included','95 gal FIA/SCORE-legal fuel cell · six 17" beadlocks + 40" tires'],
   addons:[]},
@@ -3490,7 +3512,7 @@ function updateTotal(){
   [...buildState.sel].sort((a,b)=>a-b).forEach(i=>{total+=v.addons[i][1];lines+=`<div class="sum-row"><span>${v.addons[i][0]}</span><b>+${fmt(v.addons[i][1])}</b></div>`;});
   document.getElementById('sumLines').innerHTML=lines;
   document.getElementById('sumTotal').textContent=fmt(total);
-  {const vv=VEHICLES.find(x=>x.id===buildState.id),r=document.getElementById('sumRoller');r.style.display=vv&&vv.roller?'block':'none';if(vv&&vv.roller)r.textContent='Also available as a roller: '+vv.roller.replace('Roller from ','from ');}
+  {const vv=VEHICLES.find(x=>x.id===buildState.id),r=document.getElementById('sumRoller');r.style.display=vv&&(vv.roller||vv.priceNote)?'block':'none';if(vv&&vv.roller)r.textContent='Also available as a roller: '+vv.roller.replace('Roller from ','from ');else if(vv&&vv.priceNote)r.textContent=vv.priceNote;}
   document.getElementById('buildTotalField').value=v.name+' — '+fmt(total);
   /* build the selected-options recap for the inquiry email body */
   let recap='BUILD: '+v.name+'\nBase price: '+fmt(v.base)+'\n';
