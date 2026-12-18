@@ -4793,7 +4793,7 @@ function openParts(cat){
 }
 function requestPart(i){const x=PARTS[i];const buy=x.st==='in'||x.st==='order';openContact('Parts',`${buy?'Part order':'Part quote request'}: ${x.brand} - ${x.name}${x.sku?' ('+x.sku+')':''}${x.price?' - '+money(x.price)+' ea':''}\nQuantity / vehicle / shipping or pickup: `);}
 renderShop();renderCart();renderParts();observeReveal();
-(function(){let h=(location.hash||'').replace('#','').split('?')[0];if(!h)h=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\/index\.html$/,'');const [pg,arg]=h.split('/');if(pg==='parts')openParts(arg||'all');else if(pg==='listing'&&arg)openListing(arg);else if(pg==='product'&&arg)openProduct(arg);else if(pg==='shop'&&arg)openShop(arg);else if(pg==='vehicle'&&arg)openVehicle(arg);else if(pg==='article'&&arg)openArticle(arg);else if(pg==='service'&&arg)openService(arg);else if(h&&PAGES.includes(h))go(h);})();
+(function(){let h=(location.hash||'').replace('#','').split('?')[0];if(!h)h=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\/index\.html$/,'');const [pg,arg]=h.split('/');if(pg==='parts')openParts(arg||'all');else if(pg==='listing'&&arg)openListing(arg);else if(pg==='product'&&arg)openProduct(arg);else if(pg==='shop'&&arg)openShop(arg);else if(pg==='vehicle'&&arg)openVehicle(arg);else if(pg==='article'&&arg)openArticle(arg);else if(pg==='service'&&arg)openService(arg);else if(pg==='build'&&arg)openBuild(arg);else if(h&&PAGES.includes(h))go(h);})();
 /* Vehicles page: studio cutouts float above the white panel; the card tilts in 3D with the pointer (scroll on touch) */
 (function(){
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
