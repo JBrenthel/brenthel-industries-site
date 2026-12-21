@@ -211,6 +211,9 @@ def main():
     redirects = {"/collections/frontpage": "/", "/collections/pre-owned-vehicles": "/preowned", "/blogs/bi-blog": "/news",
                  "/collections/all": "/preowned", "/collections": "/preowned", "/search": "/", "/policies/privacy-policy": "/privacy",
                  "/cart": "/shop", "/account": "/shop", "/spec37": "/vehicle/spec-truck-37", "/pages/arrive-drive": "/services", "/pages/arrive-race": "/service/arrive-race"}
+    # Bare folder addresses (Google probes them; nginx answers 403 for a folder with no index.html)
+    redirects.update({"/vehicle": "/vehicles", "/listing": "/preowned", "/article": "/news", "/product": "/shop",
+                      "/products": "/shop", "/service": "/services", "/blogs": "/news", "/pages": "/", "/policies": "/privacy"})
     for k, v in OLD_PAGES.items():
         redirects[f"/pages/{k}"] = v
     for k, v in OLD_BLOG.items():
