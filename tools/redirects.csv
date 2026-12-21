@@ -1,5 +1,7 @@
 source_url,target_url,status_code,preserve_query_string
 brenthelindustries.com/account,https://brenthel.com/shop,301,TRUE
+brenthelindustries.com/article,https://brenthel.com/news,301,TRUE
+brenthelindustries.com/blogs,https://brenthel.com/news,301,TRUE
 brenthelindustries.com/blogs/bi-blog,https://brenthel.com/news,301,TRUE
 brenthelindustries.com/blogs/bi-blog/14-year-old-colton-brenthel-at-the-2026-mint-400,https://brenthel.com/article/colton-mint400-2026,301,TRUE
 brenthelindustries.com/blogs/bi-blog/brenthel-industries-delivers-elite-performance-at-2026-score-san-felipe-250,https://brenthel.com/article/sanfelipe-2026,301,TRUE
@@ -12,6 +14,8 @@ brenthelindustries.com/collections,https://brenthel.com/preowned,301,TRUE
 brenthelindustries.com/collections/all,https://brenthel.com/preowned,301,TRUE
 brenthelindustries.com/collections/frontpage,https://brenthel.com/,301,TRUE
 brenthelindustries.com/collections/pre-owned-vehicles,https://brenthel.com/preowned,301,TRUE
+brenthelindustries.com/listing,https://brenthel.com/preowned,301,TRUE
+brenthelindustries.com/pages,https://brenthel.com/,301,TRUE
 brenthelindustries.com/pages/2-seater-sand-car-build-sheet,https://brenthel.com/build,301,TRUE
 brenthelindustries.com/pages/2wd-tt,https://brenthel.com/vehicle/2wd-trophy-truck,301,TRUE
 brenthelindustries.com/pages/2wd-tt-build-sheet,https://brenthel.com/build,301,TRUE
@@ -39,7 +43,10 @@ brenthelindustries.com/pages/testimonials,https://brenthel.com/about,301,TRUE
 brenthelindustries.com/pages/tt-awd,https://brenthel.com/vehicle/awd-trophy-truck,301,TRUE
 brenthelindustries.com/pages/vehicles,https://brenthel.com/vehicles,301,TRUE
 brenthelindustries.com/pages/wins,https://brenthel.com/wins,301,TRUE
+brenthelindustries.com/policies,https://brenthel.com/privacy,301,TRUE
 brenthelindustries.com/policies/privacy-policy,https://brenthel.com/privacy,301,TRUE
+brenthelindustries.com/product,https://brenthel.com/shop,301,TRUE
+brenthelindustries.com/products,https://brenthel.com/shop,301,TRUE
 brenthelindustries.com/products/2019-brenthel-trophy-truck-gen-3,https://brenthel.com/listing/2019-brenthel-trophy-truck-gen-3,301,TRUE
 brenthelindustries.com/products/2020-brenthel-gen-3-baja-1000-winner,https://brenthel.com/listing/2020-brenthel-gen-3-baja-1000-winner,301,TRUE
 brenthelindustries.com/products/2021-brenthel-6100-racetruck,https://brenthel.com/listing/2021-brenthel-6100-racetruck,301,TRUE
@@ -75,4 +82,6 @@ brenthelindustries.com/products/racer-tt,https://brenthel.com/listing/racer-tt,3
 brenthelindustries.com/products/recon-prerunner-a,https://brenthel.com/listing/recon-prerunner-a,301,TRUE
 brenthelindustries.com/products/recon-prerunner-b,https://brenthel.com/listing/recon-prerunner-b,301,TRUE
 brenthelindustries.com/search,https://brenthel.com/,301,TRUE
+brenthelindustries.com/service,https://brenthel.com/services,301,TRUE
 brenthelindustries.com/spec37,https://brenthel.com/vehicle/spec-truck-37,301,TRUE
+brenthelindustries.com/vehicle,https://brenthel.com/vehicles,301,TRUE
