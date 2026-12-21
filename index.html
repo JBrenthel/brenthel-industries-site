@@ -2410,7 +2410,7 @@ const VEHICLES = [
   {id:'gen35-6100',name:'Gen 3.5 · 6100 Spec TT',cat:'race',tag:'Race · Spec Class',tagClass:'race',img:'images/gen35-6100.jpg',
    desc:'The 6100 Gen 3.5 is our premier spec-class trophy truck, delivering Brenthel’s signature performance, reliability, and race-ready engineering.',
    hp:'525 HP',mph:'117 MPH',use:'RACE',price:'Starting at $495k'},
-  {id:'gen4-6100',name:'Gen 4 · 6100 Spec TT',cat:'race',tag:'Race · Spec Class',tagClass:'race',img:'images/gen4-6100.jpg',
+  {id:'gen4-6100',name:'Gen 4 · 6100 Spec TT',cat:'race',tag:'Race · Spec Class',tagClass:'race',img:'images/gen4-6100.jpg?v=20261221',
    desc:'The Gen 4 6100 is the latest and greatest trophy truck to roll out of the Brenthel factory, built for speed, strength and championship performance.',
    hp:'525 HP',mph:'121 MPH',use:'RACE',price:'Starting at $545k',roller:'Roller from $265k',rollerLow:true},
   {id:'spec-truck-37',name:'Spec Truck 37',cat:'race',tag:'Race · Spec Truck 37',tagClass:'race',img:'images/spec-truck-37.jpg',isNew:true,
@@ -2851,7 +2851,7 @@ function renderSponsors(){
   const half=unit.repeat(2);
   t.innerHTML=half+half;
 }
-const VCUT={'awd-trophy-truck':'images/awd-trophy-truck.png','2wd-trophy-truck':'images/2wd-trophy-truck.png','gen35-6100':'images/gen35-6100.png','gen4-6100':'images/gen4-6100.png','spec-truck-37':'images/spec-truck-37.png','luxury-prerunner':'images/luxury-prerunner.png','sandcar-2':'images/sandcar-2-seat.png','sandcar-4':'images/sandcar-4-seat.png'};
+const VCUT={'awd-trophy-truck':'images/awd-trophy-truck.png?v=20261221','2wd-trophy-truck':'images/2wd-trophy-truck.png?v=20261221','gen35-6100':'images/gen35-6100.png?v=20261221','gen4-6100':'images/gen4-6100.png?v=20261221','spec-truck-37':'images/spec-truck-37.png?v=20261221','luxury-prerunner':'images/luxury-prerunner.png?v=20261221','sandcar-2':'images/sandcar-2-seat.png?v=20261221','sandcar-4':'images/sandcar-4-seat.png?v=20261221'};
 function renderHome(){
   document.getElementById('homeGrid').innerHTML=VEHICLES.map(v=>`
     <div class="veh-card rv" onclick="openVehicle('${v.id}')">
@@ -3430,7 +3430,7 @@ const GALLERY=[
   {id:'mint400',title:'Mint 400',date:'2025',location:'Las Vegas, NV',
    photos:['images/gallery/mint400-1.jpg','images/gallery/mint400-2.jpg','images/gallery/mint400-3.jpg']},
   {id:'bitd',title:'Best in the Desert',date:'2024',location:'Nevada',
-   photos:['images/gallery/bitd-1.jpg','images/gallery/bitd-2.jpg','images/gallery/bitd-3.jpg']},
+   photos:['images/gallery/bitd-1.jpg','images/gallery/bitd-2.jpg','images/gallery/bitd-4.jpg']},
   {id:'shop',title:'The Shop',date:'Perris, CA',location:'55,000 sq ft HQ',
    photos:['images/gallery/shop-1.jpg','images/gallery/shop-2.jpg','images/gallery/shop-3.jpg']}
 ];
@@ -3500,7 +3500,7 @@ const BUILD={
  'gen35-6100':{name:'Gen 3.5 · 6100 Spec TT',short:'Gen 3.5 6100',img:'images/gen35-6100.jpg',base:495000,
   includes:['Danzio P600 complete engine','Turbo 400 Culhane transmission + Fortin underdrive','Custom B.I. stainless headers','Front & rear: 3.0" FOX coilovers + 4.4" FOX bypass (B.I. valving, bumpstops)','Billet hubs, uprights (2" drop) & trailing arms · heat-treated 4130 arms','6-piston Alcon brakes · power steering w/ billet pump','Carbon dash · fire suppression · Sparco seats + PRP CamLock harnesses','7" + 12" HDS GPS · LIFE displays · data logging · pit limiter','Hydraulic jacks included','95 gal FIA/SCORE-legal fuel cell · six 17" beadlocks + 40" tires'],
   addons:[]},
- 'gen4-6100':{name:'Gen 4 · 6100 Spec TT',short:'Gen 4 6100',img:'images/gen4-6100.jpg',base:545000,
+ 'gen4-6100':{name:'Gen 4 · 6100 Spec TT',short:'Gen 4 6100',img:'images/gen4-6100.jpg?v=20261221',base:545000,
   includes:['Sealed LS3 535 tagged engine','Turbo 400 Culhane transmission + Fortin underdrive','Paddle shifting','New body & aero (CFD-developed)','Billet dash','+2" front / +2–3" rear travel over Gen 3.5','Front: 3.0" FOX coilovers · Rear: 4.4" FOX bypass, billet hubs, uprights & trailing arms','6-piston Alcon brakes · power steering w/ billet pump','Six 17" beadlocks + 40" tires','100+ gal FIA/SCORE-legal fuel cell'],
   addons:[['FOX Live Valve (wiring, programming)',25000],['Carbon body (not vacuum bagged)',8500],['A/C (per unit — 2 for passenger)',9000],['Active aero',7500],['Carbon fuel can',6500],['Spare parts pack',5000],['Mini Starlink & StarStream',4500],['Wrap with design',3500],['Light package (2×30", Q Series, 50" top)',3500],['Actuated light bar package',3000],['Toolbag / first aid / Milwaukee impact',2500],['Fluid drink system (each)',1200],['Mag lock',500]]},
  'spec-truck-37':{name:'Spec Truck 37',short:'Spec 37',img:'images/spec-truck-37.jpg',base:399000,
@@ -3609,7 +3609,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();if(type
 /* Hero video starts after the page has loaded (the poster shows first); phones get the smaller file */
 /* Meet the Trucks panel (home hero) */
 function mtRender(){document.querySelectorAll('[data-mt-grid]').forEach(g=>{if(g.dataset.done)return;g.dataset.done='1';
-  g.innerHTML=VEHICLES.filter(v=>!v.soon).map(v=>`<a class="mt-card" href="/vehicle/${v.id}" onclick="mtClose();openVehicle('${v.id}');return false"><div class="mt-img"><img data-mt="images/veh-thumb/${v.id}.webp" alt="${v.name.replace(/"/g,'&quot;')}" width="440" height="170"></div><span class="mt-tag">${v.tag||''}</span><b>${v.name}${v.isNew?' <span class="nb">New</span>':''}</b><span class="mt-spec">${[v.hp,v.mph||v.wt].filter(Boolean).join(' · ')}</span><span class="mt-price">${(v.price||'').replace('Starting at ','From ')}</span></a>`).join('');});}
+  g.innerHTML=VEHICLES.filter(v=>!v.soon).map(v=>`<a class="mt-card" href="/vehicle/${v.id}" onclick="mtClose();openVehicle('${v.id}');return false"><div class="mt-img"><img data-mt="images/veh-thumb/${v.id}.webp?v=20261221" alt="${v.name.replace(/"/g,'&quot;')}" width="440" height="170"></div><span class="mt-tag">${v.tag||''}</span><b>${v.name}${v.isNew?' <span class="nb">New</span>':''}</b><span class="mt-spec">${[v.hp,v.mph||v.wt].filter(Boolean).join(' · ')}</span><span class="mt-price">${(v.price||'').replace('Starting at ','From ')}</span></a>`).join('');});}
 function mtLoadImgs(){document.querySelectorAll('[data-mt-grid] img[data-mt]').forEach(i=>{i.src=i.dataset.mt;i.removeAttribute('data-mt')});}
 function mtOpen(){mtRender();mtLoadImgs();const w=document.getElementById('mtWrap');w.classList.add('open');document.getElementById('mtBtn').setAttribute('aria-expanded','true');}
 function mtClose(){const w=document.getElementById('mtWrap');if(!w)return;w.classList.remove('open');document.getElementById('mtBtn').setAttribute('aria-expanded','false');}
