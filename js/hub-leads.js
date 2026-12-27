@@ -112,6 +112,9 @@
     };
   }
 
+  // Shared sender for standalone landing pages (e.g. /sandcar): same Hub post, Meta Lead and Google conversion.
+  window.brenthelPostLead = postLead;
+
   // 4) Newsletter signup (footer)
   window.joinList = function (e) {
     e.preventDefault(); var f = e.target;

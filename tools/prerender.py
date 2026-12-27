@@ -241,7 +241,7 @@ def main():
             tgt = f"{SITE}{new}"
             f.write(f"brenthelindustries.com{old},{tgt},301,TRUE\n")
 
-    urls = ["/"] + made + ["/livery-builder.html"]
+    urls = ["/"] + made + ["/livery-builder.html", "/sandcar"]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
