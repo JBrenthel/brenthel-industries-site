@@ -64,13 +64,13 @@ input,select,textarea{font-size:16px;font-family:inherit;padding:12px;border-rad
 .err{color:#ff7a70;margin:0;min-height:1em}.thanks{font-size:18px;color:#fff}
 .more{color:#999;font-size:14px;margin-top:26px}
 .foot{text-align:center;color:#888;font-size:14px;padding:20px 18px 30px;border-top:1px solid #222;margin-top:30px}.foot a{color:#bbb}
-.bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:#000;border-top:1px solid #333;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:#000;border-top:1px solid #333;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
 .bar a{color:#fff;text-decoration:none;text-align:center;padding:16px 4px;font-weight:700;font-size:15px}
 .bar a+a{border-left:1px solid #222}.bar a.hot{background:#e03a2f}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:20;display:flex;align-items:center;justify-content:center}
 .lb[hidden]{display:none}.lb img{max-width:96vw;max-height:88vh}
 .lb button{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:40px;cursor:pointer}
-@media(min-width:760px){.cta{grid-template-columns:2fr 1fr 1.5fr}.btn.primary{grid-column:auto}}
+@media(min-width:760px){.cta{grid-template-columns:2fr 1fr 1fr 1.5fr}.btn.primary{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -89,6 +89,7 @@ input,select,textarea{font-size:16px;font-family:inherit;padding:12px;border-rad
 
   <div class="cta">
     <a class="btn primary" href="tel:+19495668556">Call Mark · (949) 566-8556</a>
+    <a class="btn" id="smsBtn" href="sms:+13175003337">Text Mark</a>
     <a class="btn" id="mailBtn" href="mailto:info@brenthel.com?subject=2024%20Brenthel%204-Seat%20Sand%20Car">Email</a>
     <a class="btn" href="#ask">Schedule a viewing</a>
   </div>
@@ -150,6 +151,7 @@ input,select,textarea{font-size:16px;font-family:inherit;padding:12px;border-rad
 
 <nav class="bar" aria-label="Contact">
   <a href="tel:+19495668556">Call</a>
+  <a id="smsBar" href="sms:+13175003337">Text</a>
   <a id="mailBar" href="mailto:info@brenthel.com?subject=2024%20Brenthel%204-Seat%20Sand%20Car">Email</a>
   <a href="#ask" class="hot">Viewing</a>
 </nav>
@@ -183,6 +185,10 @@ input,select,textarea{font-size:16px;font-family:inherit;padding:12px;border-rad
   var note = 'Hi, I\'m interested in the ' + CAR + ' ($295,000).' + (src ? '\n\n(Source: ' + src + ')' : '');
   var mail = 'mailto:info@brenthel.com?subject=' + encodeURIComponent(CAR) + '&body=' + encodeURIComponent(note + '\n\nName:\nPhone:\n');
   ['mailBtn', 'mailBar'].forEach(function (id) { document.getElementById(id).href = mail; });
+  // Texts go to Mark's cell until RingCentral texting is approved on (949) 566-8556; then switch TEXT_TO back.
+  var TEXT_TO = '+13175003337';
+  var sms = 'sms:' + TEXT_TO + '?&body=' + encodeURIComponent('Hi, I\'m interested in the ' + CAR + '.' + (src ? ' (' + src + ')' : ''));
+  ['smsBtn', 'smsBar'].forEach(function (id) { document.getElementById(id).href = sms; });
 
   if (window.brenthelMeta) setTimeout(function () {
     window.brenthelMeta.track('ViewContent', { content_category: 'Pre-owned listing', content_name: CAR, value: PRICE, currency: 'USD' });
