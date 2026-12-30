@@ -208,7 +208,7 @@ def main():
 
     # Redirect pages for old Shopify URLs (static fallback; real 301s go in Cloudflare at go-live)
     listing_ids = {x["id"] for x in data["listings"]}
-    redirects = {"/collections/frontpage": "/", "/collections/pre-owned-vehicles": "/preowned", "/blogs/bi-blog": "/news",
+    redirects = {"/livery": "/livery-builder", "/collections/frontpage": "/", "/collections/pre-owned-vehicles": "/preowned", "/blogs/bi-blog": "/news",
                  "/collections/all": "/preowned", "/collections": "/preowned", "/search": "/", "/policies/privacy-policy": "/privacy",
                  "/cart": "/shop", "/account": "/shop", "/spec37": "/vehicle/spec-truck-37", "/pages/arrive-drive": "/services", "/pages/arrive-race": "/service/arrive-race"}
     # Bare folder addresses (Google probes them; nginx answers 403 for a folder with no index.html)
@@ -241,7 +241,7 @@ def main():
             tgt = f"{SITE}{new}"
             f.write(f"brenthelindustries.com{old},{tgt},301,TRUE\n")
 
-    urls = ["/"] + made + ["/livery-builder.html", "/sandcar"]
+    urls = ["/"] + made + ["/livery-builder", "/sandcar"]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")

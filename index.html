@@ -577,6 +577,7 @@ img{max-width:100%;display:block}
 .cta-strip h2{font-size:clamp(32px,5vw,60px)}
 .cta-strip p{color:var(--fog);max-width:520px;margin:18px auto 30px;font-size:17px}
 .cta-strip .hero-actions{justify-content:center}
+#homeHero .scroll-hint{left:auto;right:40px;transform:none} /* clear of the three hero buttons */
 
 /* ---------- Footer ---------- */
 footer{background:var(--black);border-top:1px solid var(--line);padding:70px 0 40px}
@@ -1430,7 +1431,7 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window
           <a onclick="openBuild('sandcar-2')">Gen 1 Sandcar · 2 Seat</a>
           <a onclick="openBuild('sandcar-4')">Gen 1 Sandcar · 4 Seat</a>
           <div class="sep"></div>
-          <a onclick="go('livery')" style="color:var(--accent)">Brenthel Livery Builder</a>
+          <a href="/livery-builder" style="color:var(--accent)">Brenthel Livery Builder</a>
         </div>
       </div>
     </nav>
@@ -1458,6 +1459,7 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window
           </div>
         </div>
         <a class="btn ghost" href="/preowned" onclick="go('preowned');return false">Trucks For Sale <span>→</span></a>
+        <a class="btn ghost" href="/livery-builder">Design Your Livery <span>→</span></a>
       </div>
     </div>
     <div class="scroll-hint"><span>Scroll</span><span class="bar"></span></div>
@@ -2258,6 +2260,7 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window
       <div class="crumb"><a href="/" onclick="go('home');return false">Home</a> / Build &amp; Price</div>
       <div class="eyebrow">Build &amp; Price Your Own</div>
       <h1 style="margin-top:10px">Build Your <span id="buildName"></span></h1>
+      <div style="margin:14px 0 4px"><a class="btn ghost sm" href="/livery-builder">Design Your Livery <span>→</span></a></div>
       <div class="build-tabs" id="buildTabs"></div>
     </div>
     <div class="build-showcase"><img id="buildHeroImg" alt=""></div>
@@ -2363,7 +2366,7 @@ window.GA4_ID='G-0X3DSTZJYJ';if(window.GA4_ID)gtag('config',window.GA4_ID,window
         <a onclick="openVehicle('sandcar-2')">Gen 1 Sandcar</a>
         <a onclick="openCompare()">Compare Vehicles</a>
         <a onclick="openBuild('2wd-trophy-truck')">Build &amp; Price</a>
-        <a onclick="go('livery')">Livery Builder</a>
+        <a href="/livery-builder">Livery Builder</a>
         <a href="/preowned" onclick="go('preowned');return false">Pre-Owned</a>
         <a href="/shop" onclick="go('shop');return false">Shop</a>
       </div>
